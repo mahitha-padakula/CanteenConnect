@@ -9,6 +9,7 @@ import { PageLoader } from '@/src/components/common/LoadingState';
 import { StudentLayout } from '@/src/layouts/StudentLayout';
 import { StaffLayout } from '@/src/layouts/StaffLayout';
 import { LoginPage } from '@/src/pages/LoginPage';
+import { LandingPage } from '@/src/pages/LandingPage';
 
 import { StudentDashboard } from '@/src/pages/student/StudentDashboard';
 import { MenuPage } from '@/src/pages/student/MenuPage';
@@ -39,7 +40,7 @@ function RootRedirect() {
   }
 
   if (!user || !profile) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/" replace />;
   }
 
   return <Navigate to={profile.role === 'staff' ? '/staff' : '/student'} replace />;
@@ -76,7 +77,7 @@ export default function App() {
         <AuthProvider>
           <CartProvider>
             <Routes>
-              <Route path="/" element={<RootRedirect />} />
+              <Route path="/" element={<LandingPage />} />
               <Route path="/login" element={<LoginPage initialMode="login" />} />
               <Route path="/register" element={<LoginPage initialMode="register" />} />
 

@@ -1,0 +1,6 @@
+{
+  "name": "Smart Campus Canteen",
+  "description": "Online food ordering, advance pre-ordering, live token tracking, and staff operations console connected to Supabase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

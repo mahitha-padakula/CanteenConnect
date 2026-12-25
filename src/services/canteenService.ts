@@ -138,12 +138,18 @@ export async function deleteMenuItem(id: number): Promise<void> {
   if (error) throw error;
 }
 
+function generateUniqueId(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+}
+
 /**
- * Attempts uploading a food image only if a Supabase Storage bucket named `menu-images`
- * exists and permits upload under the current user's session.
- * Never fakes a successful upload if the bucket or policy is missing.
+ * Uploads a food image as a unique, item-scoped file to the Supabase Storage bucket `menu-images`.
+ * Never overwrites another item's file and never fakes success if the bucket/policy is missing.
  */
-export async function tryUploadMenuImage(file: File): Promise<string> {
+export async function tryUploadMenuImage(file: File, itemId?: number | string): Promise<string> {
   const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
   if (!allowedTypes.includes(file.type)) {
     throw new Error('Please choose a JPEG, PNG, WebP, or GIF image.');
@@ -154,15 +160,23 @@ export async function tryUploadMenuImage(file: File): Promise<string> {
 
   const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg';
   const safeExt = /^[a-z0-9]+$/.test(ext) ? ext : 'jpg';
-  const fileName = `menu/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${safeExt}`;
+  const safeItemSegment =
+    itemId !== undefined && itemId !== null && String(itemId).trim() !== ''
+      ? `item-${String(itemId).replace(/[^a-zA-Z0-9_-]/g, '')}`
+      : 'item-new';
+  const fileName = `menu/${safeItemSegment}-${Date.now()}-${generateUniqueId()}.${safeExt}`;
 
   const { error: uploadError } = await supabase.storage
     .from('menu-images')
-    .upload(fileName, file, { cacheControl: '3600', upsert: false });
+    .upload(fileName, file, {
+      cacheControl: '3600',
+      upsert: false,
+      contentType: file.type,
+    });
 
   if (uploadError) {
     throw new Error(
-      `Storage upload is unavailable (${uploadError.message}). Paste a direct image URL instead.`
+      `Storage upload failed (${uploadError.message}). Ensure the "menu-images" bucket exists in Supabase Storage with upload permissions for staff, or paste a direct image URL.`
     );
   }
 

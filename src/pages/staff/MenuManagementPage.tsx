@@ -1,26 +1,22 @@
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Plus,
   Pencil,
   Trash2,
   Search,
   UtensilsCrossed,
-  X,
-  Loader2,
-  Upload,
   AlertCircle,
 } from 'lucide-react';
 import { supabase } from '@/src/lib/supabase';
 import {
-  createMenuItem,
   deleteMenuItem,
   fetchMenuItems,
-  tryUploadMenuImage,
   updateMenuItem,
 } from '@/src/services/canteenService';
 import { useToast } from '@/src/contexts/ToastContext';
 import type { MenuCategory, MenuItem } from '@/src/types/database';
 import { FoodImage } from '@/src/components/common/FoodImage';
+import { MenuItemModal } from '@/src/components/staff/MenuItemModal';
 import { ConfirmDialog } from '@/src/components/common/ConfirmDialog';
 import { PageLoader } from '@/src/components/common/LoadingState';
 import { EmptyState } from '@/src/components/common/EmptyState';
@@ -30,28 +26,13 @@ import {
   formatCurrency,
   getFriendlyErrorMessage,
   getItemAvailability,
-  isSafeUrl,
 } from '@/src/utils/format';
 
-interface FormState {
-  name: string;
-  description: string;
-  price: string;
-  category: MenuCategory;
-  image_url: string;
-  stock_quantity: string;
-  is_enabled: boolean;
+interface ModalSession {
+  open: boolean;
+  item: MenuItem | null;
+  sessionKey: number;
 }
-
-const EMPTY_FORM: FormState = {
-  name: '',
-  description: '',
-  price: '',
-  category: 'snacks',
-  image_url: '',
-  stock_quantity: '20',
-  is_enabled: true,
-};
 
 export function MenuManagementPage() {
   const { showToast } = useToast();
@@ -61,12 +42,11 @@ export function MenuManagementPage() {
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<'all' | MenuCategory>('all');
 
-  const [modalOpen, setModalOpen] = useState(false);
-  const [editingItem, setEditingItem] = useState<MenuItem | null>(null);
-  const [form, setForm] = useState<FormState>(EMPTY_FORM);
-  const [formError, setFormError] = useState<string | null>(null);
-  const [saving, setSaving] = useState(false);
-  const [uploadingImage, setUploadingImage] = useState(false);
+  const [modalSession, setModalSession] = useState<ModalSession>({
+    open: false,
+    item: null,
+    sessionKey: 0,
+  });
 
   const [deleteTarget, setDeleteTarget] = useState<MenuItem | null>(null);
   const [deleting, setDeleting] = useState(false);
@@ -109,94 +89,27 @@ export function MenuManagementPage() {
   }, [items, search, categoryFilter]);
 
   const openAdd = () => {
-    setEditingItem(null);
-    setForm(EMPTY_FORM);
-    setFormError(null);
-    setModalOpen(true);
+    setModalSession((prev) => ({
+      open: true,
+      item: null,
+      sessionKey: prev.sessionKey + 1,
+    }));
   };
 
   const openEdit = (item: MenuItem) => {
-    setEditingItem(item);
-    setForm({
-      name: item.name,
-      description: item.description ?? '',
-      price: String(item.price),
-      category: item.category,
-      image_url: item.image_url ?? '',
-      stock_quantity: String(item.stock_quantity),
-      is_enabled: item.is_enabled,
-    });
-    setFormError(null);
-    setModalOpen(true);
+    setModalSession((prev) => ({
+      open: true,
+      item,
+      sessionKey: prev.sessionKey + 1,
+    }));
   };
 
-  const handleImageUpload = async (file: File | null) => {
-    if (!file) return;
-    setUploadingImage(true);
-    setFormError(null);
-    try {
-      const publicUrl = await tryUploadMenuImage(file);
-      setForm((prev) => ({ ...prev, image_url: publicUrl }));
-      showToast('Image uploaded', 'Menu image URL populated from Supabase Storage.', 'success');
-    } catch (err) {
-      setFormError(getFriendlyErrorMessage(err));
-    } finally {
-      setUploadingImage(false);
-    }
-  };
-
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    if (saving) return;
-    setFormError(null);
-
-    const trimmedName = form.name.trim();
-    const parsedPrice = Number(form.price);
-    const parsedStock = Number(form.stock_quantity);
-
-    if (!trimmedName) {
-      setFormError('Food name is required.');
-      return;
-    }
-    if (!Number.isFinite(parsedPrice) || parsedPrice < 0) {
-      setFormError('Price must be a valid non-negative number.');
-      return;
-    }
-    if (!Number.isInteger(parsedStock) || parsedStock < 0) {
-      setFormError('Stock quantity must be a whole number of 0 or more.');
-      return;
-    }
-    if (form.image_url.trim() && !isSafeUrl(form.image_url.trim())) {
-      setFormError('Image URL must start with http:// or https://.');
-      return;
-    }
-
-    setSaving(true);
-    try {
-      const payload = {
-        name: trimmedName,
-        description: form.description.trim() || null,
-        price: parsedPrice,
-        category: form.category,
-        image_url: form.image_url.trim() || null,
-        stock_quantity: parsedStock,
-        is_enabled: form.is_enabled,
-      };
-
-      if (editingItem) {
-        await updateMenuItem(editingItem.id, payload);
-        showToast('Item updated', `${trimmedName} has been updated.`, 'success');
-      } else {
-        await createMenuItem(payload);
-        showToast('Item added', `${trimmedName} is now on the menu.`, 'success');
-      }
-      setModalOpen(false);
-      await loadMenu();
-    } catch (err) {
-      setFormError(getFriendlyErrorMessage(err, 'Unable to save menu item.'));
-    } finally {
-      setSaving(false);
-    }
+  const closeModal = () => {
+    setModalSession((prev) => ({
+      ...prev,
+      open: false,
+      item: null,
+    }));
   };
 
   const handleToggleEnabled = async (item: MenuItem) => {
@@ -342,7 +255,11 @@ export function MenuManagementPage() {
               >
                 <div className="flex gap-3.5 p-4">
                   <div className="h-20 w-24 shrink-0 overflow-hidden rounded-xl border border-[#E8E1F2] bg-[#FAF8FD]">
-                    <FoodImage src={item.image_url} alt={item.name} />
+                    <FoodImage
+                      key={`${item.id}-${item.image_url ?? 'placeholder'}`}
+                      src={item.image_url}
+                      alt={item.name}
+                    />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2 text-xs text-[#5B4E73]">
@@ -417,182 +334,17 @@ export function MenuManagementPage() {
         </div>
       )}
 
-      {/* Add / Edit Modal */}
-      {modalOpen && (
-        <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#1F1635]/40 p-4 backdrop-blur-[2px]"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#E8E1F2] bg-white p-6 shadow-xl">
-            <div className="flex items-center justify-between border-b border-[#F0EAF7] pb-4">
-              <h2 className="text-lg font-bold text-[#1F1635]">
-                {editingItem ? 'Edit Menu Item' : 'Add Menu Item'}
-              </h2>
-              <button
-                type="button"
-                onClick={() => setModalOpen(false)}
-                className="rounded-lg p-1.5 text-[#5B4E73] hover:bg-[#F3E8FF]"
-                aria-label="Close modal"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-
-            {formError && (
-              <div className="mt-4 flex items-start gap-2 rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-3 text-xs text-[#991B1B]">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#DC2626]" />
-                <span>{formError}</span>
-              </div>
-            )}
-
-            <form onSubmit={handleSubmit} className="mt-4 space-y-4">
-              <div>
-                <label htmlFor="item-name" className="mb-1 block text-sm font-medium text-[#1F1635]">
-                  Food name
-                </label>
-                <input
-                  id="item-name"
-                  type="text"
-                  required
-                  value={form.name}
-                  onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
-                  placeholder="Masala Dosa"
-                  className="w-full rounded-xl border border-[#E8E1F2] px-3.5 py-2.5 text-sm focus:border-[#6D28D9] focus:outline-none focus:ring-2 focus:ring-[#6D28D9]/15"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="item-desc" className="mb-1 block text-sm font-medium text-[#1F1635]">
-                  Description
-                </label>
-                <textarea
-                  id="item-desc"
-                  rows={2}
-                  value={form.description}
-                  onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))}
-                  placeholder="Crispy rice crepe served with coconut chutney and sambar."
-                  className="w-full rounded-xl border border-[#E8E1F2] px-3.5 py-2 text-sm focus:border-[#6D28D9] focus:outline-none focus:ring-2 focus:ring-[#6D28D9]/15"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <div>
-                  <label htmlFor="item-price" className="mb-1 block text-sm font-medium text-[#1F1635]">
-                    Price (₹)
-                  </label>
-                  <input
-                    id="item-price"
-                    type="number"
-                    min="0"
-                    step="0.01"
-                    required
-                    value={form.price}
-                    onChange={(e) => setForm((p) => ({ ...p, price: e.target.value }))}
-                    className="w-full rounded-xl border border-[#E8E1F2] px-3.5 py-2.5 font-mono text-sm tabular-nums focus:border-[#6D28D9] focus:outline-none focus:ring-2 focus:ring-[#6D28D9]/15"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="item-stock" className="mb-1 block text-sm font-medium text-[#1F1635]">
-                    Stock qty
-                  </label>
-                  <input
-                    id="item-stock"
-                    type="number"
-                    min="0"
-                    step="1"
-                    required
-                    value={form.stock_quantity}
-                    onChange={(e) => setForm((p) => ({ ...p, stock_quantity: e.target.value }))}
-                    className="w-full rounded-xl border border-[#E8E1F2] px-3.5 py-2.5 font-mono text-sm tabular-nums focus:border-[#6D28D9] focus:outline-none focus:ring-2 focus:ring-[#6D28D9]/15"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="item-cat" className="mb-1 block text-sm font-medium text-[#1F1635]">
-                    Category
-                  </label>
-                  <select
-                    id="item-cat"
-                    value={form.category}
-                    onChange={(e) =>
-                      setForm((p) => ({ ...p, category: e.target.value as MenuCategory }))
-                    }
-                    className="w-full rounded-xl border border-[#E8E1F2] bg-white px-3 py-2.5 text-sm focus:border-[#6D28D9] focus:outline-none focus:ring-2 focus:ring-[#6D28D9]/15"
-                  >
-                    <option value="breakfast">Breakfast</option>
-                    <option value="lunch">Lunch</option>
-                    <option value="snacks">Snacks</option>
-                    <option value="beverages">Beverages</option>
-                    <option value="other">Other</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label htmlFor="item-img" className="mb-1 block text-sm font-medium text-[#1F1635]">
-                  Image URL
-                </label>
-                <div className="flex gap-2">
-                  <input
-                    id="item-img"
-                    type="url"
-                    value={form.image_url}
-                    onChange={(e) => setForm((p) => ({ ...p, image_url: e.target.value }))}
-                    placeholder="https://example.com/food.jpg"
-                    className="flex-1 rounded-xl border border-[#E8E1F2] px-3.5 py-2.5 text-sm focus:border-[#6D28D9] focus:outline-none focus:ring-2 focus:ring-[#6D28D9]/15"
-                  />
-                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#E8E1F2] bg-[#FAF8FD] px-3 py-2 text-xs font-semibold text-[#4C1D95] hover:bg-[#F3E8FF] whitespace-nowrap">
-                    {uploadingImage ? (
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                    ) : (
-                      <Upload className="h-4 w-4" />
-                    )}
-                    <span>Upload</span>
-                    <input
-                      type="file"
-                      accept="image/jpeg,image/png,image/webp,image/gif"
-                      className="hidden"
-                      disabled={uploadingImage}
-                      onChange={(e) => void handleImageUpload(e.target.files?.[0] ?? null)}
-                    />
-                  </label>
-                </div>
-                <p className="mt-1 text-[11px] text-[#7B6E94]">
-                  Paste a direct URL, or upload if your Supabase project has a{' '}
-                  <code className="font-mono">menu-images</code> Storage bucket configured.
-                </p>
-              </div>
-
-              <label className="flex items-center gap-2.5 rounded-xl border border-[#E8E1F2] bg-[#FAF8FD] p-3 text-sm font-medium text-[#1F1635]">
-                <input
-                  type="checkbox"
-                  checked={form.is_enabled}
-                  onChange={(e) => setForm((p) => ({ ...p, is_enabled: e.target.checked }))}
-                  className="h-4 w-4 rounded accent-[#6D28D9]"
-                />
-                <span>Enable item for student ordering (when stock &gt; 0)</span>
-              </label>
-
-              <div className="flex flex-col-reverse gap-2.5 border-t border-[#F0EAF7] pt-4 sm:flex-row sm:justify-end">
-                <button
-                  type="button"
-                  onClick={() => setModalOpen(false)}
-                  className="rounded-xl border border-[#E8E1F2] bg-white px-4 py-2.5 text-sm font-semibold text-[#1F1635] hover:bg-[#FAF8FD]"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={saving}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#6D28D9] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#4C1D95] disabled:opacity-60"
-                >
-                  {saving && <Loader2 className="h-4 w-4 animate-spin" />}
-                  <span>{editingItem ? 'Save Changes' : 'Add Item'}</span>
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
+      {modalSession.open && (
+        <MenuItemModal
+          key={
+            modalSession.item
+              ? `edit-${modalSession.item.id}-${modalSession.sessionKey}`
+              : `add-${modalSession.sessionKey}`
+          }
+          editingItem={modalSession.item}
+          onClose={closeModal}
+          onSaved={loadMenu}
+        />
       )}
 
       <ConfirmDialog

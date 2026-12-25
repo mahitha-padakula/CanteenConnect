@@ -398,7 +398,11 @@ export function CheckoutPage() {
               {items.map(({ item, quantity }) => (
                 <li key={item.id} className="flex items-center gap-3 py-3 first:pt-0">
                   <div className="h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-[#E8E1F2]">
-                    <FoodImage src={item.image_url} alt={item.name} />
+                    <FoodImage
+                      key={`${item.id}-${item.image_url ?? 'placeholder'}`}
+                      src={item.image_url}
+                      alt={item.name}
+                    />
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-semibold text-[#1F1635]">{item.name}</p>

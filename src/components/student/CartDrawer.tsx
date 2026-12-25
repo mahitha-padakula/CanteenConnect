@@ -74,7 +74,11 @@ export function CartDrawer() {
               {items.map(({ item, quantity }) => (
                 <li key={item.id} className="flex gap-3.5 py-4 first:pt-0">
                   <div className="h-18 w-18 shrink-0 overflow-hidden rounded-xl border border-[#E8E1F2] bg-[#FAF8FD]">
-                    <FoodImage src={item.image_url} alt={item.name} />
+                    <FoodImage
+                      key={`${item.id}-${item.image_url ?? 'placeholder'}`}
+                      src={item.image_url}
+                      alt={item.name}
+                    />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">

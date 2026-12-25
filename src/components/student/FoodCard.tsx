@@ -19,6 +19,7 @@ export function FoodCard({ item, cartQuantity, onAdd, onUpdateQty }: FoodCardPro
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E8E1F2] bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#4C1D95]/6">
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F3E8FF]/40">
         <FoodImage
+          key={`${item.id}-${item.image_url ?? 'placeholder'}`}
           src={item.image_url}
           alt={item.name}
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"

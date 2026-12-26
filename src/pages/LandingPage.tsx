@@ -1,33 +1,49 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
   ArrowRight,
+  BarChart3,
   Bell,
   CalendarClock,
   Check,
-  ChefHat,
   Clock,
   HelpCircle,
   LayoutDashboard,
   Menu,
+  ShieldCheck,
   ShoppingCart,
+  Smile,
   Ticket,
   Timer,
+  User,
   Users,
   UtensilsCrossed,
   X,
+  Zap,
 } from 'lucide-react';
-import { BrandMark } from '@/src/components/common/BrandMark';
+import { BrandMark, ORIGINAL_LOGO_SRC } from '@/src/components/common/BrandMark';
+import { FoodImage } from '@/src/components/common/FoodImage';
 import { useAuth } from '@/src/contexts/AuthContext';
-import heroImage from '@/src/assets/images/landing_canteen_hero_1798213807217.jpg';
-import solutionImage from '@/src/assets/images/landing_pickup_solution_1798213808600.jpg';
+import { fetchMenuItems } from '@/src/services/canteenService';
+import type { MenuItem } from '@/src/types/database';
+import { CATEGORY_LABELS, formatCurrency } from '@/src/utils/format';
+
+const CAMPUS_HERO_SRC = '/assets/aistudio/campus_c387b172.jpg';
 
 const NAV_LINKS = [
-  { label: 'Home', href: '#home' },
-  { label: 'Features', href: '#features' },
-  { label: 'How It Works', href: '#how-it-works' },
-  { label: 'Benefits', href: '#benefits' },
+  { id: 'home', label: 'Home', href: '#home' },
+  { id: 'menu', label: 'Menu', href: '#menu' },
+  { id: 'about', label: 'About', href: '#about' },
+  { id: 'features', label: 'Features', href: '#features' },
+  { id: 'contact', label: 'Contact', href: '#contact' },
+] as const;
+
+const HERO_HIGHLIGHTS = [
+  { icon: Zap, label: 'Fast Ordering' },
+  { icon: ShieldCheck, label: 'Secure & Reliable' },
+  { icon: BarChart3, label: 'Live Updates' },
+  { icon: Smile, label: 'A Better Campus Experience' },
 ] as const;
 
 const PROBLEMS = [
@@ -35,35 +51,35 @@ const PROBLEMS = [
     icon: Clock,
     title: 'Long peak-hour queues',
     description:
-      'Break times create crowded lines at the counter, leaving students with less time to eat between classes.',
+      'Busy class breaks create crowded lines at the counter, leaving less time to enjoy meals.',
   },
   {
     icon: AlertTriangle,
     title: 'Popular items running out',
     description:
-      'High-demand meals sell out quickly, often after students have already waited in line to place an order.',
+      'High-demand dishes can sell out quickly after students have already waited in line.',
   },
   {
     icon: HelpCircle,
-    title: 'Unclear food availability',
+    title: 'Uncertain availability',
     description:
-      'Without a digital menu, students cannot reliably tell which items are currently in stock before walking over.',
+      'Without a live digital menu, it is hard to know what is currently in stock before walking over.',
   },
   {
     icon: Users,
     title: 'Waiting twice at the counter',
     description:
-      'Traditional ordering requires lining up once to place an order and waiting again to collect prepared food.',
+      'Manual ordering requires waiting once to place an order and again to collect your food.',
   },
 ] as const;
 
 const SOLUTIONS = [
-  'View the available food menu',
-  'Check food prices and availability',
-  'Order food digitally',
-  'Choose immediate or advance ordering',
-  'Receive digital tokens',
-  'Track order preparation and collection status',
+  'View the available food menu and live prices',
+  'Order food digitally from anywhere on campus',
+  'Choose immediate ordering or advance pre-ordering',
+  'Receive automatic digital tokens for each order',
+  'Track preparation and pickup status in real time',
+  'Collect prepared orders with organized pickup slots',
 ] as const;
 
 const FEATURES = [
@@ -71,156 +87,121 @@ const FEATURES = [
     number: '01',
     icon: UtensilsCrossed,
     title: 'Digital Food Menu',
-    description: 'View food items, images, prices and availability before heading to the counter.',
-    span: 'lg:col-span-7',
-    featured: true,
+    description: 'Browse food items, real images, prices, and current availability.',
   },
   {
     number: '02',
     icon: ShoppingCart,
     title: 'Smart Ordering',
-    description: 'Add items to the cart, adjust quantities, and place orders online.',
-    span: 'lg:col-span-5',
-    featured: true,
+    description: 'Add meals to your cart, manage quantities, and place orders online.',
   },
   {
     number: '03',
     icon: CalendarClock,
     title: 'Advance Pre-ordering',
-    description: 'Plan food pickup ahead of time to fit around your class schedule.',
-    span: 'lg:col-span-4',
-    featured: false,
+    description: 'Plan your food pickup ahead of time around classes and breaks.',
   },
   {
     number: '04',
     icon: Ticket,
     title: 'Digital Tokens',
-    description: 'Receive a token for clear order identification at the pickup counter.',
-    span: 'lg:col-span-4',
-    featured: false,
+    description: 'Receive a unique token for clear order identification at pickup.',
   },
   {
     number: '05',
     icon: Timer,
     title: 'Live Order Tracking',
-    description: 'Follow order progress from placement through preparation and readiness.',
-    span: 'lg:col-span-4',
-    featured: false,
+    description: 'Follow your order from placement through preparation and readiness.',
   },
   {
     number: '06',
     icon: Clock,
     title: 'Pickup Management',
-    description: 'Manage convenient pickup slots to keep counter collection organized.',
-    span: 'lg:col-span-4',
-    featured: false,
+    description: 'Select organized pickup slots to reduce counter crowding.',
   },
   {
     number: '07',
     icon: LayoutDashboard,
     title: 'Staff Dashboard',
-    description: 'Manage food items, stock availability, and incoming canteen orders in one place.',
-    span: 'lg:col-span-4',
-    featured: false,
+    description: 'Manage menu items, stock quantities, and incoming orders centrally.',
   },
   {
     number: '08',
     icon: Bell,
     title: 'Notifications',
-    description: 'Receive order updates so you know when your meal status changes.',
-    span: 'lg:col-span-4',
-    featured: false,
+    description: 'Get timely order updates whenever your meal status changes.',
   },
 ] as const;
 
 const STEPS = [
-  {
-    step: '01',
-    title: 'Login',
-    description: 'Access your student account.',
-  },
-  {
-    step: '02',
-    title: 'Browse',
-    description: 'Explore the food menu and availability.',
-  },
-  {
-    step: '03',
-    title: 'Order',
-    description: 'Add food to your cart and place your order.',
-  },
-  {
-    step: '04',
-    title: 'Collect',
-    description: 'Track your token and collect your food when ready.',
-  },
+  { step: '01', title: 'Login', description: 'Sign in with your student account.' },
+  { step: '02', title: 'Browse', description: 'Explore the live menu and availability.' },
+  { step: '03', title: 'Order', description: 'Add food to your cart and confirm.' },
+  { step: '04', title: 'Collect', description: 'Track your token and pick up when ready.' },
 ] as const;
 
 const STUDENT_BENEFITS = [
   'Reduced time spent in physical ordering queues.',
-  'Better visibility of food availability.',
-  'Convenient digital ordering.',
-  'Easier order tracking.',
+  'Better visibility of current food availability.',
+  'Convenient digital ordering and pre-ordering.',
+  'Easier token-based order tracking.',
 ] as const;
 
 const STAFF_BENEFITS = [
-  'Centralized order management.',
-  'Easier menu and stock updates.',
-  'Better visibility of incoming orders.',
-  'Organized food collection.',
+  'Centralized order management dashboard.',
+  'Easier menu, image, and stock updates.',
+  'Clearer visibility of incoming orders.',
+  'More organized food collection at pickup.',
 ] as const;
-
-function MediaFrame({
-  src,
-  alt,
-  fallbackTitle,
-  className = '',
-}: {
-  src: string;
-  alt: string;
-  fallbackTitle: string;
-  className?: string;
-}) {
-  const [failed, setFailed] = useState(false);
-
-  return (
-    <div
-      className={`relative overflow-hidden rounded-2xl border border-[#E8E1F2] bg-[#F3E8FF] ${className}`}
-    >
-      {failed ? (
-        <div className="flex h-full min-h-[260px] flex-col items-center justify-center gap-3 p-8 text-center">
-          <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-[#6D28D9]">
-            <ChefHat className="h-6 w-6" aria-hidden="true" />
-          </span>
-          <p className="font-[var(--font-display)] text-base font-semibold text-[#1F1635]">
-            {fallbackTitle}
-          </p>
-        </div>
-      ) : (
-        <img
-          src={src}
-          alt={alt}
-          referrerPolicy="no-referrer"
-          onError={() => setFailed(true)}
-          className="h-full w-full object-cover"
-        />
-      )}
-    </div>
-  );
-}
 
 export function LandingPage() {
   const { user, profile, loading } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeNav, setActiveNav] = useState<string>('home');
+
+  const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
+  const [menuLoading, setMenuLoading] = useState(true);
+  const [menuError, setMenuError] = useState<string | null>(null);
 
   const isSignedIn = !loading && Boolean(user && profile);
   const dashboardPath = profile?.role === 'staff' ? '/staff' : '/student';
   const authActionPath = isSignedIn ? dashboardPath : '/login';
   const authActionLabel = isSignedIn ? 'Dashboard' : 'Login';
+  const orderTargetPath = isSignedIn
+    ? profile?.role === 'staff'
+      ? '/staff'
+      : '/student/menu'
+    : '/login';
 
-  const scrollToSection = (href: string) => {
+  useEffect(() => {
+    let active = true;
+
+    const loadPreviewMenu = async () => {
+      try {
+        setMenuLoading(true);
+        setMenuError(null);
+        const items = await fetchMenuItems();
+        if (active) {
+          setMenuItems(items.filter((item) => item.is_enabled));
+        }
+      } catch {
+        if (active) {
+          setMenuError('Sign in to view the live canteen menu and current stock.');
+        }
+      } finally {
+        if (active) setMenuLoading(false);
+      }
+    };
+
+    void loadPreviewMenu();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const scrollToSection = (id: string) => {
+    setActiveNav(id);
     setMobileMenuOpen(false);
-    const id = href.replace('#', '');
     const target = document.getElementById(id);
     if (target) {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -229,49 +210,54 @@ export function LandingPage() {
 
   return (
     <div id="home" className="min-h-screen bg-[#FFFFFF] text-[#1F1635]">
-      {/* Sticky Header — strict 3-zone contract */}
-      <header className="sticky top-0 z-40 border-b border-[#E8E1F2] bg-white/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
-          {/* Zone 1: Brand */}
+      {/* Dark Royal Purple Navigation Bar */}
+      <header className="sticky top-0 z-40 border-b border-[#DDAA38]/25 bg-[#2E1065]/98 shadow-[0_6px_24px_-12px_rgba(31,22,53,0.55)] backdrop-blur-sm">
+        <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+          {/* Left: Original Logo + Project Name */}
           <a
             href="#home"
             onClick={(e) => {
               e.preventDefault();
-              scrollToSection('#home');
+              scrollToSection('home');
             }}
-            className="whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6D28D9]"
             aria-label="Smart Campus Canteen home"
+            className="shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DDAA38]"
           >
-            <BrandMark />
+            <BrandMark inverted stacked size="md" />
           </a>
 
-          {/* Zone 2: Primary navigation */}
-          <nav
-            aria-label="Primary navigation"
-            className="hidden items-center gap-7 md:flex"
-          >
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection(link.href);
-                }}
-                className="whitespace-nowrap shrink-0 text-sm font-medium text-[#5B4E73] transition-colors duration-150 hover:text-[#6D28D9] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6D28D9]"
-              >
-                {link.label}
-              </a>
-            ))}
+          {/* Center: Navigation Links */}
+          <nav aria-label="Primary navigation" className="hidden items-center gap-2 md:flex lg:gap-4">
+            {NAV_LINKS.map((link) => {
+              const isActive = activeNav === link.id;
+              return (
+                <a
+                  key={link.id}
+                  href={link.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToSection(link.id);
+                  }}
+                  className={`whitespace-nowrap shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DDAA38] ${
+                    isActive
+                      ? 'bg-[#6D28D9] text-white shadow-sm'
+                      : 'text-white/90 hover:bg-[#4C1D95] hover:text-[#F6D77A]'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
           </nav>
 
-          {/* Zone 3: Primary action + mobile trigger */}
+          {/* Right: Gold Login Button + Mobile Trigger */}
           <div className="flex items-center gap-2 shrink-0">
             <Link
               to={authActionPath}
-              className="hidden items-center justify-center rounded-xl bg-[#6D28D9] px-5 py-2 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#4C1D95] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D28D9] whitespace-nowrap shrink-0 md:inline-flex"
+              className="hidden items-center justify-center gap-2 rounded-full bg-[#DDAA38] px-5 py-2.5 text-sm font-bold text-[#1F1635] shadow-sm transition-colors duration-150 hover:bg-[#F6D77A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F6D77A] whitespace-nowrap shrink-0 md:inline-flex"
             >
-              {authActionLabel}
+              <User className="h-4 w-4" aria-hidden="true" />
+              <span>{authActionLabel}</span>
             </Link>
 
             <button
@@ -280,40 +266,48 @@ export function LandingPage() {
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-landing-nav"
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E8E1F2] text-[#1F1635] transition-colors duration-150 hover:bg-[#F3E8FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D28D9] md:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#DDAA38]/40 bg-[#4C1D95]/60 text-white transition-colors hover:bg-[#6D28D9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DDAA38] md:hidden"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile navigation drawer */}
+        {/* Mobile Drawer */}
         {mobileMenuOpen && (
           <nav
             id="mobile-landing-nav"
             aria-label="Mobile navigation"
-            className="border-t border-[#E8E1F2] bg-white px-4 pb-5 pt-3 md:hidden"
+            className="border-t border-[#DDAA38]/20 bg-[#2E1065] px-4 pb-5 pt-3 md:hidden"
           >
             <div className="flex flex-col gap-1">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection(link.href);
-                  }}
-                  className="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-[#1F1635] transition-colors duration-150 hover:bg-[#F3E8FF] hover:text-[#4C1D95]"
-                >
-                  {link.label}
-                </a>
-              ))}
+              {NAV_LINKS.map((link) => {
+                const isActive = activeNav === link.id;
+                return (
+                  <a
+                    key={link.id}
+                    href={link.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollToSection(link.id);
+                    }}
+                    className={`flex min-h-[44px] items-center rounded-xl px-4 text-sm font-medium transition-colors ${
+                      isActive
+                        ? 'bg-[#6D28D9] text-white'
+                        : 'text-white/90 hover:bg-[#4C1D95] hover:text-[#F6D77A]'
+                    }`}
+                  >
+                    {link.label}
+                  </a>
+                );
+              })}
               <Link
                 to={authActionPath}
                 onClick={() => setMobileMenuOpen(false)}
-                className="mt-2 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-[#6D28D9] px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#4C1D95]"
+                className="mt-2 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#DDAA38] px-5 py-2.5 text-sm font-bold text-[#1F1635] transition-colors hover:bg-[#F6D77A]"
               >
-                {authActionLabel}
+                <User className="h-4 w-4" aria-hidden="true" />
+                <span>{authActionLabel}</span>
               </Link>
             </div>
           </nav>
@@ -321,139 +315,299 @@ export function LandingPage() {
       </header>
 
       <main>
-        {/* Hero Section */}
-        <section className="relative bg-gradient-to-b from-[#FAF8FD] via-white to-white">
-          <div className="mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-16 lg:px-8 lg:pb-28 lg:pt-20">
-            <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-14">
-              <div className="flex flex-col justify-center lg:col-span-6">
-                <p className="text-sm font-medium text-[#6D28D9]">
-                  Campus Dining Platform
-                </p>
-                <h1 className="mt-4 font-[var(--font-display)] text-[clamp(2.2rem,4vw,3.5rem)] font-bold leading-[1.1] tracking-[-0.025em] text-[#1F1635]">
-                  Smart Campus Canteen – Skip the Queue, Enjoy Your Food.
+        {/* Hero Section with RGUKT RK Valley Campus Photograph & Original Emblem */}
+        <section className="relative overflow-hidden bg-[#2E1065]">
+          {/* Campus Photo Background */}
+          <img
+            src={CAMPUS_HERO_SRC}
+            alt="RGUKT RK Valley campus building and greenery"
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          />
+          {/* Directional Royal Purple Overlay so text is legible while campus remains visible */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(100deg, rgba(46,16,101,0.94) 0%, rgba(76,29,149,0.82) 38%, rgba(76,29,149,0.42) 68%, rgba(46,16,101,0.52) 100%)',
+            }}
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#2E1065]/85 to-transparent"
+            aria-hidden="true"
+          />
+
+          <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-14 sm:px-6 sm:pb-12 sm:pt-20 lg:px-8 lg:pb-14 lg:pt-24">
+            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+              {/* Left Hero Copy */}
+              <div className="lg:col-span-7">
+                <h1 className="font-[var(--font-display)] text-[clamp(2.5rem,5.2vw,4.35rem)] font-extrabold leading-[1.06] tracking-tight text-white">
+                  Smart Campus
+                  <span className="block text-[#DDAA38]">Canteen</span>
                 </h1>
-                <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5B4E73] sm:text-lg">
-                  Make campus food ordering easier with digital menus, online pre-ordering,
-                  real-time order updates and convenient pickup management.
+
+                <div className="mt-4 inline-block">
+                  <p className="font-[var(--font-display)] text-lg font-bold italic tracking-tight text-white sm:text-2xl">
+                    Smart Ordering. Better Campus Dining.
+                  </p>
+                  <div className="mt-2 h-1 w-full rounded-full bg-gradient-to-r from-[#DDAA38] via-[#F6D77A] to-[#DDAA38]/20" />
+                </div>
+
+                <p className="mt-6 max-w-lg text-base leading-relaxed text-[#F3E8FF] sm:text-lg">
+                  Order your favourite food, check live menu availability, and get real-time order
+                  updates &mdash; all in one place!
                 </p>
 
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
                   <Link
-                    to="/login"
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#6D28D9] px-6 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#4C1D95] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D28D9] whitespace-nowrap shrink-0"
+                    to={orderTargetPath}
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-[#DDAA38] px-7 py-3 text-sm font-bold text-[#1F1635] shadow-[0_10px_28px_-10px_rgba(221,170,56,0.75)] transition-colors duration-150 hover:bg-[#F6D77A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F6D77A] whitespace-nowrap shrink-0 sm:text-base"
                   >
-                    <span>Get Started</span>
+                    <UtensilsCrossed className="h-4 w-4" aria-hidden="true" />
+                    <span>Order Now</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
 
                   <a
-                    href="#features"
+                    href="#menu"
                     onClick={(e) => {
                       e.preventDefault();
-                      scrollToSection('#features');
+                      scrollToSection('menu');
                     }}
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[#E8E1F2] bg-white px-6 py-3 text-sm font-semibold text-[#4C1D95] transition-colors duration-150 hover:bg-[#F3E8FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D28D9] whitespace-nowrap shrink-0"
+                    className="inline-flex min-h-[48px] items-center justify-center rounded-full border-2 border-white/80 bg-[#2E1065]/40 px-7 py-3 text-sm font-semibold text-white backdrop-blur-[2px] transition-colors duration-150 hover:border-[#F6D77A] hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white whitespace-nowrap shrink-0 sm:text-base"
                   >
-                    Explore Features
+                    Explore Menu
                   </a>
                 </div>
               </div>
 
-              <div className="lg:col-span-6">
-                <MediaFrame
-                  src={heroImage}
-                  alt="Bright modern university campus canteen counter with freshly prepared meals, dosa, grain bowls, sandwiches, and purple ceramic mugs"
-                  fallbackTitle="Smart Campus Canteen"
-                  className="aspect-[4/3] w-full shadow-[0_18px_48px_-24px_rgba(76,29,149,0.28)] lg:h-full"
-                />
+              {/* Right: Original Unmodified Smart Campus Canteen Emblem */}
+              <div className="flex justify-center lg:col-span-5 lg:justify-start">
+                <div className="rounded-[2.25rem] bg-black p-1 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.65),0_0_48px_-12px_rgba(221,170,56,0.45)]">
+                  <img
+                    src={ORIGINAL_LOGO_SRC}
+                    alt="Smart Campus Canteen original gold and black logo"
+                    className="h-52 w-52 rounded-[2rem] object-contain sm:h-64 sm:w-64 lg:h-72 lg:w-72"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Benefits Strip (White rounded card bar matching reference) */}
+            <div className="mt-12 rounded-2xl border border-[#E8E1F2] bg-white px-4 py-4 shadow-[0_18px_45px_-20px_rgba(31,22,53,0.4)] sm:px-6 lg:mt-16">
+              <div className="grid grid-cols-1 divide-y divide-[#E8E1F2] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x lg:divide-[#E8E1F2]">
+                {HERO_HIGHLIGHTS.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={item.label}
+                      className="flex items-center justify-center gap-3 px-4 py-3 text-center sm:justify-start lg:justify-center lg:py-2"
+                    >
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F3E8FF] text-[#4C1D95]">
+                        <Icon className="h-4.5 w-4.5" aria-hidden="true" />
+                      </span>
+                      <span className="font-[var(--font-display)] text-sm font-bold text-[#1F1635] sm:text-[15px]">
+                        {item.label}
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>
         </section>
 
-        {/* Problem Section */}
+        {/* Live Menu Preview Section */}
         <section
-          id="problem"
-          className="scroll-mt-20 border-t border-[#E8E1F2] bg-[#FAF8FD] py-16 sm:py-24"
+          id="menu"
+          className="scroll-mt-20 border-b border-[#E8E1F2] bg-[#FAF8FD] py-16 sm:py-20"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-2xl">
-              <p className="text-sm font-medium text-[#6D28D9]">Campus Challenge</p>
-              <h2 className="mt-2 font-[var(--font-display)] text-3xl font-bold tracking-tight text-[#1F1635] sm:text-4xl">
-                The Problem We Want to Solve
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-[#5B4E73]">
-                Busy lunch breaks and manual counter queues make everyday canteen visits slower and
-                less predictable for students.
-              </p>
-            </div>
-
-            <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {PROBLEMS.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <article
-                    key={item.title}
-                    className="flex flex-col rounded-2xl border border-[#E8E1F2] bg-white p-6 transition-transform duration-200 hover:-translate-y-0.5"
-                  >
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F3E8FF] text-[#6D28D9]">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <h3 className="mt-5 font-[var(--font-display)] text-lg font-semibold leading-snug text-[#1F1635]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#5B4E73]">
-                      {item.description}
-                    </p>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* Solution Section */}
-        <section
-          id="solution"
-          className="scroll-mt-20 border-t border-[#E8E1F2] bg-white py-16 sm:py-24"
-        >
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-14">
-              <div className="order-2 lg:order-1 lg:col-span-6">
-                <MediaFrame
-                  src={solutionImage}
-                  alt="Organized campus canteen pickup counter with takeaway meal bag, healthy bowl, tiffin plate, and smartphone"
-                  fallbackTitle="Organized Canteen Pickup"
-                  className="aspect-[4/3] w-full shadow-[0_18px_48px_-24px_rgba(76,29,149,0.22)] lg:h-full"
-                />
-              </div>
-
-              <div className="order-1 flex flex-col justify-center lg:order-2 lg:col-span-6">
-                <p className="text-sm font-medium text-[#6D28D9]">Digital Workflow</p>
-                <h2 className="mt-2 font-[var(--font-display)] text-3xl font-bold tracking-tight text-[#1F1635] sm:text-4xl">
-                  Our Solution
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="text-sm font-semibold text-[#6D28D9]">Today&rsquo;s Menu</p>
+                <h2 className="mt-1 font-[var(--font-display)] text-3xl font-bold tracking-tight text-[#1F1635] sm:text-4xl">
+                  Fresh from the Campus Kitchen
                 </h2>
-                <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5B4E73]">
-                  Smart Campus Canteen connects students and canteen staff through a single digital
-                  platform built to make ordering, preparation, and collection easier to follow.
+              </div>
+              <Link
+                to={orderTargetPath}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#6D28D9] transition-colors hover:text-[#4C1D95] whitespace-nowrap shrink-0"
+              >
+                <span>{isSignedIn ? 'Open full menu' : 'Sign in to order'}</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+
+            {menuLoading ? (
+              <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                {[1, 2, 3, 4].map((skeleton) => (
+                  <div
+                    key={skeleton}
+                    className="h-72 animate-pulse rounded-2xl border border-[#E8E1F2] bg-white"
+                  />
+                ))}
+              </div>
+            ) : menuError ? (
+              <div className="mt-8 rounded-2xl border border-[#E8E1F2] bg-white p-8 text-center">
+                <p className="text-sm font-medium text-[#5B4E73]">{menuError}</p>
+                <Link
+                  to="/login"
+                  className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#6D28D9] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#4C1D95]"
+                >
+                  <span>Login to View Menu</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            ) : menuItems.length === 0 ? (
+              <div className="mt-8 rounded-2xl border border-[#E8E1F2] bg-white p-8 text-center">
+                <p className="text-base font-semibold text-[#1F1635]">
+                  Menu items will appear here as soon as canteen staff publishes them.
+                </p>
+                <p className="mt-1.5 text-sm text-[#5B4E73]">
+                  Sign in with your student or staff account to check live updates.
+                </p>
+              </div>
+            ) : (
+              <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                {menuItems.slice(0, 8).map((item) => {
+                  const inStock = item.is_available && item.stock_quantity > 0;
+                  return (
+                    <article
+                      key={item.id}
+                      className="flex flex-col overflow-hidden rounded-2xl border border-[#E8E1F2] bg-white shadow-sm transition-transform duration-200 hover:-translate-y-0.5"
+                    >
+                      <div className="aspect-[4/3] w-full overflow-hidden bg-[#F3E8FF]">
+                        <FoodImage
+                          key={`${item.id}-${item.image_url ?? 'placeholder'}`}
+                          src={item.image_url}
+                          alt={item.name}
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
+                      <div className="flex flex-1 flex-col p-4">
+                        <div className="flex items-start justify-between gap-2">
+                          <h3 className="font-[var(--font-display)] text-base font-bold text-[#1F1635]">
+                            {item.name}
+                          </h3>
+                          <span className="font-[var(--font-mono)] text-sm font-bold tabular-nums text-[#4C1D95] shrink-0">
+                            {formatCurrency(item.price)}
+                          </span>
+                        </div>
+                        <p className="mt-1 text-xs text-[#5B4E73]">
+                          {CATEGORY_LABELS[item.category]} &middot;{' '}
+                          <span
+                            className={
+                              inStock
+                                ? 'font-semibold text-[#6D28D9]'
+                                : 'font-semibold text-[#4C1D95]/60'
+                            }
+                          >
+                            {inStock ? 'Available' : 'Currently Unavailable'}
+                          </span>
+                        </p>
+                        {item.description && (
+                          <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#5B4E73]">
+                            {item.description}
+                          </p>
+                        )}
+                        <div className="mt-auto pt-4">
+                          <Link
+                            to={orderTargetPath}
+                            className={`inline-flex w-full items-center justify-center rounded-xl px-4 py-2 text-xs font-semibold transition-colors ${
+                              inStock
+                                ? 'bg-[#6D28D9] text-white hover:bg-[#4C1D95]'
+                                : 'bg-[#F3E8FF] text-[#4C1D95] hover:bg-[#E8E1F2]'
+                            }`}
+                          >
+                            {inStock ? 'Order via Portal' : 'View Details'}
+                          </Link>
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* About Section (Problem + Solution) */}
+        <section
+          id="about"
+          className="scroll-mt-20 border-b border-[#E8E1F2] bg-[#F3E8FF]/65 py-16 sm:py-20"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+              <div className="lg:col-span-6">
+                <p className="text-sm font-semibold text-[#6D28D9]">About the Platform</p>
+                <h2 className="mt-2 font-[var(--font-display)] text-3xl font-bold tracking-tight text-[#1F1635] sm:text-4xl">
+                  The Problem We Want to Solve
+                </h2>
+                <p className="mt-3 max-w-xl text-base leading-relaxed text-[#5B4E73]">
+                  Everyday campus break times bring predictable bottlenecks that slow down both
+                  students and canteen staff.
                 </p>
 
-                <ul className="mt-8 divide-y divide-[#E8E1F2] border-y border-[#E8E1F2]">
-                  {SOLUTIONS.map((point) => (
-                    <li
-                      key={point}
-                      className="flex items-center gap-3.5 py-3.5 text-sm font-medium text-[#1F1635] sm:text-[15px]"
-                    >
-                      <span
-                        className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#F3E8FF] text-[#6D28D9]"
-                        aria-hidden="true"
+                <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {PROBLEMS.map((problem) => {
+                    const Icon = problem.icon;
+                    return (
+                      <article
+                        key={problem.title}
+                        className="rounded-2xl border border-[#E8E1F2] bg-white p-5"
                       >
-                        <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
-                      </span>
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
+                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F3E8FF] text-[#4C1D95]">
+                          <Icon className="h-5 w-5" aria-hidden="true" />
+                        </span>
+                        <h3 className="mt-4 font-[var(--font-display)] text-base font-bold text-[#1F1635]">
+                          {problem.title}
+                        </h3>
+                        <p className="mt-1.5 text-sm leading-relaxed text-[#5B4E73]">
+                          {problem.description}
+                        </p>
+                      </article>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="lg:col-span-6">
+                <div className="rounded-3xl border border-[#E8E1F2] bg-white p-7 shadow-[0_14px_40px_-24px_rgba(76,29,149,0.25)] sm:p-9">
+                  <div className="flex items-center gap-3">
+                    <img
+                      src={ORIGINAL_LOGO_SRC}
+                      alt="Smart Campus Canteen logo"
+                      className="h-12 w-12 rounded-xl bg-black object-contain shrink-0"
+                    />
+                    <div>
+                      <p className="text-xs font-semibold text-[#6D28D9]">Our Solution</p>
+                      <h3 className="font-[var(--font-display)] text-xl font-bold text-[#1F1635]">
+                        Smart Campus Canteen
+                      </h3>
+                    </div>
+                  </div>
+                  <p className="mt-4 text-sm leading-relaxed text-[#5B4E73] sm:text-base">
+                    A single digital platform built for RGUKT RK Valley that connects students and
+                    canteen staff for smoother ordering, preparation, and token-based pickup.
+                  </p>
+                  <ul className="mt-6 divide-y divide-[#E8E1F2] border-t border-[#E8E1F2]">
+                    {SOLUTIONS.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-center gap-3 py-3 text-sm font-medium text-[#1F1635]"
+                      >
+                        <span
+                          className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#F3E8FF] text-[#6D28D9]"
+                          aria-hidden="true"
+                        >
+                          <Check className="h-3.5 w-3.5" strokeWidth={2.6} />
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
@@ -462,133 +616,74 @@ export function LandingPage() {
         {/* Features Section */}
         <section
           id="features"
-          className="scroll-mt-20 border-t border-[#E8E1F2] bg-[#FAF8FD] py-16 sm:py-24"
+          className="scroll-mt-20 border-b border-[#E8E1F2] bg-white py-16 sm:py-20"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-              <div className="max-w-2xl">
-                <p className="text-sm font-medium text-[#6D28D9]">Platform Capabilities</p>
-                <h2 className="mt-2 font-[var(--font-display)] text-3xl font-bold tracking-tight text-[#1F1635] sm:text-4xl">
-                  Features That Make Canteen Ordering Easier
-                </h2>
-              </div>
-              <p className="max-w-md text-sm leading-relaxed text-[#5B4E73]">
-                Every capability below is built directly into the Smart Campus Canteen student and
-                staff workspace.
-              </p>
+            <div className="max-w-2xl">
+              <p className="text-sm font-semibold text-[#6D28D9]">Platform Capabilities</p>
+              <h2 className="mt-2 font-[var(--font-display)] text-3xl font-bold tracking-tight text-[#1F1635] sm:text-4xl">
+                Features That Make Canteen Ordering Easier
+              </h2>
             </div>
 
-            <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12">
+            <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {FEATURES.map((feature) => {
                 const Icon = feature.icon;
                 return (
                   <article
                     key={feature.number}
-                    className={`flex h-full flex-col justify-between rounded-2xl border p-6 transition-transform duration-200 hover:-translate-y-0.5 sm:p-7 ${feature.span} ${
-                      feature.featured
-                        ? 'border-[#D8C7F6] bg-[#F3E8FF]/65'
-                        : 'border-[#E8E1F2] bg-white'
-                    }`}
+                    className="flex flex-col rounded-2xl border border-[#E8E1F2] bg-[#FAF8FD] p-6 transition-transform duration-200 hover:-translate-y-0.5 hover:border-[#DDAA38]"
                   >
-                    <div className="flex items-start justify-between gap-4">
-                      <span
-                        className={`flex h-11 w-11 items-center justify-center rounded-xl ${
-                          feature.featured
-                            ? 'bg-[#6D28D9] text-white'
-                            : 'bg-[#F3E8FF] text-[#6D28D9]'
-                        }`}
-                      >
+                    <div className="flex items-start justify-between">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#4C1D95] text-[#F6D77A]">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </span>
-                      <span className="font-[var(--font-mono)] text-xs font-medium tabular-nums text-[#5B4E73]">
+                      <span className="font-[var(--font-mono)] text-xs font-semibold tabular-nums text-[#6D28D9]">
                         {feature.number}
                       </span>
                     </div>
-
-                    <div className="mt-6">
-                      <h3 className="font-[var(--font-display)] text-lg font-semibold text-[#1F1635] sm:text-xl">
-                        {feature.title}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-[#5B4E73]">
-                        {feature.description}
-                      </p>
-                    </div>
+                    <h3 className="mt-5 font-[var(--font-display)] text-lg font-bold text-[#1F1635]">
+                      {feature.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#5B4E73]">
+                      {feature.description}
+                    </p>
                   </article>
                 );
               })}
             </div>
-          </div>
-        </section>
 
-        {/* How It Works Section */}
-        <section
-          id="how-it-works"
-          className="scroll-mt-20 border-t border-[#E8E1F2] bg-white py-16 sm:py-24"
-        >
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-2xl">
-              <p className="text-sm font-medium text-[#6D28D9]">Four Simple Steps</p>
-              <h2 className="mt-2 font-[var(--font-display)] text-3xl font-bold tracking-tight text-[#1F1635] sm:text-4xl">
+            {/* 4-Step Flow */}
+            <div className="mt-16 rounded-3xl border border-[#E8E1F2] bg-[#F3E8FF]/60 p-7 sm:p-10">
+              <h3 className="font-[var(--font-display)] text-2xl font-bold text-[#1F1635]">
                 How It Works
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-[#5B4E73]">
-                Move from browsing the live campus menu to collecting your meal with an organized
-                order token.
-              </p>
+              </h3>
+              <div className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                {STEPS.map((item) => (
+                  <div key={item.step} className="border-t-2 border-[#DDAA38] pt-4">
+                    <span className="font-[var(--font-mono)] text-sm font-bold tabular-nums text-[#4C1D95]">
+                      {item.step}
+                    </span>
+                    <h4 className="mt-2 font-[var(--font-display)] text-lg font-bold text-[#1F1635]">
+                      {item.title}
+                    </h4>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#5B4E73]">
+                      {item.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
 
-            <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {STEPS.map((item) => (
-                <div
-                  key={item.step}
-                  className="flex flex-col border-t-2 border-[#6D28D9] pt-6"
-                >
-                  <span className="font-[var(--font-mono)] text-sm font-semibold tabular-nums text-[#6D28D9]">
-                    {item.step}
-                  </span>
-                  <h3 className="mt-3 font-[var(--font-display)] text-xl font-semibold text-[#1F1635]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#5B4E73]">
-                    {item.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Benefits Section */}
-        <section
-          id="benefits"
-          className="scroll-mt-20 border-t border-[#E8E1F2] bg-[#FAF8FD] py-16 sm:py-24"
-        >
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-2xl">
-              <p className="text-sm font-medium text-[#6D28D9]">Expected Value</p>
-              <h2 className="mt-2 font-[var(--font-display)] text-3xl font-bold tracking-tight text-[#1F1635] sm:text-4xl">
-                Expected Benefits for Students and Staff
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-[#5B4E73]">
-                Smart Campus Canteen is designed to deliver practical, everyday improvements across
-                the campus dining experience.
-              </p>
-            </div>
-
-            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-              <article className="rounded-2xl border border-[#E8E1F2] bg-white p-7 sm:p-9">
-                <h3 className="font-[var(--font-display)] text-2xl font-bold text-[#1F1635]">
-                  For Students
+            {/* Expected Benefits */}
+            <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+              <article className="rounded-2xl border border-[#E8E1F2] bg-white p-7">
+                <h3 className="font-[var(--font-display)] text-xl font-bold text-[#1F1635]">
+                  Expected Benefits for Students
                 </h3>
-                <p className="mt-2 text-sm text-[#5B4E73]">
-                  Expected benefits when ordering meals online.
-                </p>
-                <ul className="mt-6 divide-y divide-[#E8E1F2] border-t border-[#E8E1F2]">
+                <ul className="mt-5 space-y-3">
                   {STUDENT_BENEFITS.map((benefit) => (
-                    <li
-                      key={benefit}
-                      className="flex items-start gap-3 py-4 text-sm leading-relaxed text-[#1F1635] sm:text-[15px]"
-                    >
+                    <li key={benefit} className="flex items-start gap-3 text-sm text-[#1F1635]">
                       <span
                         className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F3E8FF] text-[#6D28D9]"
                         aria-hidden="true"
@@ -601,21 +696,15 @@ export function LandingPage() {
                 </ul>
               </article>
 
-              <article className="rounded-2xl border border-[#D8C7F6] bg-[#F3E8FF]/65 p-7 sm:p-9">
-                <h3 className="font-[var(--font-display)] text-2xl font-bold text-[#1F1635]">
-                  For Canteen Staff
+              <article className="rounded-2xl border border-[#E8E1F2] bg-[#F3E8FF]/55 p-7">
+                <h3 className="font-[var(--font-display)] text-xl font-bold text-[#1F1635]">
+                  Expected Benefits for Canteen Staff
                 </h3>
-                <p className="mt-2 text-sm text-[#5B4E73]">
-                  Expected benefits when coordinating daily operations.
-                </p>
-                <ul className="mt-6 divide-y divide-[#DECFF8] border-t border-[#DECFF8]">
+                <ul className="mt-5 space-y-3">
                   {STAFF_BENEFITS.map((benefit) => (
-                    <li
-                      key={benefit}
-                      className="flex items-start gap-3 py-4 text-sm leading-relaxed text-[#1F1635] sm:text-[15px]"
-                    >
+                    <li key={benefit} className="flex items-start gap-3 text-sm text-[#1F1635]">
                       <span
-                        className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#6D28D9] text-white"
+                        className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#4C1D95] text-[#F6D77A]"
                         aria-hidden="true"
                       >
                         <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
@@ -629,30 +718,36 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* Final CTA Section */}
-        <section className="bg-[#4C1D95] py-16 text-white sm:py-24">
+        {/* Final Call to Action */}
+        <section className="bg-gradient-to-r from-[#2E1065] via-[#4C1D95] to-[#2E1065] py-16 text-white sm:py-20">
           <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
             <h2 className="font-[var(--font-display)] text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Ready for a Smarter Canteen Experience?
+              Ready for a Smarter <span className="text-[#DDAA38]">Canteen</span> Experience?
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#F3E8FF] sm:text-lg">
+            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#F3E8FF]">
               Experience a more convenient and organized way to order your campus food.
             </p>
-            <div className="mt-8">
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link
                 to="/login"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-white px-7 py-3 text-sm font-semibold text-[#4C1D95] transition-colors duration-150 hover:bg-[#F3E8FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white whitespace-nowrap shrink-0"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#DDAA38] px-8 py-3 text-sm font-bold text-[#1F1635] shadow-md transition-colors hover:bg-[#F6D77A] whitespace-nowrap shrink-0"
               >
                 <span>Get Started</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                to="/register"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/70 px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 whitespace-nowrap shrink-0"
+              >
+                Create Student Account
               </Link>
             </div>
           </div>
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-[#E8E1F2] bg-white">
+      {/* Deep Purple Contact & Footer */}
+      <footer id="contact" className="scroll-mt-20 border-t border-[#DDAA38]/30 bg-[#2E1065] text-white">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
             <div className="max-w-sm">
@@ -660,42 +755,42 @@ export function LandingPage() {
                 href="#home"
                 onClick={(e) => {
                   e.preventDefault();
-                  scrollToSection('#home');
+                  scrollToSection('home');
                 }}
                 aria-label="Smart Campus Canteen home"
               >
-                <BrandMark />
+                <BrandMark inverted size="md" />
               </a>
-              <p className="mt-3 text-sm leading-relaxed text-[#5B4E73]">
-                A digital campus food ordering platform helping students browse menus, pre-order
-                meals, and track order tokens while helping staff organize canteen operations.
+              <p className="mt-3 text-sm leading-relaxed text-[#F3E8FF]/85">
+                RGUKT RK Valley&rsquo;s digital campus food ordering platform for live menus,
+                pre-ordering, automatic tokens, and organized canteen operations.
               </p>
             </div>
 
             <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-7 gap-y-3">
               {NAV_LINKS.map((link) => (
                 <a
-                  key={link.href}
+                  key={link.id}
                   href={link.href}
                   onClick={(e) => {
                     e.preventDefault();
-                    scrollToSection(link.href);
+                    scrollToSection(link.id);
                   }}
-                  className="text-sm font-medium text-[#5B4E73] transition-colors duration-150 hover:text-[#6D28D9] whitespace-nowrap shrink-0"
+                  className="text-sm font-medium text-[#F3E8FF] transition-colors hover:text-[#F6D77A] whitespace-nowrap shrink-0"
                 >
                   {link.label}
                 </a>
               ))}
               <Link
                 to={authActionPath}
-                className="text-sm font-medium text-[#6D28D9] transition-colors duration-150 hover:text-[#4C1D95] whitespace-nowrap shrink-0"
+                className="text-sm font-bold text-[#DDAA38] transition-colors hover:text-[#F6D77A] whitespace-nowrap shrink-0"
               >
                 {authActionLabel}
               </Link>
             </nav>
           </div>
 
-          <div className="mt-10 border-t border-[#E8E1F2] pt-6 text-sm text-[#5B4E73]">
+          <div className="mt-10 border-t border-white/15 pt-6 text-sm text-[#F3E8FF]/75">
             <p>&copy; {new Date().getFullYear()} Smart Campus Canteen. All rights reserved.</p>
           </div>
         </div>

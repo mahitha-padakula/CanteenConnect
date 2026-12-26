@@ -3,7 +3,10 @@
 @theme {
   --color-purple-primary: #6D28D9;
   --color-purple-dark: #4C1D95;
+  --color-purple-darker: #2E1065;
   --color-lavender-light: #F3E8FF;
+  --color-gold: #DDAA38;
+  --color-gold-light: #F6D77A;
   --color-ink: #1F1635;
   --color-ink-muted: #5B4E73;
   --color-canvas: #FAF8FD;

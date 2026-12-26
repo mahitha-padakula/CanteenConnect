@@ -43,9 +43,9 @@ export function StaffLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-[#FAF8FD] text-[#1F1635] lg:flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-[#E8E1F2] lg:bg-white">
-        <div className="flex h-16 items-center border-b border-[#E8E1F2] px-5">
-          <BrandMark />
+      <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-64 lg:flex-col lg:bg-[#2E1065] lg:text-white">
+        <div className="flex h-[72px] items-center border-b border-white/15 px-5">
+          <BrandMark inverted stacked size="md" />
         </div>
 
         <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4" aria-label="Staff navigation">
@@ -57,8 +57,8 @@ export function StaffLayout({ children }: { children: ReactNode }) {
               className={({ isActive }) =>
                 `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors whitespace-nowrap ${
                   isActive
-                    ? 'bg-[#F3E8FF] text-[#4C1D95] font-semibold'
-                    : 'text-[#5B4E73] hover:bg-[#FAF8FD] hover:text-[#1F1635]'
+                    ? 'bg-[#6D28D9] text-white font-semibold shadow-sm'
+                    : 'text-[#F3E8FF]/85 hover:bg-[#4C1D95] hover:text-white'
                 }`
               }
             >
@@ -68,17 +68,17 @@ export function StaffLayout({ children }: { children: ReactNode }) {
           ))}
         </nav>
 
-        <div className="border-t border-[#E8E1F2] p-4">
+        <div className="border-t border-white/15 p-4">
           <div className="mb-3 px-1">
-            <p className="truncate text-sm font-semibold text-[#1F1635]">
+            <p className="truncate text-sm font-semibold text-white">
               {profile?.full_name || 'Canteen Staff'}
             </p>
-            <p className="truncate text-xs text-[#6D28D9] font-medium">Staff Operations</p>
+            <p className="truncate text-xs text-[#F6D77A] font-medium">Staff Operations</p>
           </div>
           <button
             type="button"
             onClick={handleLogout}
-            className="flex w-full items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#5B4E73] transition-colors hover:bg-[#FEE2E2] hover:text-[#DC2626]"
+            className="flex w-full items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#F3E8FF]/85 transition-colors hover:bg-[#4C1D95] hover:text-[#F6D77A]"
           >
             <LogOut className="h-4 w-4 shrink-0" />
             <span>Logout</span>
@@ -151,13 +151,13 @@ export function StaffLayout({ children }: { children: ReactNode }) {
             onClick={() => setMobileMenuOpen(false)}
             aria-label="Close staff menu"
           />
-          <div className="relative flex h-full w-72 max-w-[82vw] flex-col bg-white shadow-xl">
-            <div className="flex h-14 items-center justify-between border-b border-[#E8E1F2] px-4">
-              <BrandMark />
+          <div className="relative flex h-full w-72 max-w-[82vw] flex-col bg-[#2E1065] text-white shadow-xl">
+            <div className="flex h-16 items-center justify-between border-b border-white/15 px-4">
+              <BrandMark inverted stacked size="sm" />
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
-                className="rounded-lg p-1.5 text-[#5B4E73] hover:bg-[#F3E8FF]"
+                className="rounded-lg p-1.5 text-[#F3E8FF] hover:bg-[#4C1D95]"
                 aria-label="Close staff navigation"
               >
                 <X className="h-5 w-5" />
@@ -173,8 +173,8 @@ export function StaffLayout({ children }: { children: ReactNode }) {
                   className={({ isActive }) =>
                     `flex items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-medium transition-colors ${
                       isActive
-                        ? 'bg-[#F3E8FF] text-[#4C1D95] font-semibold'
-                        : 'text-[#5B4E73] hover:bg-[#FAF8FD]'
+                        ? 'bg-[#6D28D9] text-white font-semibold'
+                        : 'text-[#F3E8FF]/85 hover:bg-[#4C1D95] hover:text-white'
                     }`
                   }
                 >
@@ -183,14 +183,14 @@ export function StaffLayout({ children }: { children: ReactNode }) {
                 </NavLink>
               ))}
             </nav>
-            <div className="border-t border-[#E8E1F2] p-4">
-              <p className="truncate text-sm font-semibold text-[#1F1635]">
+            <div className="border-t border-white/15 p-4">
+              <p className="truncate text-sm font-semibold text-white">
                 {profile?.full_name || 'Canteen Staff'}
               </p>
               <button
                 type="button"
                 onClick={handleLogout}
-                className="mt-3 flex w-full items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#DC2626] hover:bg-[#FEE2E2]"
+                className="mt-3 flex w-full items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#F3E8FF]/90 hover:bg-[#4C1D95] hover:text-[#F6D77A]"
               >
                 <LogOut className="h-4 w-4" />
                 <span>Logout</span>

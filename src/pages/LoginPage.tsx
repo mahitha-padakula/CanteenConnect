@@ -1,16 +1,18 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import {
+  AlertCircle,
+  ArrowLeft,
+  Check,
+  CheckCircle2,
   Eye,
   EyeOff,
   Loader2,
-  ShieldCheck,
-  AlertCircle,
-  CheckCircle2,
-  Check,
   Lock,
+  ShieldCheck,
+  User,
 } from 'lucide-react';
-import { BrandMark } from '@/src/components/common/BrandMark';
+import { ORIGINAL_LOGO_SRC } from '@/src/components/common/BrandMark';
 import { useAuth } from '@/src/contexts/AuthContext';
 import type { UserRole } from '@/src/types/database';
 import {
@@ -223,220 +225,242 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
 
   const strengthBarColor =
     passwordStrength.score >= 4
-      ? 'bg-[#15803D]'
+      ? 'bg-[#4C1D95]'
       : passwordStrength.score === 3
       ? 'bg-[#6D28D9]'
       : passwordStrength.score >= 1
-      ? 'bg-[#D97706]'
+      ? 'bg-[#DDAA38]'
       : 'bg-[#E8E1F2]';
 
   const strengthLabelColor =
     passwordStrength.score >= 4
-      ? 'text-[#15803D]'
+      ? 'text-[#4C1D95]'
       : passwordStrength.score === 3
       ? 'text-[#6D28D9]'
       : passwordStrength.score >= 1
-      ? 'text-[#B45309]'
-      : 'text-[#7B6E94]';
+      ? 'text-[#1F1635]'
+      : 'text-[#5B4E73]';
 
   return (
-    <div className="min-h-screen bg-[#FAF8FD] lg:grid lg:grid-cols-12">
-      {/* Left Form Panel */}
-      <div className="flex flex-col justify-between px-5 py-8 sm:px-10 lg:col-span-6 lg:px-14 lg:py-10 xl:px-20">
-        <div className="flex items-center justify-between gap-4">
-          <BrandMark />
+    <div className="relative flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-[#F3E8FF] via-[#FAF6FF] to-[#E9D5FF] px-4 py-8 sm:px-6 sm:py-12">
+      {/* Subtle Top-Left Return Link */}
+      <div className="mb-5 w-full max-w-[440px]">
+        <Link
+          to="/"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#4C1D95] transition-colors hover:text-[#6D28D9]"
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          <span>Back to Home</span>
+        </Link>
+      </div>
+
+      {/* Centered White Login / Registration Card */}
+      <div className="w-full max-w-[440px] rounded-3xl border border-[#E8E1F2] bg-white p-6 shadow-[0_24px_60px_-22px_rgba(76,29,149,0.28)] sm:p-8">
+        {/* Original Unmodified Logo & Project Title */}
+        <div className="flex flex-col items-center text-center">
+          <div className="rounded-2xl bg-black p-0.5 shadow-[0_10px_24px_-10px_rgba(31,22,53,0.45)]">
+            <img
+              src={ORIGINAL_LOGO_SRC}
+              alt="Smart Campus Canteen original logo"
+              className="h-20 w-20 rounded-[14px] object-contain"
+            />
+          </div>
+          <p className="mt-3 font-[var(--font-display)] text-lg font-extrabold leading-tight tracking-tight text-[#1F1635]">
+            Smart Campus <span className="text-[#4C1D95]">Canteen</span>
+          </p>
+          <h1 className="mt-4 font-[var(--font-display)] text-2xl font-bold tracking-tight text-[#1F1635]">
+            {mode === 'login' ? 'Login to Your Account' : 'Create Student Account'}
+          </h1>
+          <p className="mt-1.5 text-xs leading-relaxed text-[#5B4E73]">
+            {mode === 'login'
+              ? 'Sign in to access live menus, advance pre-ordering, and real-time tokens.'
+              : 'Register with your campus Student ID and college email address.'}
+          </p>
         </div>
 
-        <div className="mx-auto my-8 w-full max-w-md lg:my-auto">
-          <div className="mb-6">
-            <h1 className="text-3xl font-bold tracking-tight text-[#1F1635] sm:text-[34px]">
-              {mode === 'login' ? 'Sign in to your canteen' : 'Create your account'}
-            </h1>
-            <p className="mt-2 text-sm leading-relaxed text-[#5B4E73]">
-              {mode === 'login'
-                ? 'Order fresh campus meals, reserve pickup slots, and track your token in real time.'
-                : 'Register with your campus Student ID and college email to order ahead and skip queues.'}
-            </p>
-          </div>
-
-          {/* Segmented Student / Staff Selector */}
-          <div className="mb-5">
-            <div
-              className="grid grid-cols-2 gap-1 rounded-xl bg-[#F3E8FF] p-1"
-              role="tablist"
-              aria-label={mode === 'login' ? 'Sign-in role' : 'Account type'}
+        {/* Segmented Student / Staff Selector */}
+        <div className="mt-6 mb-5">
+          <div
+            className="grid grid-cols-2 gap-1 rounded-full bg-[#F3E8FF] p-1"
+            role="tablist"
+            aria-label={mode === 'login' ? 'Sign-in role' : 'Account type'}
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={selectedRole === 'student'}
+              onClick={() => handleRoleChange('student')}
+              className={`rounded-full px-4 py-2.5 text-sm font-semibold transition-all whitespace-nowrap ${
+                selectedRole === 'student'
+                  ? 'bg-[#6D28D9] text-white shadow-sm'
+                  : 'text-[#4C1D95] hover:bg-white/60'
+              }`}
             >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={selectedRole === 'student'}
-                onClick={() => handleRoleChange('student')}
-                className={`rounded-lg px-4 py-2.5 text-sm font-semibold transition-all whitespace-nowrap ${
-                  selectedRole === 'student'
-                    ? 'bg-white text-[#4C1D95] shadow-sm'
-                    : 'text-[#5B4E73] hover:text-[#4C1D95]'
-                }`}
-              >
-                Student
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={selectedRole === 'staff'}
-                onClick={() => handleRoleChange('staff')}
-                className={`rounded-lg px-4 py-2.5 text-sm font-semibold transition-all whitespace-nowrap ${
-                  selectedRole === 'staff'
-                    ? 'bg-white text-[#4C1D95] shadow-sm'
-                    : 'text-[#5B4E73] hover:text-[#4C1D95]'
-                }`}
-              >
-                Staff
-              </button>
-            </div>
-            <p className="mt-2 flex items-center gap-1.5 text-xs text-[#5B4E73]">
-              <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#6D28D9]" />
-              <span>
-                {mode === 'login'
-                  ? 'Access is verified against your database profile role after sign-in.'
-                  : 'New public accounts are always created with the student role.'}
-              </span>
-            </p>
+              Student
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={selectedRole === 'staff'}
+              onClick={() => handleRoleChange('staff')}
+              className={`rounded-full px-4 py-2.5 text-sm font-semibold transition-all whitespace-nowrap ${
+                selectedRole === 'staff'
+                  ? 'bg-[#6D28D9] text-white shadow-sm'
+                  : 'text-[#4C1D95] hover:bg-white/60'
+              }`}
+            >
+              Staff
+            </button>
           </div>
+          <p className="mt-2 flex items-center justify-center gap-1.5 text-[11px] text-[#5B4E73]">
+            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#6D28D9]" aria-hidden="true" />
+            <span>
+              {mode === 'login'
+                ? 'Verified against your profile role after sign-in.'
+                : 'Public sign-ups always receive the student role.'}
+            </span>
+          </p>
+        </div>
 
-          {/* Blocked Public Staff Registration Notice */}
-          {isStaffRegistrationBlocked ? (
-            <div className="space-y-5">
-              <div
-                role="alert"
-                className="rounded-2xl border border-[#E8E1F2] bg-white p-5 shadow-sm"
-              >
-                <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#F3E8FF] text-[#6D28D9]">
-                  <Lock className="h-5 w-5" />
-                </div>
-                <h2 className="text-base font-bold text-[#1F1635]">
-                  Administrator access required
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#5B4E73]">
-                  {STAFF_REGISTRATION_BLOCK_MESSAGE}
-                </p>
+        {/* Blocked Public Staff Registration Notice */}
+        {isStaffRegistrationBlocked ? (
+          <div className="space-y-4">
+            <div
+              role="alert"
+              className="rounded-2xl border border-[#E8E1F2] bg-[#FAF8FD] p-5"
+            >
+              <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#F3E8FF] text-[#6D28D9]">
+                <Lock className="h-5 w-5" aria-hidden="true" />
               </div>
-
-              <div className="flex flex-col gap-2.5 sm:flex-row">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedRole('staff');
-                    switchMode('login');
-                  }}
-                  className="flex flex-1 items-center justify-center rounded-xl bg-[#6D28D9] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#4C1D95]"
-                >
-                  Go to Staff Sign In
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleRoleChange('student')}
-                  className="flex items-center justify-center rounded-xl border border-[#E8E1F2] bg-white px-4 py-3 text-sm font-semibold text-[#1F1635] transition-colors hover:bg-[#FAF8FD]"
-                >
-                  Register as Student
-                </button>
-              </div>
+              <h2 className="text-base font-bold text-[#1F1635]">
+                Administrator access required
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-[#5B4E73]">
+                {STAFF_REGISTRATION_BLOCK_MESSAGE}
+              </p>
             </div>
-          ) : (
-            <>
-              {displayError && (
-                <div
-                  ref={errorAlertRef}
-                  role="alert"
-                  className="mb-5 flex items-start gap-2.5 rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-3.5 text-sm text-[#991B1B]"
-                >
-                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#DC2626]" />
-                  <span>{displayError}</span>
-                </div>
+
+            <div className="flex flex-col gap-2.5 sm:flex-row">
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedRole('staff');
+                  switchMode('login');
+                }}
+                className="flex flex-1 items-center justify-center rounded-xl bg-[#6D28D9] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#4C1D95]"
+              >
+                Go to Staff Sign In
+              </button>
+              <button
+                type="button"
+                onClick={() => handleRoleChange('student')}
+                className="flex items-center justify-center rounded-xl border border-[#E8E1F2] bg-white px-4 py-3 text-sm font-semibold text-[#4C1D95] transition-colors hover:bg-[#F3E8FF]"
+              >
+                Register as Student
+              </button>
+            </div>
+          </div>
+        ) : (
+          <>
+            {displayError && (
+              <div
+                ref={errorAlertRef}
+                role="alert"
+                className="mb-4 flex items-start gap-2.5 rounded-xl border border-[#4C1D95]/30 bg-[#F3E8FF] p-3.5 text-sm text-[#2E1065]"
+              >
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#4C1D95]" aria-hidden="true" />
+                <span>{displayError}</span>
+              </div>
+            )}
+
+            {successMessage && (
+              <div
+                role="status"
+                className="mb-4 flex items-start gap-2.5 rounded-xl border border-[#DDAA38]/55 bg-[#F6D77A]/25 p-3.5 text-sm text-[#1F1635]"
+              >
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#4C1D95]" aria-hidden="true" />
+                <span>{successMessage}</span>
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit} noValidate className="space-y-4">
+              {mode === 'register' && (
+                <>
+                  <div>
+                    <label
+                      htmlFor="full-name"
+                      className="mb-1.5 block text-sm font-medium text-[#1F1635]"
+                    >
+                      Full Name <span className="text-[#6D28D9]">*</span>
+                    </label>
+                    <input
+                      id="full-name"
+                      type="text"
+                      autoComplete="name"
+                      value={fullName}
+                      onChange={(e) => {
+                        setFullName(e.target.value);
+                        clearFieldError('fullName');
+                      }}
+                      placeholder="Ananya Sharma"
+                      required
+                      aria-invalid={Boolean(fieldErrors.fullName)}
+                      className={`w-full rounded-xl border bg-white px-4 py-2.5 text-sm text-[#1F1635] placeholder:text-[#5B4E73]/60 transition-colors focus:outline-none focus:ring-2 ${
+                        fieldErrors.fullName
+                          ? 'border-[#4C1D95] focus:border-[#4C1D95] focus:ring-[#4C1D95]/15'
+                          : 'border-[#E8E1F2] focus:border-[#6D28D9] focus:ring-[#6D28D9]/15'
+                      }`}
+                    />
+                    {fieldErrors.fullName && (
+                      <p className="mt-1 text-xs font-medium text-[#4C1D95]">
+                        {fieldErrors.fullName}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="student-id"
+                      className="mb-1.5 block text-sm font-medium text-[#1F1635]"
+                    >
+                      Student ID <span className="text-[#6D28D9]">*</span>
+                    </label>
+                    <input
+                      id="student-id"
+                      type="text"
+                      value={studentId}
+                      onChange={(e) => {
+                        setStudentId(e.target.value);
+                        clearFieldError('studentId');
+                      }}
+                      placeholder="R210001"
+                      required
+                      aria-invalid={Boolean(fieldErrors.studentId)}
+                      className={`w-full rounded-xl border bg-white px-4 py-2.5 font-mono text-sm text-[#1F1635] placeholder:font-sans placeholder:text-[#5B4E73]/60 transition-colors focus:outline-none focus:ring-2 ${
+                        fieldErrors.studentId
+                          ? 'border-[#4C1D95] focus:border-[#4C1D95] focus:ring-[#4C1D95]/15'
+                          : 'border-[#E8E1F2] focus:border-[#6D28D9] focus:ring-[#6D28D9]/15'
+                      }`}
+                    />
+                    {fieldErrors.studentId && (
+                      <p className="mt-1 text-xs font-medium text-[#4C1D95]">
+                        {fieldErrors.studentId}
+                      </p>
+                    )}
+                  </div>
+                </>
               )}
 
-              {successMessage && (
-                <div
-                  role="status"
-                  className="mb-5 flex items-start gap-2.5 rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] p-3.5 text-sm text-[#166534]"
-                >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#15803D]" />
-                  <span>{successMessage}</span>
-                </div>
-              )}
-
-              <form onSubmit={handleSubmit} noValidate className="space-y-4">
-                {mode === 'register' && (
-                  <>
-                    <div>
-                      <label
-                        htmlFor="full-name"
-                        className="mb-1.5 block text-sm font-medium text-[#1F1635]"
-                      >
-                        Full Name <span className="text-[#DC2626]">*</span>
-                      </label>
-                      <input
-                        id="full-name"
-                        type="text"
-                        autoComplete="name"
-                        value={fullName}
-                        onChange={(e) => {
-                          setFullName(e.target.value);
-                          clearFieldError('fullName');
-                        }}
-                        placeholder="Ananya Sharma"
-                        required
-                        aria-invalid={Boolean(fieldErrors.fullName)}
-                        className={`w-full rounded-xl border bg-white px-4 py-2.5 text-sm text-[#1F1635] placeholder:text-[#9689AD] transition-colors focus:outline-none focus:ring-2 ${
-                          fieldErrors.fullName
-                            ? 'border-[#DC2626] focus:border-[#DC2626] focus:ring-[#DC2626]/15'
-                            : 'border-[#E8E1F2] focus:border-[#6D28D9] focus:ring-[#6D28D9]/15'
-                        }`}
-                      />
-                      {fieldErrors.fullName && (
-                        <p className="mt-1 text-xs font-medium text-[#DC2626]">
-                          {fieldErrors.fullName}
-                        </p>
-                      )}
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="student-id"
-                        className="mb-1.5 block text-sm font-medium text-[#1F1635]"
-                      >
-                        Student ID <span className="text-[#DC2626]">*</span>
-                      </label>
-                      <input
-                        id="student-id"
-                        type="text"
-                        value={studentId}
-                        onChange={(e) => {
-                          setStudentId(e.target.value);
-                          clearFieldError('studentId');
-                        }}
-                        placeholder="CS2024-042"
-                        required
-                        aria-invalid={Boolean(fieldErrors.studentId)}
-                        className={`w-full rounded-xl border bg-white px-4 py-2.5 font-mono text-sm text-[#1F1635] placeholder:font-sans placeholder:text-[#9689AD] transition-colors focus:outline-none focus:ring-2 ${
-                          fieldErrors.studentId
-                            ? 'border-[#DC2626] focus:border-[#DC2626] focus:ring-[#DC2626]/15'
-                            : 'border-[#E8E1F2] focus:border-[#6D28D9] focus:ring-[#6D28D9]/15'
-                        }`}
-                      />
-                      {fieldErrors.studentId && (
-                        <p className="mt-1 text-xs font-medium text-[#DC2626]">
-                          {fieldErrors.studentId}
-                        </p>
-                      )}
-                    </div>
-                  </>
-                )}
-
-                <div>
-                  <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-[#1F1635]">
-                    {mode === 'register' ? 'College Email Address' : 'Email address'}{' '}
-                    {mode === 'register' && <span className="text-[#DC2626]">*</span>}
-                  </label>
+              <div>
+                <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-[#1F1635]">
+                  {mode === 'register' ? 'College Email Address' : 'Email / RGUKT ID'}{' '}
+                  {mode === 'register' && <span className="text-[#6D28D9]">*</span>}
+                </label>
+                <div className="relative">
+                  <User
+                    className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6D28D9]"
+                    aria-hidden="true"
+                  />
                   <input
                     id="email"
                     type="email"
@@ -446,249 +470,225 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
                       setEmail(e.target.value);
                       clearFieldError('email');
                     }}
-                    placeholder={selectedRole === 'staff' ? 'staff@college.edu' : 'you@college.edu'}
+                    placeholder={
+                      selectedRole === 'staff' ? 'staff@rguktrkv.ac.in' : 'you@rguktrkv.ac.in'
+                    }
                     required
                     aria-invalid={Boolean(fieldErrors.email)}
-                    className={`w-full rounded-xl border bg-white px-4 py-2.5 text-sm text-[#1F1635] placeholder:text-[#9689AD] transition-colors focus:outline-none focus:ring-2 ${
+                    className={`w-full rounded-xl border bg-white py-2.5 pl-10 pr-4 text-sm text-[#1F1635] placeholder:text-[#5B4E73]/60 transition-colors focus:outline-none focus:ring-2 ${
                       fieldErrors.email
-                        ? 'border-[#DC2626] focus:border-[#DC2626] focus:ring-[#DC2626]/15'
+                        ? 'border-[#4C1D95] focus:border-[#4C1D95] focus:ring-[#4C1D95]/15'
                         : 'border-[#E8E1F2] focus:border-[#6D28D9] focus:ring-[#6D28D9]/15'
                     }`}
                   />
-                  {fieldErrors.email && (
-                    <p className="mt-1 text-xs font-medium text-[#DC2626]">{fieldErrors.email}</p>
-                  )}
+                </div>
+                {fieldErrors.email && (
+                  <p className="mt-1 text-xs font-medium text-[#4C1D95]">{fieldErrors.email}</p>
+                )}
+              </div>
+
+              <div>
+                <label
+                  htmlFor="password"
+                  className="mb-1.5 block text-sm font-medium text-[#1F1635]"
+                >
+                  Password {mode === 'register' && <span className="text-[#6D28D9]">*</span>}
+                </label>
+                <div className="relative">
+                  <Lock
+                    className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6D28D9]"
+                    aria-hidden="true"
+                  />
+                  <input
+                    id="password"
+                    type={showPassword ? 'text' : 'password'}
+                    autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+                    value={password}
+                    onChange={(e) => {
+                      setPassword(e.target.value);
+                      clearFieldError('password');
+                    }}
+                    placeholder={
+                      mode === 'login'
+                        ? 'Enter your password'
+                        : 'Min 8 chars, upper, lower & number'
+                    }
+                    required
+                    aria-invalid={Boolean(fieldErrors.password)}
+                    className={`w-full rounded-xl border bg-white py-2.5 pl-10 pr-11 text-sm text-[#1F1635] placeholder:text-[#5B4E73]/60 transition-colors focus:outline-none focus:ring-2 ${
+                      fieldErrors.password
+                        ? 'border-[#4C1D95] focus:border-[#4C1D95] focus:ring-[#4C1D95]/15'
+                        : 'border-[#E8E1F2] focus:border-[#6D28D9] focus:ring-[#6D28D9]/15'
+                    }`}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#5B4E73] transition-colors hover:bg-[#F3E8FF] hover:text-[#4C1D95]"
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  >
+                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  </button>
                 </div>
 
+                {fieldErrors.password && (
+                  <p className="mt-1 text-xs font-medium text-[#4C1D95]">{fieldErrors.password}</p>
+                )}
+
+                {/* Password strength meter & checklist on registration */}
+                {mode === 'register' && password.length > 0 && (
+                  <div className="mt-2.5 space-y-2 rounded-xl border border-[#E8E1F2] bg-[#FAF8FD] p-3">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="text-[#5B4E73]">Password strength</span>
+                      <span className={`font-semibold ${strengthLabelColor}`}>
+                        {passwordStrength.label}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-4 gap-1" aria-hidden="true">
+                      {[1, 2, 3, 4].map((segment) => (
+                        <div
+                          key={segment}
+                          className={`h-1.5 rounded-full transition-colors ${
+                            segment <= passwordStrength.score ? strengthBarColor : 'bg-[#E8E1F2]'
+                          }`}
+                        />
+                      ))}
+                    </div>
+                    <ul className="grid grid-cols-2 gap-x-3 gap-y-1 pt-0.5 text-[11px]">
+                      {[
+                        { ok: passwordStrength.checks.minLength, label: '8+ characters' },
+                        { ok: passwordStrength.checks.hasUpper, label: 'Uppercase letter' },
+                        { ok: passwordStrength.checks.hasLower, label: 'Lowercase letter' },
+                        { ok: passwordStrength.checks.hasNumber, label: 'At least 1 number' },
+                      ].map((rule) => (
+                        <li
+                          key={rule.label}
+                          className={`flex items-center gap-1 ${
+                            rule.ok ? 'font-semibold text-[#4C1D95]' : 'text-[#5B4E73]'
+                          }`}
+                        >
+                          <Check
+                            className={`h-3 w-3 shrink-0 ${rule.ok ? 'opacity-100' : 'opacity-30'}`}
+                          />
+                          <span>{rule.label}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+
+              {mode === 'register' && (
                 <div>
                   <label
-                    htmlFor="password"
+                    htmlFor="confirm-password"
                     className="mb-1.5 block text-sm font-medium text-[#1F1635]"
                   >
-                    Password {mode === 'register' && <span className="text-[#DC2626]">*</span>}
+                    Confirm Password <span className="text-[#6D28D9]">*</span>
                   </label>
                   <div className="relative">
+                    <Lock
+                      className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6D28D9]"
+                      aria-hidden="true"
+                    />
                     <input
-                      id="password"
-                      type={showPassword ? 'text' : 'password'}
-                      autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-                      value={password}
+                      id="confirm-password"
+                      type={showConfirmPassword ? 'text' : 'password'}
+                      autoComplete="new-password"
+                      value={confirmPassword}
                       onChange={(e) => {
-                        setPassword(e.target.value);
-                        clearFieldError('password');
+                        setConfirmPassword(e.target.value);
+                        clearFieldError('confirmPassword');
                       }}
-                      placeholder={
-                        mode === 'login'
-                          ? 'Enter your password'
-                          : 'Min 8 chars, upper, lower & number'
-                      }
+                      placeholder="Re-enter your password"
                       required
-                      aria-invalid={Boolean(fieldErrors.password)}
-                      className={`w-full rounded-xl border bg-white py-2.5 pl-4 pr-11 text-sm text-[#1F1635] placeholder:text-[#9689AD] transition-colors focus:outline-none focus:ring-2 ${
-                        fieldErrors.password
-                          ? 'border-[#DC2626] focus:border-[#DC2626] focus:ring-[#DC2626]/15'
+                      aria-invalid={Boolean(fieldErrors.confirmPassword)}
+                      className={`w-full rounded-xl border bg-white py-2.5 pl-10 pr-11 text-sm text-[#1F1635] placeholder:text-[#5B4E73]/60 transition-colors focus:outline-none focus:ring-2 ${
+                        fieldErrors.confirmPassword
+                          ? 'border-[#4C1D95] focus:border-[#4C1D95] focus:ring-[#4C1D95]/15'
                           : 'border-[#E8E1F2] focus:border-[#6D28D9] focus:ring-[#6D28D9]/15'
                       }`}
                     />
                     <button
                       type="button"
-                      onClick={() => setShowPassword((prev) => !prev)}
+                      onClick={() => setShowConfirmPassword((prev) => !prev)}
                       className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#5B4E73] transition-colors hover:bg-[#F3E8FF] hover:text-[#4C1D95]"
-                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
                     >
-                      {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                      {showConfirmPassword ? (
+                        <EyeOff className="h-4 w-4" />
+                      ) : (
+                        <Eye className="h-4 w-4" />
+                      )}
                     </button>
                   </div>
-
-                  {fieldErrors.password && (
-                    <p className="mt-1 text-xs font-medium text-[#DC2626]">
-                      {fieldErrors.password}
+                  {fieldErrors.confirmPassword && (
+                    <p className="mt-1 text-xs font-medium text-[#4C1D95]">
+                      {fieldErrors.confirmPassword}
                     </p>
                   )}
-
-                  {/* Password strength meter & checklist on registration */}
-                  {mode === 'register' && password.length > 0 && (
-                    <div className="mt-2.5 space-y-2 rounded-xl border border-[#E8E1F2] bg-white p-3">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="text-[#5B4E73]">Password strength</span>
-                        <span className={`font-semibold ${strengthLabelColor}`}>
-                          {passwordStrength.label}
-                        </span>
-                      </div>
-                      <div className="grid grid-cols-4 gap-1" aria-hidden="true">
-                        {[1, 2, 3, 4].map((segment) => (
-                          <div
-                            key={segment}
-                            className={`h-1.5 rounded-full transition-colors ${
-                              segment <= passwordStrength.score ? strengthBarColor : 'bg-[#EDE9F5]'
-                            }`}
-                          />
-                        ))}
-                      </div>
-                      <ul className="grid grid-cols-2 gap-x-3 gap-y-1 pt-0.5 text-[11px]">
-                        {[
-                          { ok: passwordStrength.checks.minLength, label: '8+ characters' },
-                          { ok: passwordStrength.checks.hasUpper, label: 'Uppercase letter' },
-                          { ok: passwordStrength.checks.hasLower, label: 'Lowercase letter' },
-                          { ok: passwordStrength.checks.hasNumber, label: 'At least 1 number' },
-                        ].map((rule) => (
-                          <li
-                            key={rule.label}
-                            className={`flex items-center gap-1 ${
-                              rule.ok ? 'font-medium text-[#15803D]' : 'text-[#7B6E94]'
-                            }`}
-                          >
-                            <Check className={`h-3 w-3 shrink-0 ${rule.ok ? 'opacity-100' : 'opacity-30'}`} />
-                            <span>{rule.label}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
                 </div>
+              )}
 
-                {mode === 'register' && (
-                  <div>
-                    <label
-                      htmlFor="confirm-password"
-                      className="mb-1.5 block text-sm font-medium text-[#1F1635]"
-                    >
-                      Confirm Password <span className="text-[#DC2626]">*</span>
-                    </label>
-                    <div className="relative">
-                      <input
-                        id="confirm-password"
-                        type={showConfirmPassword ? 'text' : 'password'}
-                        autoComplete="new-password"
-                        value={confirmPassword}
-                        onChange={(e) => {
-                          setConfirmPassword(e.target.value);
-                          clearFieldError('confirmPassword');
-                        }}
-                        placeholder="Re-enter your password"
-                        required
-                        aria-invalid={Boolean(fieldErrors.confirmPassword)}
-                        className={`w-full rounded-xl border bg-white py-2.5 pl-4 pr-11 text-sm text-[#1F1635] placeholder:text-[#9689AD] transition-colors focus:outline-none focus:ring-2 ${
-                          fieldErrors.confirmPassword
-                            ? 'border-[#DC2626] focus:border-[#DC2626] focus:ring-[#DC2626]/15'
-                            : 'border-[#E8E1F2] focus:border-[#6D28D9] focus:ring-[#6D28D9]/15'
-                        }`}
-                      />
-                      <button
-                        type="button"
-                        onClick={() => setShowConfirmPassword((prev) => !prev)}
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#5B4E73] transition-colors hover:bg-[#F3E8FF] hover:text-[#4C1D95]"
-                        aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
-                      >
-                        {showConfirmPassword ? (
-                          <EyeOff className="h-4 w-4" />
-                        ) : (
-                          <Eye className="h-4 w-4" />
-                        )}
-                      </button>
-                    </div>
-                    {fieldErrors.confirmPassword && (
-                      <p className="mt-1 text-xs font-medium text-[#DC2626]">
-                        {fieldErrors.confirmPassword}
-                      </p>
-                    )}
-                  </div>
+              <button
+                type="submit"
+                disabled={submitting}
+                className="mt-2 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#6D28D9] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#4C1D95] disabled:cursor-not-allowed disabled:opacity-65"
+              >
+                {submitting ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    <span>
+                      {mode === 'login' ? 'Signing in...' : 'Creating student account...'}
+                    </span>
+                  </>
+                ) : mode === 'login' ? (
+                  'Login'
+                ) : (
+                  'Create Student Account'
                 )}
+              </button>
+            </form>
+          </>
+        )}
 
-                {displayError && (
-                  <p className="text-xs font-medium text-[#DC2626]">
-                    {displayError}
-                  </p>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[#6D28D9] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#4C1D95] disabled:cursor-not-allowed disabled:opacity-65"
-                >
-                  {submitting ? (
-                    <>
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                      <span>
-                        {mode === 'login' ? 'Signing in...' : 'Creating student account...'}
-                      </span>
-                    </>
-                  ) : mode === 'login' ? (
-                    `Sign in as ${selectedRole === 'staff' ? 'Staff' : 'Student'}`
-                  ) : (
-                    'Create Student Account'
-                  )}
-                </button>
-              </form>
+        <div className="mt-6 border-t border-[#E8E1F2] pt-5 text-center text-sm text-[#5B4E73]">
+          {mode === 'login' ? (
+            <>
+              New user?{' '}
+              <Link
+                to="/register"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setSelectedRole('student');
+                  switchMode('register');
+                }}
+                className="font-semibold text-[#6D28D9] transition-colors hover:text-[#4C1D95] hover:underline"
+              >
+                Register here
+              </Link>
+            </>
+          ) : (
+            <>
+              Already have an account?{' '}
+              <Link
+                to="/login"
+                onClick={(e) => {
+                  e.preventDefault();
+                  switchMode('login');
+                }}
+                className="font-semibold text-[#6D28D9] transition-colors hover:text-[#4C1D95] hover:underline"
+              >
+                Login here
+              </Link>
             </>
           )}
-
-          <div className="mt-6 border-t border-[#E8E1F2] pt-5 text-center text-sm text-[#5B4E73]">
-            {mode === 'login' ? (
-              <>
-                New student on campus?{' '}
-                <Link
-                  to="/register"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setSelectedRole('student');
-                    switchMode('register');
-                  }}
-                  className="font-semibold text-[#6D28D9] transition-colors hover:text-[#4C1D95] hover:underline"
-                >
-                  Create a student account
-                </Link>
-              </>
-            ) : (
-              <>
-                Already have an account?{' '}
-                <Link
-                  to="/login"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    switchMode('login');
-                  }}
-                  className="font-semibold text-[#6D28D9] transition-colors hover:text-[#4C1D95] hover:underline"
-                >
-                  Sign in here
-                </Link>
-              </>
-            )}
-          </div>
-        </div>
-
-        <p className="text-xs text-[#7B6E94]">
-          Smart Campus Canteen &middot; Live ordering &amp; token management
-        </p>
-      </div>
-
-      {/* Right Editorial Artwork Panel */}
-      <div className="relative hidden lg:col-span-6 lg:block">
-        <div className="absolute inset-4 overflow-hidden rounded-3xl bg-[#4C1D95]">
-          <img
-            src="/src/assets/images/login_canteen_hero_1798135156405.jpg"
-            alt="Bright modern campus canteen counter with breakfast bowls and coffee"
-            className="h-full w-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1F1635]/85 via-[#4C1D95]/30 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 p-10 text-white">
-            <h2 className="max-w-lg text-3xl font-bold leading-tight tracking-tight">
-              Order ahead between lectures. Collect when your token is ready.
-            </h2>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-[#F3E8FF]">
-              Check live kitchen stock, choose an immediate meal or an advance pickup slot, and
-              receive real-time alerts straight from the canteen counter.
-            </p>
-            <div className="mt-6 flex items-center gap-6 border-t border-white/20 pt-5 text-xs font-medium text-[#F3E8FF]">
-              <span>Live stock updates</span>
-              <span aria-hidden="true">&middot;</span>
-              <span>Advance pickup slots</span>
-              <span aria-hidden="true">&middot;</span>
-              <span>Automatic daily tokens</span>
-            </div>
-          </div>
         </div>
       </div>
+
+      <p className="mt-6 text-center text-xs text-[#4C1D95]/75">
+        Smart Campus Canteen &middot; RGUKT RK Valley
+      </p>
     </div>
   );
 }

@@ -56,7 +56,7 @@ export const ORDER_STATUS_META: Record<
     label: 'Accepted',
     shortLabel: 'Accepted',
     colorClass: 'text-[#6D28D9]',
-    bgSoftClass: 'bg-[#F3E8FF]',
+    bgSoftClass: 'bg-[#C9B7DD]',
   },
   preparing: {
     label: 'Preparing',

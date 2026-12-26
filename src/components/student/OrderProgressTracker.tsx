@@ -65,7 +65,7 @@ export function OrderProgressTracker({
               {idx < STEPS.length - 1 && (
                 <div
                   className={`absolute left-1/2 top-4 h-0.5 w-full ${
-                    idx < currentIdx ? 'bg-[#6D28D9]' : 'bg-[#E8E1F2]'
+                    idx < currentIdx ? 'bg-[#6336A5]' : 'bg-[#E8E1F2]'
                   }`}
                   aria-hidden="true"
                 />
@@ -73,12 +73,12 @@ export function OrderProgressTracker({
               <span
                 className={`relative z-10 flex h-8 w-8 items-center justify-center rounded-full border-2 text-xs font-bold transition-colors ${
                   isCompleted
-                    ? 'border-[#6D28D9] bg-[#6D28D9] text-white'
+                    ? 'border-[#6336A5] bg-[#6336A5] text-white'
                     : isCurrent
                     ? status === 'ready'
                       ? 'border-[#15803D] bg-[#15803D] text-white ring-4 ring-[#DCFCE7]'
-                      : 'border-[#6D28D9] bg-white text-[#6D28D9] ring-4 ring-[#F3E8FF]'
-                    : 'border-[#E8E1F2] bg-white text-[#9689AD]'
+                      : 'border-[#6336A5] bg-[#C9B7DD] text-[#6336A5] ring-4 ring-[#B7A0D1]'
+                    : 'border-[#B7A0D1] bg-[#C9B7DD] text-[#9689AD]'
                 }`}
               >
                 {isCompleted ? <Check className="h-4 w-4" /> : idx + 1}
@@ -88,9 +88,9 @@ export function OrderProgressTracker({
                   isCurrent
                     ? status === 'ready'
                       ? 'text-[#15803D]'
-                      : 'text-[#4C1D95]'
+                      : 'text-[#43206F]'
                     : isCompleted
-                    ? 'text-[#1F1635]'
+                    ? 'text-[#29183D]'
                     : 'text-[#7B6E94]'
                 }`}
               >
@@ -112,7 +112,7 @@ export function OrderProgressTracker({
               {idx < STEPS.length - 1 && (
                 <div
                   className={`absolute left-[13px] top-7 h-[calc(100%+4px)] w-0.5 ${
-                    idx < currentIdx ? 'bg-[#6D28D9]' : 'bg-[#E8E1F2]'
+                    idx < currentIdx ? 'bg-[#6336A5]' : 'bg-[#E8E1F2]'
                   }`}
                   aria-hidden="true"
                 />
@@ -120,12 +120,12 @@ export function OrderProgressTracker({
               <span
                 className={`relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 text-xs font-bold ${
                   isCompleted
-                    ? 'border-[#6D28D9] bg-[#6D28D9] text-white'
+                    ? 'border-[#6336A5] bg-[#6336A5] text-white'
                     : isCurrent
                     ? status === 'ready'
                       ? 'border-[#15803D] bg-[#15803D] text-white ring-4 ring-[#DCFCE7]'
-                      : 'border-[#6D28D9] bg-white text-[#6D28D9] ring-4 ring-[#F3E8FF]'
-                    : 'border-[#E8E1F2] bg-white text-[#9689AD]'
+                      : 'border-[#6336A5] bg-[#C9B7DD] text-[#6336A5] ring-4 ring-[#B7A0D1]'
+                    : 'border-[#B7A0D1] bg-[#C9B7DD] text-[#9689AD]'
                 }`}
               >
                 {isCompleted ? <Check className="h-3.5 w-3.5" /> : idx + 1}
@@ -136,9 +136,9 @@ export function OrderProgressTracker({
                     isCurrent
                       ? status === 'ready'
                         ? 'text-[#15803D]'
-                        : 'text-[#4C1D95]'
+                        : 'text-[#43206F]'
                       : isCompleted
-                      ? 'text-[#1F1635]'
+                      ? 'text-[#29183D]'
                       : 'text-[#7B6E94]'
                   }`}
                 >

@@ -15,7 +15,7 @@ export function ProtectedRoute({ allowedRole, children }: ProtectedRouteProps) {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#FAF8FD]">
+      <div className="flex min-h-screen items-center justify-center bg-[#E0D5EB]">
         <PageLoader label="Verifying your session..." />
       </div>
     );

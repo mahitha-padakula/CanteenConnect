@@ -167,17 +167,17 @@ export function MenuManagementPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#1F1635] sm:text-3xl">
+          <h1 className="text-2xl font-bold tracking-tight text-[#29183D] sm:text-3xl">
             Menu Management
           </h1>
-          <p className="mt-1 text-sm text-[#5B4E73]">
+          <p className="mt-1 text-sm text-[#4C3766]">
             Add dishes, manage stock quantities, and control whether items are enabled for ordering.
           </p>
         </div>
         <button
           type="button"
           onClick={openAdd}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#6D28D9] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#4C1D95] whitespace-nowrap shrink-0"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#6336A5] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#43206F] whitespace-nowrap shrink-0"
         >
           <Plus className="h-4 w-4" />
           <span>Add Food Item</span>
@@ -192,7 +192,7 @@ export function MenuManagementPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search menu items..."
-            className="w-full rounded-xl border border-[#E8E1F2] bg-white py-2.5 pl-10 pr-4 text-sm focus:border-[#6D28D9] focus:outline-none focus:ring-2 focus:ring-[#6D28D9]/15"
+            className="w-full rounded-xl border border-[#B7A0D1] bg-[#C9B7DD] py-2.5 pl-10 pr-4 text-sm focus:border-[#6336A5] focus:outline-none focus:ring-2 focus:ring-[#6336A5]/15"
           />
         </div>
         <div className="flex gap-1.5 overflow-x-auto pb-1">
@@ -203,8 +203,8 @@ export function MenuManagementPage() {
               onClick={() => setCategoryFilter(cat.value)}
               className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 categoryFilter === cat.value
-                  ? 'bg-[#6D28D9] text-white'
-                  : 'border border-[#E8E1F2] bg-white text-[#5B4E73] hover:border-[#6D28D9]/40'
+                  ? 'bg-[#6336A5] text-white'
+                  : 'border border-[#B7A0D1] bg-[#C9B7DD] text-[#4C3766] hover:border-[#6336A5]/40'
               }`}
             >
               {cat.label}
@@ -237,7 +237,7 @@ export function MenuManagementPage() {
               <button
                 type="button"
                 onClick={openAdd}
-                className="rounded-xl bg-[#6D28D9] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#4C1D95]"
+                className="rounded-xl bg-[#6336A5] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#43206F]"
               >
                 Add First Item
               </button>
@@ -251,10 +251,10 @@ export function MenuManagementPage() {
             return (
               <article
                 key={item.id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-[#E8E1F2] bg-white"
+                className="flex flex-col overflow-hidden rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD]"
               >
                 <div className="flex gap-3.5 p-4">
-                  <div className="h-20 w-24 shrink-0 overflow-hidden rounded-xl border border-[#E8E1F2] bg-[#FAF8FD]">
+                  <div className="h-20 w-24 shrink-0 overflow-hidden rounded-xl border border-[#B7A0D1] bg-[#E0D5EB]">
                     <FoodImage
                       key={`${item.id}-${item.image_url ?? 'placeholder'}`}
                       src={item.image_url}
@@ -262,36 +262,36 @@ export function MenuManagementPage() {
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-2 text-xs text-[#5B4E73]">
+                    <div className="flex items-center justify-between gap-2 text-xs text-[#4C3766]">
                       <span>{CATEGORY_LABELS[item.category] ?? item.category}</span>
                       <span className={`font-semibold ${avail.colorClass}`}>{avail.label}</span>
                     </div>
-                    <h2 className="mt-1 truncate text-base font-bold text-[#1F1635]">{item.name}</h2>
-                    <p className="mt-0.5 font-mono text-sm font-bold text-[#4C1D95] tabular-nums">
+                    <h2 className="mt-1 truncate text-base font-bold text-[#29183D]">{item.name}</h2>
+                    <p className="mt-0.5 font-mono text-sm font-bold text-[#43206F] tabular-nums">
                       {formatCurrency(item.price)}
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-[#F0EAF7] bg-[#FAF8FD]/60 px-4 py-3">
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-[#F0EAF7] bg-[#E0D5EB]/60 px-4 py-3">
                   <div className="inline-flex items-center gap-1.5 text-xs">
-                    <span className="text-[#5B4E73]">Stock:</span>
+                    <span className="text-[#4C3766]">Stock:</span>
                     <button
                       type="button"
                       onClick={() => handleQuickStock(item, -1)}
                       disabled={item.stock_quantity <= 0}
-                      className="h-7 w-7 rounded-lg border border-[#E8E1F2] bg-white font-bold text-[#1F1635] hover:bg-[#F3E8FF] disabled:opacity-40"
+                      className="h-7 w-7 rounded-lg border border-[#B7A0D1] bg-[#C9B7DD] font-bold text-[#29183D] hover:bg-[#C9B7DD] disabled:opacity-40"
                       aria-label={`Decrease stock for ${item.name}`}
                     >
                       −
                     </button>
-                    <span className="min-w-[26px] text-center font-mono font-bold text-[#1F1635] tabular-nums">
+                    <span className="min-w-[26px] text-center font-mono font-bold text-[#29183D] tabular-nums">
                       {item.stock_quantity}
                     </span>
                     <button
                       type="button"
                       onClick={() => handleQuickStock(item, 1)}
-                      className="h-7 w-7 rounded-lg border border-[#E8E1F2] bg-white font-bold text-[#1F1635] hover:bg-[#F3E8FF]"
+                      className="h-7 w-7 rounded-lg border border-[#B7A0D1] bg-[#C9B7DD] font-bold text-[#29183D] hover:bg-[#C9B7DD]"
                       aria-label={`Increase stock for ${item.name}`}
                     >
                       +
@@ -305,7 +305,7 @@ export function MenuManagementPage() {
                       className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors ${
                         item.is_enabled
                           ? 'bg-[#DCFCE7] text-[#15803D] hover:bg-[#BBF7D0]'
-                          : 'bg-[#EDE9F5] text-[#5B4E73] hover:bg-[#E2D9F3]'
+                          : 'bg-[#EDE9F5] text-[#4C3766] hover:bg-[#E2D9F3]'
                       }`}
                     >
                       {item.is_enabled ? 'Enabled' : 'Disabled'}
@@ -313,7 +313,7 @@ export function MenuManagementPage() {
                     <button
                       type="button"
                       onClick={() => openEdit(item)}
-                      className="rounded-lg border border-[#E8E1F2] bg-white p-1.5 text-[#4C1D95] hover:bg-[#F3E8FF]"
+                      className="rounded-lg border border-[#B7A0D1] bg-[#C9B7DD] p-1.5 text-[#43206F] hover:bg-[#C9B7DD]"
                       aria-label={`Edit ${item.name}`}
                     >
                       <Pencil className="h-3.5 w-3.5" />
@@ -321,7 +321,7 @@ export function MenuManagementPage() {
                     <button
                       type="button"
                       onClick={() => setDeleteTarget(item)}
-                      className="rounded-lg border border-[#E8E1F2] bg-white p-1.5 text-[#DC2626] hover:bg-[#FEE2E2]"
+                      className="rounded-lg border border-[#B7A0D1] bg-[#C9B7DD] p-1.5 text-[#DC2626] hover:bg-[#FEE2E2]"
                       aria-label={`Delete ${item.name}`}
                     >
                       <Trash2 className="h-3.5 w-3.5" />

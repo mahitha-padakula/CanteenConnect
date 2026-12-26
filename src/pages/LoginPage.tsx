@@ -12,7 +12,7 @@ import {
   ShieldCheck,
   User,
 } from 'lucide-react';
-import { ORIGINAL_LOGO_SRC } from '@/src/components/common/BrandMark';
+import { CircularLogo } from '@/src/components/common/BrandMark';
 import { useAuth } from '@/src/contexts/AuthContext';
 import type { UserRole } from '@/src/types/database';
 import {
@@ -225,53 +225,51 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
 
   const strengthBarColor =
     passwordStrength.score >= 4
-      ? 'bg-[#4C1D95]'
-      : passwordStrength.score === 3
-      ? 'bg-[#6D28D9]'
-      : passwordStrength.score >= 1
       ? 'bg-[#DDAA38]'
-      : 'bg-[#E8E1F2]';
+      : passwordStrength.score === 3
+      ? 'bg-[#EBC76C]'
+      : passwordStrength.score >= 1
+      ? 'bg-[#B7A0D1]'
+      : 'bg-[#35204F]';
 
   const strengthLabelColor =
     passwordStrength.score >= 4
-      ? 'text-[#4C1D95]'
+      ? 'text-[#DDAA38]'
       : passwordStrength.score === 3
-      ? 'text-[#6D28D9]'
+      ? 'text-[#EBC76C]'
       : passwordStrength.score >= 1
-      ? 'text-[#1F1635]'
-      : 'text-[#5B4E73]';
+      ? 'text-[#E0D5EB]'
+      : 'text-[#C9B7DD]';
 
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-[#F3E8FF] via-[#FAF6FF] to-[#E9D5FF] px-4 py-8 sm:px-6 sm:py-12">
+    <div className="relative flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-[#B7A0D1] via-[#C9B7DD] to-[#B7A0D1] px-4 py-8 sm:px-6 sm:py-12">
       {/* Subtle Top-Left Return Link */}
       <div className="mb-5 w-full max-w-[440px]">
         <Link
           to="/"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#4C1D95] transition-colors hover:text-[#6D28D9]"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#29183D] transition-colors hover:text-[#43206F]"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Back to Home</span>
         </Link>
       </div>
 
-      {/* Centered White Login / Registration Card */}
-      <div className="w-full max-w-[440px] rounded-3xl border border-[#E8E1F2] bg-white p-6 shadow-[0_24px_60px_-22px_rgba(76,29,149,0.28)] sm:p-8">
-        {/* Original Unmodified Logo & Project Title */}
+      {/* Deeper Royal Purple Login / Registration Card */}
+      <div className="w-full max-w-[440px] rounded-3xl border border-[#DDAA38]/35 bg-[#43206F] p-6 text-[#F3ECFA] shadow-[0_26px_64px_-18px_rgba(41,24,61,0.55)] sm:p-8">
+        {/* Original Unmodified Circular Logo & Project Title */}
         <div className="flex flex-col items-center text-center">
-          <div className="rounded-2xl bg-black p-0.5 shadow-[0_10px_24px_-10px_rgba(31,22,53,0.45)]">
-            <img
-              src={ORIGINAL_LOGO_SRC}
-              alt="Smart Campus Canteen original logo"
-              className="h-20 w-20 rounded-[14px] object-contain"
-            />
-          </div>
-          <p className="mt-3 font-[var(--font-display)] text-lg font-extrabold leading-tight tracking-tight text-[#1F1635]">
-            Smart Campus <span className="text-[#4C1D95]">Canteen</span>
+          <CircularLogo
+            glow
+            className="h-24 w-24"
+            alt="Smart Campus Canteen original circular logo"
+          />
+          <p className="mt-3.5 font-[var(--font-display)] text-lg font-extrabold leading-tight tracking-tight text-[#F3ECFA]">
+            Smart Campus <span className="text-[#DDAA38]">Canteen</span>
           </p>
-          <h1 className="mt-4 font-[var(--font-display)] text-2xl font-bold tracking-tight text-[#1F1635]">
+          <h1 className="mt-3 font-[var(--font-display)] text-2xl font-bold tracking-tight text-[#F3ECFA]">
             {mode === 'login' ? 'Login to Your Account' : 'Create Student Account'}
           </h1>
-          <p className="mt-1.5 text-xs leading-relaxed text-[#5B4E73]">
+          <p className="mt-1.5 text-xs leading-relaxed text-[#C9B7DD]">
             {mode === 'login'
               ? 'Sign in to access live menus, advance pre-ordering, and real-time tokens.'
               : 'Register with your campus Student ID and college email address.'}
@@ -281,7 +279,7 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
         {/* Segmented Student / Staff Selector */}
         <div className="mt-6 mb-5">
           <div
-            className="grid grid-cols-2 gap-1 rounded-full bg-[#F3E8FF] p-1"
+            className="grid grid-cols-2 gap-1 rounded-full bg-[#35204F] p-1"
             role="tablist"
             aria-label={mode === 'login' ? 'Sign-in role' : 'Account type'}
           >
@@ -292,8 +290,8 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
               onClick={() => handleRoleChange('student')}
               className={`rounded-full px-4 py-2.5 text-sm font-semibold transition-all whitespace-nowrap ${
                 selectedRole === 'student'
-                  ? 'bg-[#6D28D9] text-white shadow-sm'
-                  : 'text-[#4C1D95] hover:bg-white/60'
+                  ? 'bg-[#6336A5] text-[#F3ECFA] shadow-sm'
+                  : 'text-[#C9B7DD] hover:text-[#F3ECFA]'
               }`}
             >
               Student
@@ -305,15 +303,15 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
               onClick={() => handleRoleChange('staff')}
               className={`rounded-full px-4 py-2.5 text-sm font-semibold transition-all whitespace-nowrap ${
                 selectedRole === 'staff'
-                  ? 'bg-[#6D28D9] text-white shadow-sm'
-                  : 'text-[#4C1D95] hover:bg-white/60'
+                  ? 'bg-[#6336A5] text-[#F3ECFA] shadow-sm'
+                  : 'text-[#C9B7DD] hover:text-[#F3ECFA]'
               }`}
             >
               Staff
             </button>
           </div>
-          <p className="mt-2 flex items-center justify-center gap-1.5 text-[11px] text-[#5B4E73]">
-            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#6D28D9]" aria-hidden="true" />
+          <p className="mt-2 flex items-center justify-center gap-1.5 text-[11px] text-[#C9B7DD]">
+            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#DDAA38]" aria-hidden="true" />
             <span>
               {mode === 'login'
                 ? 'Verified against your profile role after sign-in.'
@@ -327,15 +325,15 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
           <div className="space-y-4">
             <div
               role="alert"
-              className="rounded-2xl border border-[#E8E1F2] bg-[#FAF8FD] p-5"
+              className="rounded-2xl border border-[#DDAA38]/35 bg-[#35204F] p-5"
             >
-              <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#F3E8FF] text-[#6D28D9]">
+              <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#6336A5] text-[#EBC76C]">
                 <Lock className="h-5 w-5" aria-hidden="true" />
               </div>
-              <h2 className="text-base font-bold text-[#1F1635]">
+              <h2 className="text-base font-bold text-[#F3ECFA]">
                 Administrator access required
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#5B4E73]">
+              <p className="mt-2 text-sm leading-relaxed text-[#C9B7DD]">
                 {STAFF_REGISTRATION_BLOCK_MESSAGE}
               </p>
             </div>
@@ -347,14 +345,14 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
                   setSelectedRole('staff');
                   switchMode('login');
                 }}
-                className="flex flex-1 items-center justify-center rounded-xl bg-[#6D28D9] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#4C1D95]"
+                className="flex flex-1 items-center justify-center rounded-xl bg-[#DDAA38] px-5 py-3 text-sm font-bold text-[#29183D] transition-colors hover:bg-[#EBC76C]"
               >
                 Go to Staff Sign In
               </button>
               <button
                 type="button"
                 onClick={() => handleRoleChange('student')}
-                className="flex items-center justify-center rounded-xl border border-[#E8E1F2] bg-white px-4 py-3 text-sm font-semibold text-[#4C1D95] transition-colors hover:bg-[#F3E8FF]"
+                className="flex items-center justify-center rounded-xl border border-[#B7A0D1]/50 bg-[#35204F] px-4 py-3 text-sm font-semibold text-[#F3ECFA] transition-colors hover:bg-[#6336A5]"
               >
                 Register as Student
               </button>
@@ -366,9 +364,9 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
               <div
                 ref={errorAlertRef}
                 role="alert"
-                className="mb-4 flex items-start gap-2.5 rounded-xl border border-[#4C1D95]/30 bg-[#F3E8FF] p-3.5 text-sm text-[#2E1065]"
+                className="mb-4 flex items-start gap-2.5 rounded-xl border border-[#EBC76C]/50 bg-[#35204F] p-3.5 text-sm text-[#F3ECFA]"
               >
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#4C1D95]" aria-hidden="true" />
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#EBC76C]" aria-hidden="true" />
                 <span>{displayError}</span>
               </div>
             )}
@@ -376,9 +374,9 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
             {successMessage && (
               <div
                 role="status"
-                className="mb-4 flex items-start gap-2.5 rounded-xl border border-[#DDAA38]/55 bg-[#F6D77A]/25 p-3.5 text-sm text-[#1F1635]"
+                className="mb-4 flex items-start gap-2.5 rounded-xl border border-[#DDAA38]/60 bg-[#35204F] p-3.5 text-sm text-[#F3ECFA]"
               >
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#4C1D95]" aria-hidden="true" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#DDAA38]" aria-hidden="true" />
                 <span>{successMessage}</span>
               </div>
             )}
@@ -389,9 +387,9 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
                   <div>
                     <label
                       htmlFor="full-name"
-                      className="mb-1.5 block text-sm font-medium text-[#1F1635]"
+                      className="mb-1.5 block text-sm font-medium text-[#F3ECFA]"
                     >
-                      Full Name <span className="text-[#6D28D9]">*</span>
+                      Full Name <span className="text-[#DDAA38]">*</span>
                     </label>
                     <input
                       id="full-name"
@@ -405,14 +403,14 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
                       placeholder="Ananya Sharma"
                       required
                       aria-invalid={Boolean(fieldErrors.fullName)}
-                      className={`w-full rounded-xl border bg-white px-4 py-2.5 text-sm text-[#1F1635] placeholder:text-[#5B4E73]/60 transition-colors focus:outline-none focus:ring-2 ${
+                      className={`w-full rounded-xl border bg-[#E0D5EB] px-4 py-2.5 text-sm text-[#29183D] placeholder:text-[#56406E] transition-colors focus:outline-none focus:ring-2 ${
                         fieldErrors.fullName
-                          ? 'border-[#4C1D95] focus:border-[#4C1D95] focus:ring-[#4C1D95]/15'
-                          : 'border-[#E8E1F2] focus:border-[#6D28D9] focus:ring-[#6D28D9]/15'
+                          ? 'border-[#DDAA38] focus:border-[#DDAA38] focus:ring-[#DDAA38]/30'
+                          : 'border-[#B7A0D1] focus:border-[#DDAA38] focus:ring-[#DDAA38]/25'
                       }`}
                     />
                     {fieldErrors.fullName && (
-                      <p className="mt-1 text-xs font-medium text-[#4C1D95]">
+                      <p className="mt-1 text-xs font-medium text-[#EBC76C]">
                         {fieldErrors.fullName}
                       </p>
                     )}
@@ -421,9 +419,9 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
                   <div>
                     <label
                       htmlFor="student-id"
-                      className="mb-1.5 block text-sm font-medium text-[#1F1635]"
+                      className="mb-1.5 block text-sm font-medium text-[#F3ECFA]"
                     >
-                      Student ID <span className="text-[#6D28D9]">*</span>
+                      Student ID <span className="text-[#DDAA38]">*</span>
                     </label>
                     <input
                       id="student-id"
@@ -436,14 +434,14 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
                       placeholder="R210001"
                       required
                       aria-invalid={Boolean(fieldErrors.studentId)}
-                      className={`w-full rounded-xl border bg-white px-4 py-2.5 font-mono text-sm text-[#1F1635] placeholder:font-sans placeholder:text-[#5B4E73]/60 transition-colors focus:outline-none focus:ring-2 ${
+                      className={`w-full rounded-xl border bg-[#E0D5EB] px-4 py-2.5 font-mono text-sm text-[#29183D] placeholder:font-sans placeholder:text-[#56406E] transition-colors focus:outline-none focus:ring-2 ${
                         fieldErrors.studentId
-                          ? 'border-[#4C1D95] focus:border-[#4C1D95] focus:ring-[#4C1D95]/15'
-                          : 'border-[#E8E1F2] focus:border-[#6D28D9] focus:ring-[#6D28D9]/15'
+                          ? 'border-[#DDAA38] focus:border-[#DDAA38] focus:ring-[#DDAA38]/30'
+                          : 'border-[#B7A0D1] focus:border-[#DDAA38] focus:ring-[#DDAA38]/25'
                       }`}
                     />
                     {fieldErrors.studentId && (
-                      <p className="mt-1 text-xs font-medium text-[#4C1D95]">
+                      <p className="mt-1 text-xs font-medium text-[#EBC76C]">
                         {fieldErrors.studentId}
                       </p>
                     )}
@@ -452,13 +450,13 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
               )}
 
               <div>
-                <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-[#1F1635]">
+                <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-[#F3ECFA]">
                   {mode === 'register' ? 'College Email Address' : 'Email / RGUKT ID'}{' '}
-                  {mode === 'register' && <span className="text-[#6D28D9]">*</span>}
+                  {mode === 'register' && <span className="text-[#DDAA38]">*</span>}
                 </label>
                 <div className="relative">
                   <User
-                    className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6D28D9]"
+                    className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#43206F]"
                     aria-hidden="true"
                   />
                   <input
@@ -475,28 +473,28 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
                     }
                     required
                     aria-invalid={Boolean(fieldErrors.email)}
-                    className={`w-full rounded-xl border bg-white py-2.5 pl-10 pr-4 text-sm text-[#1F1635] placeholder:text-[#5B4E73]/60 transition-colors focus:outline-none focus:ring-2 ${
+                    className={`w-full rounded-xl border bg-[#E0D5EB] py-2.5 pl-10 pr-4 text-sm text-[#29183D] placeholder:text-[#56406E] transition-colors focus:outline-none focus:ring-2 ${
                       fieldErrors.email
-                        ? 'border-[#4C1D95] focus:border-[#4C1D95] focus:ring-[#4C1D95]/15'
-                        : 'border-[#E8E1F2] focus:border-[#6D28D9] focus:ring-[#6D28D9]/15'
+                        ? 'border-[#DDAA38] focus:border-[#DDAA38] focus:ring-[#DDAA38]/30'
+                        : 'border-[#B7A0D1] focus:border-[#DDAA38] focus:ring-[#DDAA38]/25'
                     }`}
                   />
                 </div>
                 {fieldErrors.email && (
-                  <p className="mt-1 text-xs font-medium text-[#4C1D95]">{fieldErrors.email}</p>
+                  <p className="mt-1 text-xs font-medium text-[#EBC76C]">{fieldErrors.email}</p>
                 )}
               </div>
 
               <div>
                 <label
                   htmlFor="password"
-                  className="mb-1.5 block text-sm font-medium text-[#1F1635]"
+                  className="mb-1.5 block text-sm font-medium text-[#F3ECFA]"
                 >
-                  Password {mode === 'register' && <span className="text-[#6D28D9]">*</span>}
+                  Password {mode === 'register' && <span className="text-[#DDAA38]">*</span>}
                 </label>
                 <div className="relative">
                   <Lock
-                    className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6D28D9]"
+                    className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#43206F]"
                     aria-hidden="true"
                   />
                   <input
@@ -515,16 +513,16 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
                     }
                     required
                     aria-invalid={Boolean(fieldErrors.password)}
-                    className={`w-full rounded-xl border bg-white py-2.5 pl-10 pr-11 text-sm text-[#1F1635] placeholder:text-[#5B4E73]/60 transition-colors focus:outline-none focus:ring-2 ${
+                    className={`w-full rounded-xl border bg-[#E0D5EB] py-2.5 pl-10 pr-11 text-sm text-[#29183D] placeholder:text-[#56406E] transition-colors focus:outline-none focus:ring-2 ${
                       fieldErrors.password
-                        ? 'border-[#4C1D95] focus:border-[#4C1D95] focus:ring-[#4C1D95]/15'
-                        : 'border-[#E8E1F2] focus:border-[#6D28D9] focus:ring-[#6D28D9]/15'
+                        ? 'border-[#DDAA38] focus:border-[#DDAA38] focus:ring-[#DDAA38]/30'
+                        : 'border-[#B7A0D1] focus:border-[#DDAA38] focus:ring-[#DDAA38]/25'
                     }`}
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#5B4E73] transition-colors hover:bg-[#F3E8FF] hover:text-[#4C1D95]"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#43206F] transition-colors hover:bg-[#C9B7DD]"
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -532,14 +530,14 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
                 </div>
 
                 {fieldErrors.password && (
-                  <p className="mt-1 text-xs font-medium text-[#4C1D95]">{fieldErrors.password}</p>
+                  <p className="mt-1 text-xs font-medium text-[#EBC76C]">{fieldErrors.password}</p>
                 )}
 
                 {/* Password strength meter & checklist on registration */}
                 {mode === 'register' && password.length > 0 && (
-                  <div className="mt-2.5 space-y-2 rounded-xl border border-[#E8E1F2] bg-[#FAF8FD] p-3">
+                  <div className="mt-2.5 space-y-2 rounded-xl border border-[#B7A0D1]/35 bg-[#35204F] p-3">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="text-[#5B4E73]">Password strength</span>
+                      <span className="text-[#C9B7DD]">Password strength</span>
                       <span className={`font-semibold ${strengthLabelColor}`}>
                         {passwordStrength.label}
                       </span>
@@ -549,7 +547,7 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
                         <div
                           key={segment}
                           className={`h-1.5 rounded-full transition-colors ${
-                            segment <= passwordStrength.score ? strengthBarColor : 'bg-[#E8E1F2]'
+                            segment <= passwordStrength.score ? strengthBarColor : 'bg-[#43206F]'
                           }`}
                         />
                       ))}
@@ -564,7 +562,7 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
                         <li
                           key={rule.label}
                           className={`flex items-center gap-1 ${
-                            rule.ok ? 'font-semibold text-[#4C1D95]' : 'text-[#5B4E73]'
+                            rule.ok ? 'font-semibold text-[#EBC76C]' : 'text-[#C9B7DD]'
                           }`}
                         >
                           <Check
@@ -582,13 +580,13 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
                 <div>
                   <label
                     htmlFor="confirm-password"
-                    className="mb-1.5 block text-sm font-medium text-[#1F1635]"
+                    className="mb-1.5 block text-sm font-medium text-[#F3ECFA]"
                   >
-                    Confirm Password <span className="text-[#6D28D9]">*</span>
+                    Confirm Password <span className="text-[#DDAA38]">*</span>
                   </label>
                   <div className="relative">
                     <Lock
-                      className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6D28D9]"
+                      className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#43206F]"
                       aria-hidden="true"
                     />
                     <input
@@ -603,16 +601,16 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
                       placeholder="Re-enter your password"
                       required
                       aria-invalid={Boolean(fieldErrors.confirmPassword)}
-                      className={`w-full rounded-xl border bg-white py-2.5 pl-10 pr-11 text-sm text-[#1F1635] placeholder:text-[#5B4E73]/60 transition-colors focus:outline-none focus:ring-2 ${
+                      className={`w-full rounded-xl border bg-[#E0D5EB] py-2.5 pl-10 pr-11 text-sm text-[#29183D] placeholder:text-[#56406E] transition-colors focus:outline-none focus:ring-2 ${
                         fieldErrors.confirmPassword
-                          ? 'border-[#4C1D95] focus:border-[#4C1D95] focus:ring-[#4C1D95]/15'
-                          : 'border-[#E8E1F2] focus:border-[#6D28D9] focus:ring-[#6D28D9]/15'
+                          ? 'border-[#DDAA38] focus:border-[#DDAA38] focus:ring-[#DDAA38]/30'
+                          : 'border-[#B7A0D1] focus:border-[#DDAA38] focus:ring-[#DDAA38]/25'
                       }`}
                     />
                     <button
                       type="button"
                       onClick={() => setShowConfirmPassword((prev) => !prev)}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#5B4E73] transition-colors hover:bg-[#F3E8FF] hover:text-[#4C1D95]"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#43206F] transition-colors hover:bg-[#C9B7DD]"
                       aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
                     >
                       {showConfirmPassword ? (
@@ -623,7 +621,7 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
                     </button>
                   </div>
                   {fieldErrors.confirmPassword && (
-                    <p className="mt-1 text-xs font-medium text-[#4C1D95]">
+                    <p className="mt-1 text-xs font-medium text-[#EBC76C]">
                       {fieldErrors.confirmPassword}
                     </p>
                   )}
@@ -633,7 +631,7 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="mt-2 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#6D28D9] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#4C1D95] disabled:cursor-not-allowed disabled:opacity-65"
+                className="mt-2 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#DDAA38] px-5 py-3 text-sm font-bold text-[#29183D] shadow-sm transition-colors hover:bg-[#EBC76C] disabled:cursor-not-allowed disabled:opacity-65"
               >
                 {submitting ? (
                   <>
@@ -652,7 +650,7 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
           </>
         )}
 
-        <div className="mt-6 border-t border-[#E8E1F2] pt-5 text-center text-sm text-[#5B4E73]">
+        <div className="mt-6 border-t border-[#B7A0D1]/30 pt-5 text-center text-sm text-[#C9B7DD]">
           {mode === 'login' ? (
             <>
               New user?{' '}
@@ -663,7 +661,7 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
                   setSelectedRole('student');
                   switchMode('register');
                 }}
-                className="font-semibold text-[#6D28D9] transition-colors hover:text-[#4C1D95] hover:underline"
+                className="font-semibold text-[#DDAA38] transition-colors hover:text-[#EBC76C] hover:underline"
               >
                 Register here
               </Link>
@@ -677,7 +675,7 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
                   e.preventDefault();
                   switchMode('login');
                 }}
-                className="font-semibold text-[#6D28D9] transition-colors hover:text-[#4C1D95] hover:underline"
+                className="font-semibold text-[#DDAA38] transition-colors hover:text-[#EBC76C] hover:underline"
               >
                 Login here
               </Link>
@@ -686,7 +684,7 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
         </div>
       </div>
 
-      <p className="mt-6 text-center text-xs text-[#4C1D95]/75">
+      <p className="mt-6 text-center text-xs font-medium text-[#29183D]/80">
         Smart Campus Canteen &middot; RGUKT RK Valley
       </p>
     </div>

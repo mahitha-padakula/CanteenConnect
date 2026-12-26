@@ -68,10 +68,10 @@ export function FeedbackPage() {
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-[#1F1635] sm:text-3xl">
+        <h1 className="text-2xl font-bold tracking-tight text-[#29183D] sm:text-3xl">
           Share Feedback
         </h1>
-        <p className="mt-1 text-sm text-[#5B4E73]">
+        <p className="mt-1 text-sm text-[#4C3766]">
           Help canteen staff improve food quality, hygiene, packaging, and pickup speed.
         </p>
       </div>
@@ -103,10 +103,10 @@ export function FeedbackPage() {
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-6 rounded-2xl border border-[#E8E1F2] bg-white p-6"
+        className="space-y-6 rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD] p-6"
       >
         <div>
-          <span className="mb-2.5 block text-sm font-semibold text-[#1F1635]">Category</span>
+          <span className="mb-2.5 block text-sm font-semibold text-[#29183D]">Category</span>
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {FEEDBACK_CATEGORIES.map((opt) => {
               const selected = category === opt.value;
@@ -117,12 +117,12 @@ export function FeedbackPage() {
                   onClick={() => setCategory(opt.value)}
                   className={`rounded-xl border p-3.5 text-left transition-all ${
                     selected
-                      ? 'border-[#6D28D9] bg-[#F3E8FF]/60 ring-1 ring-[#6D28D9]'
-                      : 'border-[#E8E1F2] bg-white hover:border-[#6D28D9]/40'
+                      ? 'border-[#6336A5] bg-[#C9B7DD]/60 ring-1 ring-[#6336A5]'
+                      : 'border-[#B7A0D1] bg-[#C9B7DD] hover:border-[#6336A5]/40'
                   }`}
                 >
-                  <p className="text-sm font-semibold text-[#1F1635]">{opt.label}</p>
-                  <p className="mt-0.5 text-xs text-[#5B4E73]">{opt.description}</p>
+                  <p className="text-sm font-semibold text-[#29183D]">{opt.label}</p>
+                  <p className="mt-0.5 text-xs text-[#4C3766]">{opt.description}</p>
                 </button>
               );
             })}
@@ -130,7 +130,7 @@ export function FeedbackPage() {
         </div>
 
         <div>
-          <span className="mb-2 block text-sm font-semibold text-[#1F1635]">Rating</span>
+          <span className="mb-2 block text-sm font-semibold text-[#29183D]">Rating</span>
           <div className="flex items-center gap-1.5" role="radiogroup" aria-label="Rating out of 5">
             {[1, 2, 3, 4, 5].map((value) => (
               <button
@@ -153,21 +153,21 @@ export function FeedbackPage() {
                 />
               </button>
             ))}
-            <span className="ml-2 font-mono text-sm font-semibold text-[#5B4E73] tabular-nums">
+            <span className="ml-2 font-mono text-sm font-semibold text-[#4C3766] tabular-nums">
               {rating} / 5
             </span>
           </div>
         </div>
 
         <div>
-          <label htmlFor="feedback-order" className="mb-1.5 block text-sm font-semibold text-[#1F1635]">
+          <label htmlFor="feedback-order" className="mb-1.5 block text-sm font-semibold text-[#29183D]">
             Related order <span className="font-normal text-[#7B6E94]">(optional)</span>
           </label>
           <select
             id="feedback-order"
             value={orderId}
             onChange={(e) => setOrderId(e.target.value)}
-            className="w-full rounded-xl border border-[#E8E1F2] bg-white px-4 py-2.5 text-sm text-[#1F1635] focus:border-[#6D28D9] focus:outline-none focus:ring-2 focus:ring-[#6D28D9]/15"
+            className="w-full rounded-xl border border-[#B7A0D1] bg-[#C9B7DD] px-4 py-2.5 text-sm text-[#29183D] focus:border-[#6336A5] focus:outline-none focus:ring-2 focus:ring-[#6336A5]/15"
           >
             <option value="">Not linked to a specific order</option>
             {orders.map((ord) => (
@@ -179,7 +179,7 @@ export function FeedbackPage() {
         </div>
 
         <div>
-          <label htmlFor="feedback-message" className="mb-1.5 block text-sm font-semibold text-[#1F1635]">
+          <label htmlFor="feedback-message" className="mb-1.5 block text-sm font-semibold text-[#29183D]">
             Message <span className="font-normal text-[#7B6E94]">(optional)</span>
           </label>
           <textarea
@@ -188,14 +188,14 @@ export function FeedbackPage() {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="Share details about what went well or what we can improve..."
-            className="w-full rounded-xl border border-[#E8E1F2] bg-white p-3.5 text-sm text-[#1F1635] placeholder:text-[#9689AD] focus:border-[#6D28D9] focus:outline-none focus:ring-2 focus:ring-[#6D28D9]/15"
+            className="w-full rounded-xl border border-[#B7A0D1] bg-[#C9B7DD] p-3.5 text-sm text-[#29183D] placeholder:text-[#9689AD] focus:border-[#6336A5] focus:outline-none focus:ring-2 focus:ring-[#6336A5]/15"
           />
         </div>
 
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#6D28D9] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#4C1D95] disabled:opacity-60 sm:w-auto"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#6336A5] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#43206F] disabled:opacity-60 sm:w-auto"
         >
           {submitting ? (
             <>

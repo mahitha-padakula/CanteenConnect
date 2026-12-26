@@ -97,16 +97,16 @@ export function MenuPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#1F1635] sm:text-3xl">
+          <h1 className="text-2xl font-bold tracking-tight text-[#29183D] sm:text-3xl">
             Campus Menu
           </h1>
-          <p className="mt-1 text-sm text-[#5B4E73]">
+          <p className="mt-1 text-sm text-[#4C3766]">
             Live food availability from the kitchen. Items can be ordered only when enabled and in
             stock.
           </p>
         </div>
         {!loading && !error && (
-          <p className="text-xs font-medium text-[#5B4E73] tabular-nums">
+          <p className="text-xs font-medium text-[#4C3766] tabular-nums">
             {availableCount} available &middot; {filteredItems.length} shown
           </p>
         )}
@@ -122,7 +122,7 @@ export function MenuPage() {
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search dishes across all categories..."
             aria-label="Search menu items"
-            className="w-full rounded-xl border border-[#E8E1F2] bg-white py-2.5 pl-10 pr-4 text-sm text-[#1F1635] placeholder:text-[#9689AD] transition-colors focus:border-[#6D28D9] focus:outline-none focus:ring-2 focus:ring-[#6D28D9]/15"
+            className="w-full rounded-xl border border-[#B7A0D1] bg-[#C9B7DD] py-2.5 pl-10 pr-4 text-sm text-[#29183D] placeholder:text-[#9689AD] transition-colors focus:border-[#6336A5] focus:outline-none focus:ring-2 focus:ring-[#6336A5]/15"
           />
         </div>
 
@@ -142,8 +142,8 @@ export function MenuPage() {
                 onClick={() => setSelectedCategory(category.value)}
                 className={`rounded-xl px-4 py-2 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
                   active
-                    ? 'bg-[#6D28D9] text-white'
-                    : 'border border-[#E8E1F2] bg-white text-[#5B4E73] hover:border-[#6D28D9]/40 hover:text-[#4C1D95]'
+                    ? 'bg-[#6336A5] text-white'
+                    : 'border border-[#B7A0D1] bg-[#C9B7DD] text-[#4C3766] hover:border-[#6336A5]/40 hover:text-[#43206F]'
                 }`}
               >
                 {category.label}
@@ -196,7 +196,7 @@ export function MenuPage() {
                   setSearchQuery('');
                   setSelectedCategory('all');
                 }}
-                className="rounded-xl border border-[#E8E1F2] bg-white px-4 py-2 text-sm font-semibold text-[#4C1D95] hover:bg-[#F3E8FF]"
+                className="rounded-xl border border-[#B7A0D1] bg-[#C9B7DD] px-4 py-2 text-sm font-semibold text-[#43206F] hover:bg-[#C9B7DD]"
               >
                 Reset filters
               </button>
@@ -223,7 +223,7 @@ export function MenuPage() {
           <button
             type="button"
             onClick={openDrawer}
-            className="flex w-full items-center justify-between rounded-2xl bg-[#4C1D95] px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#4C1D95]/25"
+            className="flex w-full items-center justify-between rounded-2xl bg-[#43206F] px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#43206F]/25"
           >
             <span className="inline-flex items-center gap-2">
               <ShoppingBag className="h-4 w-4" />

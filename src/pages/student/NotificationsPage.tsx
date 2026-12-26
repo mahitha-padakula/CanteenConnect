@@ -104,10 +104,10 @@ export function NotificationsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#1F1635] sm:text-3xl">
+          <h1 className="text-2xl font-bold tracking-tight text-[#29183D] sm:text-3xl">
             Notifications
           </h1>
-          <p className="mt-1 text-sm text-[#5B4E73] tabular-nums">
+          <p className="mt-1 text-sm text-[#4C3766] tabular-nums">
             {unreadCount > 0
               ? `${unreadCount} unread update${unreadCount === 1 ? '' : 's'} from the canteen.`
               : 'Real-time updates generated when your order status changes.'}
@@ -119,7 +119,7 @@ export function NotificationsPage() {
             type="button"
             disabled={updatingId === 'all'}
             onClick={handleMarkAllRead}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#E8E1F2] bg-white px-4 py-2 text-xs font-semibold text-[#4C1D95] transition-colors hover:bg-[#F3E8FF] disabled:opacity-60 self-start"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#B7A0D1] bg-[#C9B7DD] px-4 py-2 text-xs font-semibold text-[#43206F] transition-colors hover:bg-[#C9B7DD] disabled:opacity-60 self-start"
           >
             <CheckCheck className="h-4 w-4" />
             <span>Mark all as read</span>
@@ -144,22 +144,22 @@ export function NotificationsPage() {
           description="You will automatically receive alerts here when staff accept, prepare, or mark your order ready for collection."
         />
       ) : (
-        <div className="divide-y divide-[#F0EAF7] rounded-2xl border border-[#E8E1F2] bg-white">
+        <div className="divide-y divide-[#F0EAF7] rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD]">
           {notifications.map((note) => (
             <article
               key={note.id}
               className={`flex flex-col gap-3 p-5 sm:flex-row sm:items-start sm:justify-between ${
-                note.is_read ? 'bg-white' : 'bg-[#FAF8FD]'
+                note.is_read ? 'bg-[#C9B7DD]' : 'bg-[#E0D5EB]'
               }`}
             >
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-sm font-bold text-[#1F1635]">{note.title}</h2>
+                  <h2 className="text-sm font-bold text-[#29183D]">{note.title}</h2>
                   {!note.is_read && (
-                    <span className="text-[11px] font-semibold text-[#6D28D9]">Unread</span>
+                    <span className="text-[11px] font-semibold text-[#6336A5]">Unread</span>
                   )}
                 </div>
-                <p className="mt-1 text-sm leading-relaxed text-[#5B4E73]">{note.message}</p>
+                <p className="mt-1 text-sm leading-relaxed text-[#4C3766]">{note.message}</p>
                 <p className="mt-1.5 text-xs text-[#7B6E94]">{formatDateTime(note.created_at)}</p>
               </div>
 
@@ -167,7 +167,7 @@ export function NotificationsPage() {
                 {note.order_id && (
                   <Link
                     to={`/student/orders/${note.order_id}`}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#6D28D9] hover:text-[#4C1D95] whitespace-nowrap"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#6336A5] hover:text-[#43206F] whitespace-nowrap"
                   >
                     <span>View Order</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -178,7 +178,7 @@ export function NotificationsPage() {
                     type="button"
                     disabled={updatingId === note.id}
                     onClick={() => handleMarkRead(note.id)}
-                    className="rounded-lg border border-[#E8E1F2] bg-white px-3 py-1.5 text-xs font-semibold text-[#5B4E73] hover:bg-[#F3E8FF] hover:text-[#4C1D95] disabled:opacity-50 whitespace-nowrap"
+                    className="rounded-lg border border-[#B7A0D1] bg-[#C9B7DD] px-3 py-1.5 text-xs font-semibold text-[#4C3766] hover:bg-[#C9B7DD] hover:text-[#43206F] disabled:opacity-50 whitespace-nowrap"
                   >
                     Mark read
                   </button>

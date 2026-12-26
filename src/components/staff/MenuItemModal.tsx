@@ -218,21 +218,21 @@ export function MenuItemModal({ editingItem, onClose, onSaved }: MenuItemModalPr
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-[#1F1635]/40 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-[#29183D]/40 p-4 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="menu-item-modal-title"
     >
-      <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#E8E1F2] bg-white p-6 shadow-xl">
+      <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD] p-6 shadow-xl">
         <div className="flex items-center justify-between border-b border-[#F0EAF7] pb-4">
-          <h2 id="menu-item-modal-title" className="text-lg font-bold text-[#1F1635]">
+          <h2 id="menu-item-modal-title" className="text-lg font-bold text-[#29183D]">
             {isEditingExisting ? 'Edit Menu Item' : 'Add Menu Item'}
           </h2>
           <button
             type="button"
             disabled={saving}
             onClick={onClose}
-            className="rounded-lg p-1.5 text-[#5B4E73] hover:bg-[#F3E8FF] disabled:opacity-50"
+            className="rounded-lg p-1.5 text-[#4C3766] hover:bg-[#C9B7DD] disabled:opacity-50"
             aria-label="Close modal"
           >
             <X className="h-5 w-5" />
@@ -251,9 +251,9 @@ export function MenuItemModal({ editingItem, onClose, onSaved }: MenuItemModalPr
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
           {/* Isolated per-item image preview & selector */}
-          <div className="rounded-xl border border-[#E8E1F2] bg-[#FAF8FD] p-3.5">
+          <div className="rounded-xl border border-[#B7A0D1] bg-[#E0D5EB] p-3.5">
             <div className="flex flex-col gap-3.5 sm:flex-row sm:items-center">
-              <div className="h-24 w-32 shrink-0 overflow-hidden rounded-xl border border-[#E8E1F2] bg-white">
+              <div className="h-24 w-32 shrink-0 overflow-hidden rounded-xl border border-[#B7A0D1] bg-[#C9B7DD]">
                 {previewObjectUrl ? (
                   <img
                     src={previewObjectUrl}
@@ -271,7 +271,7 @@ export function MenuItemModal({ editingItem, onClose, onSaved }: MenuItemModalPr
 
               <div className="min-w-0 flex-1 space-y-2">
                 <div>
-                  <p className="text-xs font-semibold text-[#1F1635]">
+                  <p className="text-xs font-semibold text-[#29183D]">
                     {selectedFile
                       ? `New image selected: ${selectedFile.name}`
                       : imageUrl.trim()
@@ -286,7 +286,7 @@ export function MenuItemModal({ editingItem, onClose, onSaved }: MenuItemModalPr
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#E8E1F2] bg-white px-3 py-1.5 text-xs font-semibold text-[#4C1D95] transition-colors hover:bg-[#F3E8FF] whitespace-nowrap">
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#B7A0D1] bg-[#C9B7DD] px-3 py-1.5 text-xs font-semibold text-[#43206F] transition-colors hover:bg-[#C9B7DD] whitespace-nowrap">
                     <Upload className="h-3.5 w-3.5" />
                     <span>{hasAnyImage ? 'Change Image' : 'Select Image'}</span>
                     <input
@@ -304,7 +304,7 @@ export function MenuItemModal({ editingItem, onClose, onSaved }: MenuItemModalPr
                       type="button"
                       disabled={saving}
                       onClick={handleRemoveImage}
-                      className="inline-flex items-center gap-1 rounded-lg border border-[#FECACA] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#DC2626] transition-colors hover:bg-[#FEE2E2] disabled:opacity-50"
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#FECACA] bg-[#C9B7DD] px-2.5 py-1.5 text-xs font-semibold text-[#DC2626] transition-colors hover:bg-[#FEE2E2] disabled:opacity-50"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                       <span>Remove</span>
@@ -315,7 +315,7 @@ export function MenuItemModal({ editingItem, onClose, onSaved }: MenuItemModalPr
             </div>
 
             <div className="mt-3">
-              <label htmlFor="item-img-url" className="mb-1 block text-xs font-medium text-[#5B4E73]">
+              <label htmlFor="item-img-url" className="mb-1 block text-xs font-medium text-[#4C3766]">
                 Or paste a direct image URL
               </label>
               <input
@@ -325,13 +325,13 @@ export function MenuItemModal({ editingItem, onClose, onSaved }: MenuItemModalPr
                 onChange={(e) => handleUrlInputChange(e.target.value)}
                 placeholder="https://example.com/food.jpg"
                 disabled={saving}
-                className="w-full rounded-xl border border-[#E8E1F2] bg-white px-3.5 py-2 text-xs text-[#1F1635] focus:border-[#6D28D9] focus:outline-none focus:ring-2 focus:ring-[#6D28D9]/15"
+                className="w-full rounded-xl border border-[#B7A0D1] bg-[#C9B7DD] px-3.5 py-2 text-xs text-[#29183D] focus:border-[#6336A5] focus:outline-none focus:ring-2 focus:ring-[#6336A5]/15"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="item-name" className="mb-1 block text-sm font-medium text-[#1F1635]">
+            <label htmlFor="item-name" className="mb-1 block text-sm font-medium text-[#29183D]">
               Food name
             </label>
             <input
@@ -341,12 +341,12 @@ export function MenuItemModal({ editingItem, onClose, onSaved }: MenuItemModalPr
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Masala Dosa"
-              className="w-full rounded-xl border border-[#E8E1F2] px-3.5 py-2.5 text-sm focus:border-[#6D28D9] focus:outline-none focus:ring-2 focus:ring-[#6D28D9]/15"
+              className="w-full rounded-xl border border-[#B7A0D1] px-3.5 py-2.5 text-sm focus:border-[#6336A5] focus:outline-none focus:ring-2 focus:ring-[#6336A5]/15"
             />
           </div>
 
           <div>
-            <label htmlFor="item-desc" className="mb-1 block text-sm font-medium text-[#1F1635]">
+            <label htmlFor="item-desc" className="mb-1 block text-sm font-medium text-[#29183D]">
               Description
             </label>
             <textarea
@@ -355,13 +355,13 @@ export function MenuItemModal({ editingItem, onClose, onSaved }: MenuItemModalPr
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Crispy rice crepe served with coconut chutney and sambar."
-              className="w-full rounded-xl border border-[#E8E1F2] px-3.5 py-2 text-sm focus:border-[#6D28D9] focus:outline-none focus:ring-2 focus:ring-[#6D28D9]/15"
+              className="w-full rounded-xl border border-[#B7A0D1] px-3.5 py-2 text-sm focus:border-[#6336A5] focus:outline-none focus:ring-2 focus:ring-[#6336A5]/15"
             />
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
-              <label htmlFor="item-price" className="mb-1 block text-sm font-medium text-[#1F1635]">
+              <label htmlFor="item-price" className="mb-1 block text-sm font-medium text-[#29183D]">
                 Price (₹)
               </label>
               <input
@@ -372,11 +372,11 @@ export function MenuItemModal({ editingItem, onClose, onSaved }: MenuItemModalPr
                 required
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
-                className="w-full rounded-xl border border-[#E8E1F2] px-3.5 py-2.5 font-mono text-sm tabular-nums focus:border-[#6D28D9] focus:outline-none focus:ring-2 focus:ring-[#6D28D9]/15"
+                className="w-full rounded-xl border border-[#B7A0D1] px-3.5 py-2.5 font-mono text-sm tabular-nums focus:border-[#6336A5] focus:outline-none focus:ring-2 focus:ring-[#6336A5]/15"
               />
             </div>
             <div>
-              <label htmlFor="item-stock" className="mb-1 block text-sm font-medium text-[#1F1635]">
+              <label htmlFor="item-stock" className="mb-1 block text-sm font-medium text-[#29183D]">
                 Stock qty
               </label>
               <input
@@ -387,18 +387,18 @@ export function MenuItemModal({ editingItem, onClose, onSaved }: MenuItemModalPr
                 required
                 value={stockQuantity}
                 onChange={(e) => setStockQuantity(e.target.value)}
-                className="w-full rounded-xl border border-[#E8E1F2] px-3.5 py-2.5 font-mono text-sm tabular-nums focus:border-[#6D28D9] focus:outline-none focus:ring-2 focus:ring-[#6D28D9]/15"
+                className="w-full rounded-xl border border-[#B7A0D1] px-3.5 py-2.5 font-mono text-sm tabular-nums focus:border-[#6336A5] focus:outline-none focus:ring-2 focus:ring-[#6336A5]/15"
               />
             </div>
             <div>
-              <label htmlFor="item-cat" className="mb-1 block text-sm font-medium text-[#1F1635]">
+              <label htmlFor="item-cat" className="mb-1 block text-sm font-medium text-[#29183D]">
                 Category
               </label>
               <select
                 id="item-cat"
                 value={category}
                 onChange={(e) => setCategory(e.target.value as MenuCategory)}
-                className="w-full rounded-xl border border-[#E8E1F2] bg-white px-3 py-2.5 text-sm focus:border-[#6D28D9] focus:outline-none focus:ring-2 focus:ring-[#6D28D9]/15"
+                className="w-full rounded-xl border border-[#B7A0D1] bg-[#C9B7DD] px-3 py-2.5 text-sm focus:border-[#6336A5] focus:outline-none focus:ring-2 focus:ring-[#6336A5]/15"
               >
                 <option value="breakfast">Breakfast</option>
                 <option value="lunch">Lunch</option>
@@ -409,12 +409,12 @@ export function MenuItemModal({ editingItem, onClose, onSaved }: MenuItemModalPr
             </div>
           </div>
 
-          <label className="flex items-center gap-2.5 rounded-xl border border-[#E8E1F2] bg-[#FAF8FD] p-3 text-sm font-medium text-[#1F1635]">
+          <label className="flex items-center gap-2.5 rounded-xl border border-[#B7A0D1] bg-[#E0D5EB] p-3 text-sm font-medium text-[#29183D]">
             <input
               type="checkbox"
               checked={isEnabled}
               onChange={(e) => setIsEnabled(e.target.checked)}
-              className="h-4 w-4 rounded accent-[#6D28D9]"
+              className="h-4 w-4 rounded accent-[#6336A5]"
             />
             <span>Enable item for student ordering (when stock &gt; 0)</span>
           </label>
@@ -424,14 +424,14 @@ export function MenuItemModal({ editingItem, onClose, onSaved }: MenuItemModalPr
               type="button"
               disabled={saving}
               onClick={onClose}
-              className="rounded-xl border border-[#E8E1F2] bg-white px-4 py-2.5 text-sm font-semibold text-[#1F1635] hover:bg-[#FAF8FD] disabled:opacity-50"
+              className="rounded-xl border border-[#B7A0D1] bg-[#C9B7DD] px-4 py-2.5 text-sm font-semibold text-[#29183D] hover:bg-[#E0D5EB] disabled:opacity-50"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#6D28D9] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#4C1D95] disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#6336A5] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#43206F] disabled:opacity-60"
             >
               {saving && <Loader2 className="h-4 w-4 animate-spin" />}
               <span>

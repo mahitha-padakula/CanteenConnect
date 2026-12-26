@@ -1,17 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --color-purple-primary: #6D28D9;
-  --color-purple-dark: #4C1D95;
-  --color-purple-darker: #2E1065;
-  --color-lavender-light: #F3E8FF;
+  --color-purple-royal: #43206F;
+  --color-purple-primary: #6336A5;
+  --color-purple-rich: #7548B8;
+  --color-purple-deep: #35204F;
+  --color-lavender-muted: #B7A0D1;
+  --color-lavender-soft: #C9B7DD;
+  --color-bg-medium: #E0D5EB;
   --color-gold: #DDAA38;
-  --color-gold-light: #F6D77A;
-  --color-ink: #1F1635;
-  --color-ink-muted: #5B4E73;
-  --color-canvas: #FAF8FD;
-  --color-surface: #FFFFFF;
-  --color-line: #E8E1F2;
+  --color-gold-light: #EBC76C;
+  --color-ink: #29183D;
+  --color-ink-light: #F3ECFA;
+  --color-ink-muted: #4C3766;
+  --color-canvas: #E0D5EB;
+  --color-surface: #C9B7DD;
+  --color-line: #B7A0D1;
 
   --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
@@ -34,10 +38,25 @@
   body {
     overflow-x: hidden;
     min-height: 100vh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
   }
 
   button, a, input, select, textarea {
-    outline-color: #6D28D9;
+    outline-color: #DDAA38;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  select,
+  textarea {
+    background-color: #E0D5EB;
+    border-color: #B7A0D1;
+    color: #29183D;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"])::placeholder,
+  textarea::placeholder {
+    color: #56406E;
   }
 }
 
@@ -45,23 +64,23 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Smooth hairline scrollbars for tables and drawers */
+/* Balanced purple scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #D5C6E4;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D8CEEB;
+  background: #8F73B5;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #BBA9DC;
+  background: #6336A5;
 }
 
 @media (prefers-reduced-motion: reduce) {

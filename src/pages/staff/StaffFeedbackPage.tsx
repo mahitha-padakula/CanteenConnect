@@ -60,19 +60,19 @@ export function StaffFeedbackPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#1F1635] sm:text-3xl">
+          <h1 className="text-2xl font-bold tracking-tight text-[#29183D] sm:text-3xl">
             Student Feedback
           </h1>
-          <p className="mt-1 text-sm text-[#5B4E73]">
+          <p className="mt-1 text-sm text-[#4C3766]">
             Review ratings and suggestions submitted across taste, hygiene, and packaging.
           </p>
         </div>
 
         {avgRating !== null && (
-          <div className="flex items-center gap-2 rounded-xl border border-[#E8E1F2] bg-white px-4 py-2 text-sm self-start">
+          <div className="flex items-center gap-2 rounded-xl border border-[#B7A0D1] bg-[#C9B7DD] px-4 py-2 text-sm self-start">
             <Star className="h-4 w-4 fill-[#D97706] text-[#D97706]" />
-            <span className="font-mono font-bold text-[#1F1635] tabular-nums">{avgRating}</span>
-            <span className="text-xs text-[#5B4E73] tabular-nums">
+            <span className="font-mono font-bold text-[#29183D] tabular-nums">{avgRating}</span>
+            <span className="text-xs text-[#4C3766] tabular-nums">
               avg across {filtered.length} review{filtered.length === 1 ? '' : 's'}
             </span>
           </div>
@@ -87,8 +87,8 @@ export function StaffFeedbackPage() {
             onClick={() => setCategoryFilter(tab.value)}
             className={`rounded-xl px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
               categoryFilter === tab.value
-                ? 'bg-[#6D28D9] text-white'
-                : 'border border-[#E8E1F2] bg-white text-[#5B4E73] hover:border-[#6D28D9]/40'
+                ? 'bg-[#6336A5] text-white'
+                : 'border border-[#B7A0D1] bg-[#C9B7DD] text-[#4C3766] hover:border-[#6336A5]/40'
             }`}
           >
             {tab.label}
@@ -117,14 +117,14 @@ export function StaffFeedbackPage() {
           {filtered.map((entry) => (
             <article
               key={entry.id}
-              className="flex flex-col rounded-2xl border border-[#E8E1F2] bg-white p-5"
+              className="flex flex-col rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD] p-5"
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="text-xs font-semibold text-[#6D28D9]">
+                  <p className="text-xs font-semibold text-[#6336A5]">
                     {FEEDBACK_CATEGORY_LABELS[entry.category] ?? entry.category}
                   </p>
-                  <p className="mt-0.5 text-sm font-semibold text-[#1F1635]">
+                  <p className="mt-0.5 text-sm font-semibold text-[#29183D]">
                     {entry.profiles?.full_name || 'Student'}
                     {entry.profiles?.student_id && (
                       <span className="ml-1.5 font-mono text-xs font-normal text-[#7B6E94]">
@@ -145,14 +145,14 @@ export function StaffFeedbackPage() {
                 </div>
               </div>
 
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-[#5B4E73]">
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-[#4C3766]">
                 {entry.message || 'No written comment provided.'}
               </p>
 
               <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#F0EAF7] pt-3 text-xs text-[#7B6E94]">
                 <span>{formatDateTime(entry.created_at)}</span>
                 {entry.orders && (
-                  <span className="font-mono font-medium text-[#4C1D95] tabular-nums">
+                  <span className="font-mono font-medium text-[#43206F] tabular-nums">
                     Order Token {formatToken(entry.orders.token_number)}
                   </span>
                 )}

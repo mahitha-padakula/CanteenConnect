@@ -97,7 +97,7 @@ export function StaffDashboard() {
 
   const statCards = [
     { label: 'New Orders', value: counts.placed, accent: 'text-[#B45309]' },
-    { label: 'Preparing', value: counts.preparing, accent: 'text-[#6D28D9]' },
+    { label: 'Preparing', value: counts.preparing, accent: 'text-[#6336A5]' },
     { label: 'Ready', value: counts.ready, accent: 'text-[#15803D]' },
     { label: 'Collected', value: counts.collected, accent: 'text-[#15803D]' },
     { label: 'Uncollected', value: counts.not_collected, accent: 'text-[#DC2626]' },
@@ -107,16 +107,16 @@ export function StaffDashboard() {
     <div className="space-y-8">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#1F1635] sm:text-3xl">
+          <h1 className="text-2xl font-bold tracking-tight text-[#29183D] sm:text-3xl">
             Staff Dashboard
           </h1>
-          <p className="mt-1 text-sm text-[#5B4E73]">
+          <p className="mt-1 text-sm text-[#4C3766]">
             Live queue counts, recent orders, stock alerts, and quick operational links.
           </p>
         </div>
         <Link
           to="/staff/orders"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#6D28D9] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#4C1D95] whitespace-nowrap shrink-0"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#6336A5] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#43206F] whitespace-nowrap shrink-0"
         >
           <ClipboardList className="h-4 w-4" />
           <span>Manage Orders</span>
@@ -136,8 +136,8 @@ export function StaffDashboard() {
       {/* 5-Column Summary KPI Row */}
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
         {statCards.map((card) => (
-          <div key={card.label} className="rounded-2xl border border-[#E8E1F2] bg-white p-5">
-            <p className="text-xs font-medium text-[#5B4E73]">{card.label}</p>
+          <div key={card.label} className="rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD] p-5">
+            <p className="text-xs font-medium text-[#4C3766]">{card.label}</p>
             <p className={`mt-2 font-mono text-3xl font-bold tabular-nums ${card.accent}`}>
               {card.value}
             </p>
@@ -150,10 +150,10 @@ export function StaffDashboard() {
         {/* Recent Orders */}
         <section className="lg:col-span-7">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-lg font-bold text-[#1F1635]">Recent Orders</h2>
+            <h2 className="text-lg font-bold text-[#29183D]">Recent Orders</h2>
             <Link
               to="/staff/orders"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#6D28D9] hover:text-[#4C1D95]"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#6336A5] hover:text-[#43206F]"
             >
               <span>Open queue</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -167,7 +167,7 @@ export function StaffDashboard() {
               description="New student orders will appear here automatically via Supabase Realtime."
             />
           ) : (
-            <div className="divide-y divide-[#F0EAF7] rounded-2xl border border-[#E8E1F2] bg-white">
+            <div className="divide-y divide-[#F0EAF7] rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD]">
               {orders.slice(0, 6).map((order) => (
                 <div
                   key={order.id}
@@ -175,17 +175,17 @@ export function StaffDashboard() {
                 >
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="font-mono text-sm font-bold text-[#4C1D95] tabular-nums">
+                      <span className="font-mono text-sm font-bold text-[#43206F] tabular-nums">
                         Token {formatToken(order.token_number)}
                       </span>
                       <span className="text-[#D8CEEB]" aria-hidden="true">
                         &middot;
                       </span>
-                      <span className="text-sm font-medium text-[#1F1635]">
+                      <span className="text-sm font-medium text-[#29183D]">
                         {order.profiles?.full_name || 'Student'}
                       </span>
                     </div>
-                    <p className="mt-1 truncate text-xs text-[#5B4E73]">
+                    <p className="mt-1 truncate text-xs text-[#4C3766]">
                       {formatDateTime(order.created_at)} &middot;{' '}
                       {order.order_items?.map((i) => `${i.quantity}× ${i.item_name}`).join(', ') ||
                         'Order'}
@@ -193,7 +193,7 @@ export function StaffDashboard() {
                   </div>
                   <div className="flex items-center justify-between gap-4 sm:flex-col sm:items-end sm:gap-1">
                     <OrderStatusText status={order.status} />
-                    <span className="font-mono text-xs font-bold text-[#1F1635] tabular-nums">
+                    <span className="font-mono text-xs font-bold text-[#29183D] tabular-nums">
                       {formatCurrency(order.total_amount)}
                     </span>
                   </div>
@@ -207,17 +207,17 @@ export function StaffDashboard() {
         <div className="space-y-6 lg:col-span-5">
           <section>
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-lg font-bold text-[#1F1635]">Popular Items</h2>
+              <h2 className="text-lg font-bold text-[#29183D]">Popular Items</h2>
               <Link
                 to="/staff/analytics"
-                className="text-xs font-semibold text-[#6D28D9] hover:text-[#4C1D95]"
+                className="text-xs font-semibold text-[#6336A5] hover:text-[#43206F]"
               >
                 Analytics
               </Link>
             </div>
-            <div className="rounded-2xl border border-[#E8E1F2] bg-white p-5">
+            <div className="rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD] p-5">
               {popularItems.length === 0 ? (
-                <p className="text-sm text-[#5B4E73]">
+                <p className="text-sm text-[#4C3766]">
                   Popular items will calculate automatically once orders are placed.
                 </p>
               ) : (
@@ -231,9 +231,9 @@ export function StaffDashboard() {
                         <span className="font-mono text-xs font-semibold text-[#7B6E94] tabular-nums">
                           {idx + 1}.
                         </span>
-                        <span className="truncate font-medium text-[#1F1635]">{entry.name}</span>
+                        <span className="truncate font-medium text-[#29183D]">{entry.name}</span>
                       </span>
-                      <span className="shrink-0 font-mono text-xs font-bold text-[#4C1D95] tabular-nums">
+                      <span className="shrink-0 font-mono text-xs font-bold text-[#43206F] tabular-nums">
                         {entry.quantity} sold
                       </span>
                     </li>
@@ -245,17 +245,17 @@ export function StaffDashboard() {
 
           <section>
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-lg font-bold text-[#1F1635]">Stock Warnings</h2>
+              <h2 className="text-lg font-bold text-[#29183D]">Stock Warnings</h2>
               <Link
                 to="/staff/menu"
-                className="text-xs font-semibold text-[#6D28D9] hover:text-[#4C1D95]"
+                className="text-xs font-semibold text-[#6336A5] hover:text-[#43206F]"
               >
                 Update stock
               </Link>
             </div>
-            <div className="rounded-2xl border border-[#E8E1F2] bg-white p-5">
+            <div className="rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD] p-5">
               {stockWarnings.length === 0 ? (
-                <p className="text-sm text-[#5B4E73]">
+                <p className="text-sm text-[#4C3766]">
                   All enabled menu items currently have more than 5 portions in stock.
                 </p>
               ) : (
@@ -266,7 +266,7 @@ export function StaffDashboard() {
                       className="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0 text-sm"
                     >
                       <div className="min-w-0">
-                        <p className="truncate font-medium text-[#1F1635]">{item.name}</p>
+                        <p className="truncate font-medium text-[#29183D]">{item.name}</p>
                         <p className="text-xs text-[#7B6E94]">
                           {CATEGORY_LABELS[item.category] ?? item.category}
                         </p>
@@ -296,40 +296,40 @@ export function StaffDashboard() {
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Link
           to="/staff/menu"
-          className="flex items-center gap-3 rounded-2xl border border-[#E8E1F2] bg-white p-4 transition-colors hover:border-[#6D28D9]/40"
+          className="flex items-center gap-3 rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD] p-4 transition-colors hover:border-[#6336A5]/40"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F3E8FF] text-[#6D28D9]">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#C9B7DD] text-[#6336A5]">
             <UtensilsCrossed className="h-5 w-5" />
           </span>
           <div>
-            <p className="text-sm font-bold text-[#1F1635]">Menu &amp; Stock</p>
-            <p className="text-xs text-[#5B4E73]">Add items or update portions</p>
+            <p className="text-sm font-bold text-[#29183D]">Menu &amp; Stock</p>
+            <p className="text-xs text-[#4C3766]">Add items or update portions</p>
           </div>
         </Link>
 
         <Link
           to="/staff/slots"
-          className="flex items-center gap-3 rounded-2xl border border-[#E8E1F2] bg-white p-4 transition-colors hover:border-[#6D28D9]/40"
+          className="flex items-center gap-3 rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD] p-4 transition-colors hover:border-[#6336A5]/40"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F3E8FF] text-[#6D28D9]">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#C9B7DD] text-[#6336A5]">
             <CalendarClock className="h-5 w-5" />
           </span>
           <div>
-            <p className="text-sm font-bold text-[#1F1635]">Pickup Slots</p>
-            <p className="text-xs text-[#5B4E73]">Schedule pre-order windows</p>
+            <p className="text-sm font-bold text-[#29183D]">Pickup Slots</p>
+            <p className="text-xs text-[#4C3766]">Schedule pre-order windows</p>
           </div>
         </Link>
 
         <Link
           to="/staff/analytics"
-          className="flex items-center gap-3 rounded-2xl border border-[#E8E1F2] bg-white p-4 transition-colors hover:border-[#6D28D9]/40"
+          className="flex items-center gap-3 rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD] p-4 transition-colors hover:border-[#6336A5]/40"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F3E8FF] text-[#6D28D9]">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#C9B7DD] text-[#6336A5]">
             <BarChart3 className="h-5 w-5" />
           </span>
           <div>
-            <p className="text-sm font-bold text-[#1F1635]">Demand Analytics</p>
-            <p className="text-xs text-[#5B4E73]">Review uncollected &amp; volume trends</p>
+            <p className="text-sm font-bold text-[#29183D]">Demand Analytics</p>
+            <p className="text-xs text-[#4C3766]">Review uncollected &amp; volume trends</p>
           </div>
         </Link>
       </section>

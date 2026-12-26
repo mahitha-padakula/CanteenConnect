@@ -90,19 +90,19 @@ export function StudentDashboard() {
       {/* Header Welcome */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm font-medium text-[#6D28D9]">
+          <p className="text-sm font-medium text-[#6336A5]">
             {profile?.student_id ? `Student ID: ${profile.student_id}` : 'Student Dashboard'}
           </p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-[#1F1635] sm:text-3xl">
+          <h1 className="mt-1 text-2xl font-bold tracking-tight text-[#29183D] sm:text-3xl">
             Welcome back, {firstName}
           </h1>
-          <p className="mt-1 text-sm text-[#5B4E73]">
+          <p className="mt-1 text-sm text-[#4C3766]">
             Check live menu availability, track active tokens, or pre-order ahead of peak hours.
           </p>
         </div>
         <Link
           to="/student/menu"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#6D28D9] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#4C1D95] whitespace-nowrap shrink-0"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#6336A5] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#43206F] whitespace-nowrap shrink-0"
         >
           <UtensilsCrossed className="h-4 w-4" />
           <span>Browse Menu</span>
@@ -132,24 +132,24 @@ export function StudentDashboard() {
       )}
 
       {/* Active Order Spotlight */}
-      <section className="rounded-2xl border border-[#E8E1F2] bg-white p-6">
+      <section className="rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD] p-6">
         {activeOrder ? (
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-5">
-              <div className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-2xl bg-[#F3E8FF] text-[#4C1D95]">
+              <div className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-2xl bg-[#C9B7DD] text-[#43206F]">
                 <span className="text-[11px] font-medium">Token</span>
                 <span className="font-mono text-2xl font-bold tracking-tight tabular-nums">
                   {formatToken(activeOrder.token_number)}
                 </span>
               </div>
               <div className="min-w-0">
-                <p className="text-xs font-medium text-[#5B4E73]">
+                <p className="text-xs font-medium text-[#4C3766]">
                   Active order &middot; {activeOrder.order_type === 'preorder' ? 'Pre-order' : 'Immediate'}
                 </p>
                 <div className="mt-1">
                   <OrderStatusText status={activeOrder.status} />
                 </div>
-                <p className="mt-2 text-sm text-[#1F1635] tabular-nums">
+                <p className="mt-2 text-sm text-[#29183D] tabular-nums">
                   {formatCurrency(activeOrder.total_amount)} &middot;{' '}
                   {activeOrder.order_items?.length ?? 0} item
                   {(activeOrder.order_items?.length ?? 0) === 1 ? '' : 's'}
@@ -165,7 +165,7 @@ export function StudentDashboard() {
             </div>
             <Link
               to={`/student/orders/${activeOrder.id}`}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#6D28D9] px-4 py-2.5 text-sm font-semibold text-[#6D28D9] transition-colors hover:bg-[#F3E8FF] whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#6336A5] px-4 py-2.5 text-sm font-semibold text-[#6336A5] transition-colors hover:bg-[#C9B7DD] whitespace-nowrap shrink-0"
             >
               <span>Track Order</span>
               <ArrowRight className="h-4 w-4" />
@@ -174,15 +174,15 @@ export function StudentDashboard() {
         ) : (
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-base font-bold text-[#1F1635]">No active order right now</h2>
-              <p className="mt-1 text-sm text-[#5B4E73]">
+              <h2 className="text-base font-bold text-[#29183D]">No active order right now</h2>
+              <p className="mt-1 text-sm text-[#4C3766]">
                 Ready for breakfast, lunch, or a quick snack? Browse live canteen stock and get an
                 instant token.
               </p>
             </div>
             <Link
               to="/student/menu"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#6D28D9] hover:text-[#4C1D95] whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#6336A5] hover:text-[#43206F] whitespace-nowrap shrink-0"
             >
               <span>Order now</span>
               <ArrowRight className="h-4 w-4" />
@@ -195,33 +195,33 @@ export function StudentDashboard() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Link
           to="/student/orders"
-          className="group rounded-2xl border border-[#E8E1F2] bg-white p-5 transition-colors hover:border-[#6D28D9]/40"
+          className="group rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD] p-5 transition-colors hover:border-[#6336A5]/40"
         >
-          <ClipboardList className="h-5 w-5 text-[#6D28D9]" />
-          <p className="mt-3 font-mono text-2xl font-bold text-[#1F1635] tabular-nums">
+          <ClipboardList className="h-5 w-5 text-[#6336A5]" />
+          <p className="mt-3 font-mono text-2xl font-bold text-[#29183D] tabular-nums">
             {orders.length}
           </p>
-          <p className="mt-0.5 text-sm text-[#5B4E73]">Total orders placed</p>
+          <p className="mt-0.5 text-sm text-[#4C3766]">Total orders placed</p>
         </Link>
 
         <Link
           to="/student/notifications"
-          className="group rounded-2xl border border-[#E8E1F2] bg-white p-5 transition-colors hover:border-[#6D28D9]/40"
+          className="group rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD] p-5 transition-colors hover:border-[#6336A5]/40"
         >
-          <Bell className="h-5 w-5 text-[#6D28D9]" />
-          <p className="mt-3 font-mono text-2xl font-bold text-[#1F1635] tabular-nums">
+          <Bell className="h-5 w-5 text-[#6336A5]" />
+          <p className="mt-3 font-mono text-2xl font-bold text-[#29183D] tabular-nums">
             {unreadNotifications.length}
           </p>
-          <p className="mt-0.5 text-sm text-[#5B4E73]">Unread notifications</p>
+          <p className="mt-0.5 text-sm text-[#4C3766]">Unread notifications</p>
         </Link>
 
         <Link
           to="/student/feedback"
-          className="group rounded-2xl border border-[#E8E1F2] bg-white p-5 transition-colors hover:border-[#6D28D9]/40"
+          className="group rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD] p-5 transition-colors hover:border-[#6336A5]/40"
         >
-          <MessageSquare className="h-5 w-5 text-[#6D28D9]" />
-          <p className="mt-3 text-base font-bold text-[#1F1635]">Share Feedback</p>
-          <p className="mt-1 text-sm text-[#5B4E73]">Rate food taste, hygiene, or packaging</p>
+          <MessageSquare className="h-5 w-5 text-[#6336A5]" />
+          <p className="mt-3 text-base font-bold text-[#29183D]">Share Feedback</p>
+          <p className="mt-1 text-sm text-[#4C3766]">Rate food taste, hygiene, or packaging</p>
         </Link>
       </div>
 
@@ -229,10 +229,10 @@ export function StudentDashboard() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <section className="lg:col-span-7">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-lg font-bold text-[#1F1635]">Recent Orders</h2>
+            <h2 className="text-lg font-bold text-[#29183D]">Recent Orders</h2>
             <Link
               to="/student/orders"
-              className="text-xs font-semibold text-[#6D28D9] hover:text-[#4C1D95]"
+              className="text-xs font-semibold text-[#6336A5] hover:text-[#43206F]"
             >
               View all
             </Link>
@@ -246,23 +246,23 @@ export function StudentDashboard() {
               action={
                 <Link
                   to="/student/menu"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#6D28D9] px-4 py-2 text-sm font-semibold text-white hover:bg-[#4C1D95]"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#6336A5] px-4 py-2 text-sm font-semibold text-white hover:bg-[#43206F]"
                 >
                   Explore Menu
                 </Link>
               }
             />
           ) : (
-            <div className="divide-y divide-[#F0EAF7] rounded-2xl border border-[#E8E1F2] bg-white">
+            <div className="divide-y divide-[#F0EAF7] rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD]">
               {recentOrders.map((order) => (
                 <Link
                   key={order.id}
                   to={`/student/orders/${order.id}`}
-                  className="flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-[#FAF8FD]"
+                  className="flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-[#E0D5EB]"
                 >
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                      <span className="font-mono text-sm font-bold text-[#4C1D95] tabular-nums">
+                      <span className="font-mono text-sm font-bold text-[#43206F] tabular-nums">
                         Token {formatToken(order.token_number)}
                       </span>
                       <span className="text-[#D8CEEB]" aria-hidden="true">
@@ -270,14 +270,14 @@ export function StudentDashboard() {
                       </span>
                       <OrderStatusText status={order.status} />
                     </div>
-                    <p className="mt-1 truncate text-xs text-[#5B4E73]">
+                    <p className="mt-1 truncate text-xs text-[#4C3766]">
                       {formatDateTime(order.created_at)} &middot;{' '}
                       {order.order_items?.map((i) => `${i.quantity}× ${i.item_name}`).join(', ') ||
                         'Order details'}
                     </p>
                   </div>
                   <div className="shrink-0 text-right">
-                    <p className="font-mono text-sm font-bold text-[#1F1635] tabular-nums">
+                    <p className="font-mono text-sm font-bold text-[#29183D] tabular-nums">
                       {formatCurrency(order.total_amount)}
                     </p>
                     <p className="text-[11px] text-[#7B6E94]">
@@ -292,10 +292,10 @@ export function StudentDashboard() {
 
         <section className="lg:col-span-5">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-lg font-bold text-[#1F1635]">Latest Alerts</h2>
+            <h2 className="text-lg font-bold text-[#29183D]">Latest Alerts</h2>
             <Link
               to="/student/notifications"
-              className="text-xs font-semibold text-[#6D28D9] hover:text-[#4C1D95]"
+              className="text-xs font-semibold text-[#6336A5] hover:text-[#43206F]"
             >
               Open inbox
             </Link>
@@ -308,18 +308,18 @@ export function StudentDashboard() {
               description="Order confirmations and ready-for-collection notifications will show up here automatically."
             />
           ) : (
-            <div className="divide-y divide-[#F0EAF7] rounded-2xl border border-[#E8E1F2] bg-white">
+            <div className="divide-y divide-[#F0EAF7] rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD]">
               {notifications.slice(0, 4).map((note) => (
                 <div key={note.id} className="px-5 py-4">
                   <div className="flex items-start justify-between gap-2">
-                    <p className="text-sm font-semibold text-[#1F1635]">{note.title}</p>
+                    <p className="text-sm font-semibold text-[#29183D]">{note.title}</p>
                     {!note.is_read && (
-                      <span className="shrink-0 text-[11px] font-semibold text-[#6D28D9]">
+                      <span className="shrink-0 text-[11px] font-semibold text-[#6336A5]">
                         Unread
                       </span>
                     )}
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-[#5B4E73]">{note.message}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#4C3766]">{note.message}</p>
                   <p className="mt-1.5 text-[11px] text-[#7B6E94]">
                     {formatDateTime(note.created_at)}
                   </p>

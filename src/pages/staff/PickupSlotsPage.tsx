@@ -189,17 +189,17 @@ export function PickupSlotsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#1F1635] sm:text-3xl">
+          <h1 className="text-2xl font-bold tracking-tight text-[#29183D] sm:text-3xl">
             Pickup Slots
           </h1>
-          <p className="mt-1 text-sm text-[#5B4E73]">
+          <p className="mt-1 text-sm text-[#4C3766]">
             Create and manage advance pre-order pickup windows and order capacities.
           </p>
         </div>
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#6D28D9] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#4C1D95] whitespace-nowrap shrink-0"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#6336A5] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#43206F] whitespace-nowrap shrink-0"
         >
           <Plus className="h-4 w-4" />
           <span>Create Slot</span>
@@ -225,7 +225,7 @@ export function PickupSlotsPage() {
             <button
               type="button"
               onClick={openCreate}
-              className="rounded-xl bg-[#6D28D9] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#4C1D95]"
+              className="rounded-xl bg-[#6336A5] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#43206F]"
             >
               Create First Slot
             </button>
@@ -241,14 +241,14 @@ export function PickupSlotsPage() {
             return (
               <article
                 key={slot.id}
-                className="flex flex-col rounded-2xl border border-[#E8E1F2] bg-white p-5"
+                className="flex flex-col rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD] p-5"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="text-xs font-medium text-[#5B4E73]">
+                    <p className="text-xs font-medium text-[#4C3766]">
                       {formatDate(slot.slot_date)}
                     </p>
-                    <p className="mt-0.5 font-mono text-base font-bold text-[#1F1635] tabular-nums">
+                    <p className="mt-0.5 font-mono text-base font-bold text-[#29183D] tabular-nums">
                       {formatTime(slot.start_time)} – {formatTime(slot.end_time)}
                     </p>
                   </div>
@@ -266,16 +266,16 @@ export function PickupSlotsPage() {
                 </div>
 
                 <div className="mt-4 space-y-1.5">
-                  <div className="flex justify-between text-xs text-[#5B4E73] tabular-nums">
+                  <div className="flex justify-between text-xs text-[#4C3766] tabular-nums">
                     <span>Booked orders</span>
-                    <span className="font-mono font-bold text-[#1F1635]">
+                    <span className="font-mono font-bold text-[#29183D]">
                       {booked} / {slot.capacity}
                     </span>
                   </div>
-                  <div className="h-2 overflow-hidden rounded-full bg-[#F3E8FF]">
+                  <div className="h-2 overflow-hidden rounded-full bg-[#C9B7DD]">
                     <div
                       className={`h-full rounded-full transition-all ${
-                        booked >= slot.capacity ? 'bg-[#DC2626]' : 'bg-[#6D28D9]'
+                        booked >= slot.capacity ? 'bg-[#DC2626]' : 'bg-[#6336A5]'
                       }`}
                       style={{ width: `${pct}%` }}
                     />
@@ -288,7 +288,7 @@ export function PickupSlotsPage() {
                     onClick={() => handleToggleAvailable(slot)}
                     className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                       slot.is_available
-                        ? 'bg-[#EDE9F5] text-[#5B4E73] hover:bg-[#FEE2E2] hover:text-[#DC2626]'
+                        ? 'bg-[#EDE9F5] text-[#4C3766] hover:bg-[#FEE2E2] hover:text-[#DC2626]'
                         : 'bg-[#DCFCE7] text-[#15803D] hover:bg-[#BBF7D0]'
                     }`}
                   >
@@ -297,7 +297,7 @@ export function PickupSlotsPage() {
                   <button
                     type="button"
                     onClick={() => openEdit(slot)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-[#E8E1F2] bg-white px-3 py-1.5 text-xs font-semibold text-[#4C1D95] hover:bg-[#F3E8FF]"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#B7A0D1] bg-[#C9B7DD] px-3 py-1.5 text-xs font-semibold text-[#43206F] hover:bg-[#C9B7DD]"
                   >
                     <Pencil className="h-3 w-3" />
                     <span>Edit</span>
@@ -312,19 +312,19 @@ export function PickupSlotsPage() {
       {/* Modal */}
       {modalOpen && (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#1F1635]/40 p-4 backdrop-blur-[2px]"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#29183D]/40 p-4 backdrop-blur-[2px]"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-md rounded-2xl border border-[#E8E1F2] bg-white p-6 shadow-xl">
+          <div className="w-full max-w-md rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD] p-6 shadow-xl">
             <div className="flex items-center justify-between border-b border-[#F0EAF7] pb-4">
-              <h2 className="text-lg font-bold text-[#1F1635]">
+              <h2 className="text-lg font-bold text-[#29183D]">
                 {editingSlot ? 'Edit Pickup Slot' : 'Create Pickup Slot'}
               </h2>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg p-1.5 text-[#5B4E73] hover:bg-[#F3E8FF]"
+                className="rounded-lg p-1.5 text-[#4C3766] hover:bg-[#C9B7DD]"
                 aria-label="Close slot modal"
               >
                 <X className="h-5 w-5" />
@@ -345,7 +345,7 @@ export function PickupSlotsPage() {
 
             <form onSubmit={handleSubmit} className="mt-4 space-y-4">
               <div>
-                <label htmlFor="slot-date" className="mb-1 block text-sm font-medium text-[#1F1635]">
+                <label htmlFor="slot-date" className="mb-1 block text-sm font-medium text-[#29183D]">
                   Date
                 </label>
                 <input
@@ -355,13 +355,13 @@ export function PickupSlotsPage() {
                   min={!editingSlot ? getTodayLocalDateString() : undefined}
                   value={form.slot_date}
                   onChange={(e) => setForm((p) => ({ ...p, slot_date: e.target.value }))}
-                  className="w-full rounded-xl border border-[#E8E1F2] px-3.5 py-2.5 text-sm focus:border-[#6D28D9] focus:outline-none focus:ring-2 focus:ring-[#6D28D9]/15"
+                  className="w-full rounded-xl border border-[#B7A0D1] px-3.5 py-2.5 text-sm focus:border-[#6336A5] focus:outline-none focus:ring-2 focus:ring-[#6336A5]/15"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="slot-start" className="mb-1 block text-sm font-medium text-[#1F1635]">
+                  <label htmlFor="slot-start" className="mb-1 block text-sm font-medium text-[#29183D]">
                     Start time
                   </label>
                   <input
@@ -370,11 +370,11 @@ export function PickupSlotsPage() {
                     required
                     value={form.start_time}
                     onChange={(e) => setForm((p) => ({ ...p, start_time: e.target.value }))}
-                    className="w-full rounded-xl border border-[#E8E1F2] px-3.5 py-2.5 font-mono text-sm focus:border-[#6D28D9] focus:outline-none focus:ring-2 focus:ring-[#6D28D9]/15"
+                    className="w-full rounded-xl border border-[#B7A0D1] px-3.5 py-2.5 font-mono text-sm focus:border-[#6336A5] focus:outline-none focus:ring-2 focus:ring-[#6336A5]/15"
                   />
                 </div>
                 <div>
-                  <label htmlFor="slot-end" className="mb-1 block text-sm font-medium text-[#1F1635]">
+                  <label htmlFor="slot-end" className="mb-1 block text-sm font-medium text-[#29183D]">
                     End time
                   </label>
                   <input
@@ -383,13 +383,13 @@ export function PickupSlotsPage() {
                     required
                     value={form.end_time}
                     onChange={(e) => setForm((p) => ({ ...p, end_time: e.target.value }))}
-                    className="w-full rounded-xl border border-[#E8E1F2] px-3.5 py-2.5 font-mono text-sm focus:border-[#6D28D9] focus:outline-none focus:ring-2 focus:ring-[#6D28D9]/15"
+                    className="w-full rounded-xl border border-[#B7A0D1] px-3.5 py-2.5 font-mono text-sm focus:border-[#6336A5] focus:outline-none focus:ring-2 focus:ring-[#6336A5]/15"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="slot-cap" className="mb-1 block text-sm font-medium text-[#1F1635]">
+                <label htmlFor="slot-cap" className="mb-1 block text-sm font-medium text-[#29183D]">
                   Capacity (max orders)
                 </label>
                 <input
@@ -400,16 +400,16 @@ export function PickupSlotsPage() {
                   required
                   value={form.capacity}
                   onChange={(e) => handleCapacityChange(e.target.value)}
-                  className="w-full rounded-xl border border-[#E8E1F2] px-3.5 py-2.5 font-mono text-sm tabular-nums focus:border-[#6D28D9] focus:outline-none focus:ring-2 focus:ring-[#6D28D9]/15"
+                  className="w-full rounded-xl border border-[#B7A0D1] px-3.5 py-2.5 font-mono text-sm tabular-nums focus:border-[#6336A5] focus:outline-none focus:ring-2 focus:ring-[#6336A5]/15"
                 />
               </div>
 
-              <label className="flex items-center gap-2.5 rounded-xl border border-[#E8E1F2] bg-[#FAF8FD] p-3 text-sm font-medium text-[#1F1635]">
+              <label className="flex items-center gap-2.5 rounded-xl border border-[#B7A0D1] bg-[#E0D5EB] p-3 text-sm font-medium text-[#29183D]">
                 <input
                   type="checkbox"
                   checked={form.is_available}
                   onChange={(e) => setForm((p) => ({ ...p, is_available: e.target.checked }))}
-                  className="h-4 w-4 rounded accent-[#6D28D9]"
+                  className="h-4 w-4 rounded accent-[#6336A5]"
                 />
                 <span>Available for student pre-orders</span>
               </label>
@@ -418,14 +418,14 @@ export function PickupSlotsPage() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-xl border border-[#E8E1F2] bg-white px-4 py-2.5 text-sm font-semibold text-[#1F1635] hover:bg-[#FAF8FD]"
+                  className="rounded-xl border border-[#B7A0D1] bg-[#C9B7DD] px-4 py-2.5 text-sm font-semibold text-[#29183D] hover:bg-[#E0D5EB]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#6D28D9] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#4C1D95] disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#6336A5] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#43206F] disabled:opacity-60"
                 >
                   {saving && <Loader2 className="h-4 w-4 animate-spin" />}
                   <span>{editingSlot ? 'Save Slot' : 'Create Slot'}</span>

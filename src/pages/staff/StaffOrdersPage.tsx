@@ -133,10 +133,10 @@ export function StaffOrdersPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#1F1635] sm:text-3xl">
+          <h1 className="text-2xl font-bold tracking-tight text-[#29183D] sm:text-3xl">
             Order Management
           </h1>
-          <p className="mt-1 text-sm text-[#5B4E73]">
+          <p className="mt-1 text-sm text-[#4C3766]">
             Workflow enforced via <code className="font-mono text-xs">update_order_status()</code>:
             Placed &rarr; Accepted &rarr; Preparing &rarr; Ready &rarr; Collected / Not Collected.
           </p>
@@ -144,7 +144,7 @@ export function StaffOrdersPage() {
         <button
           type="button"
           onClick={() => void loadOrders()}
-          className="inline-flex items-center gap-2 rounded-xl border border-[#E8E1F2] bg-white px-4 py-2 text-xs font-semibold text-[#4C1D95] transition-colors hover:bg-[#F3E8FF] self-start whitespace-nowrap"
+          className="inline-flex items-center gap-2 rounded-xl border border-[#B7A0D1] bg-[#C9B7DD] px-4 py-2 text-xs font-semibold text-[#43206F] transition-colors hover:bg-[#C9B7DD] self-start whitespace-nowrap"
         >
           <RefreshCw className="h-3.5 w-3.5" />
           <span>Refresh Queue</span>
@@ -160,7 +160,7 @@ export function StaffOrdersPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search token, student name, ID, or item..."
-            className="w-full rounded-xl border border-[#E8E1F2] bg-white py-2.5 pl-10 pr-4 text-sm text-[#1F1635] placeholder:text-[#9689AD] focus:border-[#6D28D9] focus:outline-none focus:ring-2 focus:ring-[#6D28D9]/15"
+            className="w-full rounded-xl border border-[#B7A0D1] bg-[#C9B7DD] py-2.5 pl-10 pr-4 text-sm text-[#29183D] placeholder:text-[#9689AD] focus:border-[#6336A5] focus:outline-none focus:ring-2 focus:ring-[#6336A5]/15"
           />
         </div>
 
@@ -172,8 +172,8 @@ export function StaffOrdersPage() {
               onClick={() => setStatusFilter(opt.value)}
               className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 statusFilter === opt.value
-                  ? 'bg-[#6D28D9] text-white'
-                  : 'border border-[#E8E1F2] bg-white text-[#5B4E73] hover:border-[#6D28D9]/40'
+                  ? 'bg-[#6336A5] text-white'
+                  : 'border border-[#B7A0D1] bg-[#C9B7DD] text-[#4C3766] hover:border-[#6336A5]/40'
               }`}
             >
               {opt.label}
@@ -201,10 +201,10 @@ export function StaffOrdersPage() {
       ) : (
         <>
           {/* Desktop Table */}
-          <div className="hidden overflow-x-auto rounded-2xl border border-[#E8E1F2] bg-white xl:block">
+          <div className="hidden overflow-x-auto rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD] xl:block">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-[#E8E1F2] bg-[#FAF8FD] text-xs font-semibold text-[#5B4E73]">
+                <tr className="border-b border-[#B7A0D1] bg-[#E0D5EB] text-xs font-semibold text-[#4C3766]">
                   <th className="px-4 py-3">Token</th>
                   <th className="px-4 py-3">Student</th>
                   <th className="px-4 py-3">Items</th>
@@ -219,15 +219,15 @@ export function StaffOrdersPage() {
                 {filteredOrders.map((order) => {
                   const allowed = ALLOWED_STAFF_TRANSITIONS[order.status] ?? [];
                   return (
-                    <tr key={order.id} className="align-top transition-colors hover:bg-[#FAF8FD]/70">
+                    <tr key={order.id} className="align-top transition-colors hover:bg-[#E0D5EB]/70">
                       <td className="px-4 py-3.5 whitespace-nowrap">
-                        <p className="font-mono text-sm font-bold text-[#4C1D95] tabular-nums">
+                        <p className="font-mono text-sm font-bold text-[#43206F] tabular-nums">
                           {formatToken(order.token_number)}
                         </p>
                         <p className="text-[11px] text-[#7B6E94]">{formatDate(order.order_date)}</p>
                       </td>
                       <td className="px-4 py-3.5">
-                        <p className="font-semibold text-[#1F1635]">
+                        <p className="font-semibold text-[#29183D]">
                           {order.profiles?.full_name || 'Student'}
                         </p>
                         <p className="font-mono text-[11px] text-[#7B6E94]">
@@ -235,10 +235,10 @@ export function StaffOrdersPage() {
                         </p>
                       </td>
                       <td className="px-4 py-3.5 max-w-[230px]">
-                        <ul className="space-y-0.5 text-xs text-[#1F1635]">
+                        <ul className="space-y-0.5 text-xs text-[#29183D]">
                           {(order.order_items ?? []).map((item) => (
                             <li key={item.id}>
-                              <span className="font-mono font-semibold text-[#5B4E73] tabular-nums">
+                              <span className="font-mono font-semibold text-[#4C3766] tabular-nums">
                                 {item.quantity}×
                               </span>{' '}
                               {item.item_name}
@@ -246,8 +246,8 @@ export function StaffOrdersPage() {
                           ))}
                         </ul>
                       </td>
-                      <td className="px-4 py-3.5 text-xs text-[#5B4E73] whitespace-nowrap">
-                        <p className="font-semibold text-[#1F1635]">
+                      <td className="px-4 py-3.5 text-xs text-[#4C3766] whitespace-nowrap">
+                        <p className="font-semibold text-[#29183D]">
                           {order.order_type === 'preorder' ? 'Pre-order' : 'Immediate'}
                         </p>
                         {order.pickup_slots ? (
@@ -261,11 +261,11 @@ export function StaffOrdersPage() {
                           <p className="text-[11px]">{formatDateTime(order.created_at)}</p>
                         )}
                       </td>
-                      <td className="px-4 py-3.5 text-right font-mono text-sm font-bold text-[#1F1635] tabular-nums whitespace-nowrap">
+                      <td className="px-4 py-3.5 text-right font-mono text-sm font-bold text-[#29183D] tabular-nums whitespace-nowrap">
                         {formatCurrency(order.total_amount)}
                       </td>
                       <td className="px-4 py-3.5 whitespace-nowrap">
-                        <p className="text-xs font-medium uppercase text-[#5B4E73]">
+                        <p className="text-xs font-medium uppercase text-[#4C3766]">
                           {order.payment_method}
                         </p>
                         <PaymentStatusText status={order.payment_status} />
@@ -288,7 +288,7 @@ export function StaffOrdersPage() {
                                     ? 'border border-[#FECACA] bg-[#FEF2F2] text-[#DC2626] hover:bg-[#FEE2E2]'
                                     : next === 'ready' || next === 'collected'
                                     ? 'bg-[#15803D] text-white hover:bg-[#166534]'
-                                    : 'bg-[#6D28D9] text-white hover:bg-[#4C1D95]'
+                                    : 'bg-[#6336A5] text-white hover:bg-[#43206F]'
                                 }`}
                               >
                                 {TRANSITION_LABELS[next]}
@@ -311,14 +311,14 @@ export function StaffOrdersPage() {
               return (
                 <article
                   key={order.id}
-                  className="rounded-2xl border border-[#E8E1F2] bg-white p-4 sm:p-5"
+                  className="rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD] p-4 sm:p-5"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[#F0EAF7] pb-3">
                     <div>
-                      <p className="font-mono text-lg font-bold text-[#4C1D95] tabular-nums">
+                      <p className="font-mono text-lg font-bold text-[#43206F] tabular-nums">
                         Token {formatToken(order.token_number)}
                       </p>
-                      <p className="text-xs text-[#5B4E73]">
+                      <p className="text-xs text-[#4C3766]">
                         {order.profiles?.full_name || 'Student'}
                         {order.profiles?.student_id ? ` · ${order.profiles.student_id}` : ''}
                       </p>
@@ -326,34 +326,34 @@ export function StaffOrdersPage() {
                     <OrderStatusText status={order.status} />
                   </div>
 
-                  <ul className="mt-3 space-y-1 text-sm text-[#1F1635]">
+                  <ul className="mt-3 space-y-1 text-sm text-[#29183D]">
                     {(order.order_items ?? []).map((item) => (
                       <li key={item.id} className="flex justify-between gap-3">
                         <span>
-                          <span className="font-mono text-xs font-semibold text-[#5B4E73] tabular-nums">
+                          <span className="font-mono text-xs font-semibold text-[#4C3766] tabular-nums">
                             {item.quantity}×
                           </span>{' '}
                           {item.item_name}
                         </span>
-                        <span className="font-mono text-xs text-[#5B4E73] tabular-nums">
+                        <span className="font-mono text-xs text-[#4C3766] tabular-nums">
                           {formatCurrency(item.subtotal)}
                         </span>
                       </li>
                     ))}
                   </ul>
 
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#F0EAF7] pt-3 text-xs text-[#5B4E73]">
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#F0EAF7] pt-3 text-xs text-[#4C3766]">
                     <span>
                       {order.order_type === 'preorder' ? 'Pre-order' : 'Immediate'} &middot;{' '}
                       {order.payment_method.toUpperCase()} ({order.payment_status})
                     </span>
-                    <span className="font-mono text-sm font-bold text-[#1F1635] tabular-nums">
+                    <span className="font-mono text-sm font-bold text-[#29183D] tabular-nums">
                       {formatCurrency(order.total_amount)}
                     </span>
                   </div>
 
                   {order.pickup_slots && (
-                    <p className="mt-1.5 text-xs text-[#5B4E73] tabular-nums">
+                    <p className="mt-1.5 text-xs text-[#4C3766] tabular-nums">
                       Pickup: {formatDate(order.pickup_slots.slot_date)}{' '}
                       {formatTime(order.pickup_slots.start_time)}–
                       {formatTime(order.pickup_slots.end_time)}
@@ -372,7 +372,7 @@ export function StaffOrdersPage() {
                               ? 'border border-[#FECACA] bg-[#FEF2F2] text-[#DC2626] hover:bg-[#FEE2E2]'
                               : next === 'ready' || next === 'collected'
                               ? 'bg-[#15803D] text-white hover:bg-[#166534]'
-                              : 'bg-[#6D28D9] text-white hover:bg-[#4C1D95]'
+                              : 'bg-[#6336A5] text-white hover:bg-[#43206F]'
                           }`}
                         >
                           {TRANSITION_LABELS[next]}

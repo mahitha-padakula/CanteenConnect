@@ -47,22 +47,22 @@ export function ProfilePage() {
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-[#1F1635] sm:text-3xl">Profile</h1>
-        <p className="mt-1 text-sm text-[#5B4E73]">
+        <h1 className="text-2xl font-bold tracking-tight text-[#29183D] sm:text-3xl">Profile</h1>
+        <p className="mt-1 text-sm text-[#4C3766]">
           Manage your student identity details stored in Smart Campus Canteen.
         </p>
       </div>
 
-      <section className="rounded-2xl border border-[#E8E1F2] bg-white p-6">
+      <section className="rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD] p-6">
         <div className="flex items-center gap-4 border-b border-[#F0EAF7] pb-5">
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#F3E8FF] text-[#6D28D9]">
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#C9B7DD] text-[#6336A5]">
             <User className="h-7 w-7" />
           </div>
           <div className="min-w-0">
-            <h2 className="truncate text-lg font-bold text-[#1F1635]">
+            <h2 className="truncate text-lg font-bold text-[#29183D]">
               {profile?.full_name || 'Student'}
             </h2>
-            <p className="truncate text-sm text-[#5B4E73]">
+            <p className="truncate text-sm text-[#4C3766]">
               {user?.email} &middot; Student &middot; Joined {formatDate(profile?.created_at)}
             </p>
           </div>
@@ -90,7 +90,7 @@ export function ProfilePage() {
 
         <form onSubmit={handleSave} className="mt-5 space-y-4">
           <div>
-            <label htmlFor="profile-name" className="mb-1.5 block text-sm font-medium text-[#1F1635]">
+            <label htmlFor="profile-name" className="mb-1.5 block text-sm font-medium text-[#29183D]">
               Full name
             </label>
             <input
@@ -98,14 +98,14 @@ export function ProfilePage() {
               type="text"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="w-full rounded-xl border border-[#E8E1F2] bg-white px-4 py-2.5 text-sm text-[#1F1635] focus:border-[#6D28D9] focus:outline-none focus:ring-2 focus:ring-[#6D28D9]/15"
+              className="w-full rounded-xl border border-[#B7A0D1] bg-[#C9B7DD] px-4 py-2.5 text-sm text-[#29183D] focus:border-[#6336A5] focus:outline-none focus:ring-2 focus:ring-[#6336A5]/15"
             />
           </div>
 
           <div>
             <label
               htmlFor="profile-student-id"
-              className="mb-1.5 block text-sm font-medium text-[#1F1635]"
+              className="mb-1.5 block text-sm font-medium text-[#29183D]"
             >
               Student ID
             </label>
@@ -115,20 +115,20 @@ export function ProfilePage() {
               value={studentId}
               onChange={(e) => setStudentId(e.target.value)}
               placeholder="e.g., CS2024-042"
-              className="w-full rounded-xl border border-[#E8E1F2] bg-white px-4 py-2.5 font-mono text-sm text-[#1F1635] placeholder:font-sans focus:border-[#6D28D9] focus:outline-none focus:ring-2 focus:ring-[#6D28D9]/15"
+              className="w-full rounded-xl border border-[#B7A0D1] bg-[#C9B7DD] px-4 py-2.5 font-mono text-sm text-[#29183D] placeholder:font-sans focus:border-[#6336A5] focus:outline-none focus:ring-2 focus:ring-[#6336A5]/15"
             />
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <span className="mb-1.5 block text-sm font-medium text-[#1F1635]">Email</span>
-              <div className="rounded-xl border border-[#E8E1F2] bg-[#FAF8FD] px-4 py-2.5 text-sm text-[#5B4E73]">
+              <span className="mb-1.5 block text-sm font-medium text-[#29183D]">Email</span>
+              <div className="rounded-xl border border-[#B7A0D1] bg-[#E0D5EB] px-4 py-2.5 text-sm text-[#4C3766]">
                 {user?.email || '—'}
               </div>
             </div>
             <div>
-              <span className="mb-1.5 block text-sm font-medium text-[#1F1635]">Verified Role</span>
-              <div className="rounded-xl border border-[#E8E1F2] bg-[#FAF8FD] px-4 py-2.5 text-sm font-semibold capitalize text-[#4C1D95]">
+              <span className="mb-1.5 block text-sm font-medium text-[#29183D]">Verified Role</span>
+              <div className="rounded-xl border border-[#B7A0D1] bg-[#E0D5EB] px-4 py-2.5 text-sm font-semibold capitalize text-[#43206F]">
                 {profile?.role || 'student'}
               </div>
             </div>
@@ -138,7 +138,7 @@ export function ProfilePage() {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#6D28D9] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#4C1D95] disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#6336A5] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#43206F] disabled:opacity-60"
             >
               {saving && <Loader2 className="h-4 w-4 animate-spin" />}
               <span>{saving ? 'Saving...' : 'Save Changes'}</span>

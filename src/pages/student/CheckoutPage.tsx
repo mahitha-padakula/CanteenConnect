@@ -167,7 +167,7 @@ export function CheckoutPage() {
       <div className="space-y-6">
         <Link
           to="/student/menu"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6D28D9] hover:text-[#4C1D95]"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6336A5] hover:text-[#43206F]"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Menu</span>
@@ -179,7 +179,7 @@ export function CheckoutPage() {
           action={
             <Link
               to="/student/menu"
-              className="rounded-xl bg-[#6D28D9] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#4C1D95]"
+              className="rounded-xl bg-[#6336A5] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#43206F]"
             >
               Browse Menu
             </Link>
@@ -194,15 +194,15 @@ export function CheckoutPage() {
       <div>
         <Link
           to="/student/menu"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6D28D9] hover:text-[#4C1D95]"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6336A5] hover:text-[#43206F]"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Menu</span>
         </Link>
-        <h1 className="mt-2 text-2xl font-bold tracking-tight text-[#1F1635] sm:text-3xl">
+        <h1 className="mt-2 text-2xl font-bold tracking-tight text-[#29183D] sm:text-3xl">
           Checkout
         </h1>
-        <p className="mt-1 text-sm text-[#5B4E73]">
+        <p className="mt-1 text-sm text-[#4C3766]">
           Choose immediate collection or reserve an advance pickup slot.
         </p>
       </div>
@@ -221,8 +221,8 @@ export function CheckoutPage() {
         {/* Left: Order Type, Pickup Slot, Payment */}
         <div className="space-y-6 lg:col-span-7">
           {/* 1. Order Type */}
-          <section className="rounded-2xl border border-[#E8E1F2] bg-white p-5 sm:p-6">
-            <h2 className="text-base font-bold text-[#1F1635]">1. Order Type</h2>
+          <section className="rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD] p-5 sm:p-6">
+            <h2 className="text-base font-bold text-[#29183D]">1. Order Type</h2>
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <button
                 type="button"
@@ -233,15 +233,15 @@ export function CheckoutPage() {
                 }}
                 className={`rounded-xl border p-4 text-left transition-all ${
                   orderType === 'immediate'
-                    ? 'border-[#6D28D9] bg-[#F3E8FF]/60 ring-1 ring-[#6D28D9]'
-                    : 'border-[#E8E1F2] bg-white hover:border-[#6D28D9]/40'
+                    ? 'border-[#6336A5] bg-[#C9B7DD]/60 ring-1 ring-[#6336A5]'
+                    : 'border-[#B7A0D1] bg-[#C9B7DD] hover:border-[#6336A5]/40'
                 }`}
               >
-                <div className="flex items-center gap-2 text-sm font-bold text-[#1F1635]">
-                  <Zap className="h-4 w-4 text-[#6D28D9]" />
+                <div className="flex items-center gap-2 text-sm font-bold text-[#29183D]">
+                  <Zap className="h-4 w-4 text-[#6336A5]" />
                   <span>Immediate Order</span>
                 </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#5B4E73]">
+                <p className="mt-1.5 text-xs leading-relaxed text-[#4C3766]">
                   For currently available food. Receive your daily token immediately after placing.
                 </p>
               </button>
@@ -254,15 +254,15 @@ export function CheckoutPage() {
                 }}
                 className={`rounded-xl border p-4 text-left transition-all ${
                   orderType === 'preorder'
-                    ? 'border-[#6D28D9] bg-[#F3E8FF]/60 ring-1 ring-[#6D28D9]'
-                    : 'border-[#E8E1F2] bg-white hover:border-[#6D28D9]/40'
+                    ? 'border-[#6336A5] bg-[#C9B7DD]/60 ring-1 ring-[#6336A5]'
+                    : 'border-[#B7A0D1] bg-[#C9B7DD] hover:border-[#6336A5]/40'
                 }`}
               >
-                <div className="flex items-center gap-2 text-sm font-bold text-[#1F1635]">
-                  <CalendarClock className="h-4 w-4 text-[#6D28D9]" />
+                <div className="flex items-center gap-2 text-sm font-bold text-[#29183D]">
+                  <CalendarClock className="h-4 w-4 text-[#6336A5]" />
                   <span>Advance Pre-order</span>
                 </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#5B4E73]">
+                <p className="mt-1.5 text-xs leading-relaxed text-[#4C3766]">
                   Pick a future pickup slot so your meal is scheduled around your classes.
                 </p>
               </button>
@@ -271,19 +271,19 @@ export function CheckoutPage() {
             {orderType === 'preorder' && (
               <div className="mt-5 border-t border-[#F0EAF7] pt-5">
                 <div className="mb-3 flex items-center justify-between gap-2">
-                  <h3 className="text-sm font-semibold text-[#1F1635]">Select a Pickup Slot</h3>
+                  <h3 className="text-sm font-semibold text-[#29183D]">Select a Pickup Slot</h3>
                   <button
                     type="button"
                     onClick={() => void loadSlots()}
-                    className="text-xs font-semibold text-[#6D28D9] hover:underline"
+                    className="text-xs font-semibold text-[#6336A5] hover:underline"
                   >
                     Refresh slots
                   </button>
                 </div>
 
                 {loadingSlots ? (
-                  <p className="flex items-center gap-2 py-4 text-sm text-[#5B4E73]">
-                    <Loader2 className="h-4 w-4 animate-spin text-[#6D28D9]" />
+                  <p className="flex items-center gap-2 py-4 text-sm text-[#4C3766]">
+                    <Loader2 className="h-4 w-4 animate-spin text-[#6336A5]" />
                     <span>Loading available pickup slots...</span>
                   </p>
                 ) : slotError ? (
@@ -291,7 +291,7 @@ export function CheckoutPage() {
                     {slotError}
                   </p>
                 ) : upcomingSlots.length === 0 ? (
-                  <div className="rounded-xl border border-[#E8E1F2] bg-[#FAF8FD] p-4 text-sm text-[#5B4E73]">
+                  <div className="rounded-xl border border-[#B7A0D1] bg-[#E0D5EB] p-4 text-sm text-[#4C3766]">
                     No upcoming pickup slots are open right now. Please select Immediate Order or
                     check back once staff publish new slots.
                   </div>
@@ -312,14 +312,14 @@ export function CheckoutPage() {
                           onClick={() => setSelectedSlot(slot)}
                           className={`rounded-xl border p-3.5 text-left transition-all disabled:cursor-not-allowed disabled:opacity-55 ${
                             isSelected
-                              ? 'border-[#6D28D9] bg-[#F3E8FF]/60 ring-1 ring-[#6D28D9]'
-                              : 'border-[#E8E1F2] bg-white hover:border-[#6D28D9]/40'
+                              ? 'border-[#6336A5] bg-[#C9B7DD]/60 ring-1 ring-[#6336A5]'
+                              : 'border-[#B7A0D1] bg-[#C9B7DD] hover:border-[#6336A5]/40'
                           }`}
                         >
-                          <p className="text-xs font-medium text-[#5B4E73]">
+                          <p className="text-xs font-medium text-[#4C3766]">
                             {formatDate(slot.slot_date)}
                           </p>
-                          <p className="mt-0.5 font-mono text-sm font-bold text-[#1F1635] tabular-nums">
+                          <p className="mt-0.5 font-mono text-sm font-bold text-[#29183D] tabular-nums">
                             {formatTime(slot.start_time)} – {formatTime(slot.end_time)}
                           </p>
                           <p
@@ -343,9 +343,9 @@ export function CheckoutPage() {
           </section>
 
           {/* 2. Payment Method */}
-          <section className="rounded-2xl border border-[#E8E1F2] bg-white p-5 sm:p-6">
-            <h2 className="text-base font-bold text-[#1F1635]">2. Payment Method</h2>
-            <p className="mt-1 text-xs leading-relaxed text-[#5B4E73]">
+          <section className="rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD] p-5 sm:p-6">
+            <h2 className="text-base font-bold text-[#29183D]">2. Payment Method</h2>
+            <p className="mt-1 text-xs leading-relaxed text-[#4C3766]">
               Prototype notice: no online payment gateway is connected and no transaction is charged
               here. Payment is recorded as pending and settled according to the canteen&apos;s
               collection process.
@@ -356,15 +356,15 @@ export function CheckoutPage() {
                 onClick={() => setPaymentMethod('upi')}
                 className={`rounded-xl border p-4 text-left transition-all ${
                   paymentMethod === 'upi'
-                    ? 'border-[#6D28D9] bg-[#F3E8FF]/60 ring-1 ring-[#6D28D9]'
-                    : 'border-[#E8E1F2] bg-white hover:border-[#6D28D9]/40'
+                    ? 'border-[#6336A5] bg-[#C9B7DD]/60 ring-1 ring-[#6336A5]'
+                    : 'border-[#B7A0D1] bg-[#C9B7DD] hover:border-[#6336A5]/40'
                 }`}
               >
-                <div className="flex items-center gap-2 text-sm font-bold text-[#1F1635]">
-                  <Smartphone className="h-4 w-4 text-[#6D28D9]" />
+                <div className="flex items-center gap-2 text-sm font-bold text-[#29183D]">
+                  <Smartphone className="h-4 w-4 text-[#6336A5]" />
                   <span>UPI</span>
                 </div>
-                <p className="mt-1 text-xs text-[#5B4E73]">
+                <p className="mt-1 text-xs text-[#4C3766]">
                   Record payment via UPI at the canteen counter during collection.
                 </p>
               </button>
@@ -374,15 +374,15 @@ export function CheckoutPage() {
                 onClick={() => setPaymentMethod('cash')}
                 className={`rounded-xl border p-4 text-left transition-all ${
                   paymentMethod === 'cash'
-                    ? 'border-[#6D28D9] bg-[#F3E8FF]/60 ring-1 ring-[#6D28D9]'
-                    : 'border-[#E8E1F2] bg-white hover:border-[#6D28D9]/40'
+                    ? 'border-[#6336A5] bg-[#C9B7DD]/60 ring-1 ring-[#6336A5]'
+                    : 'border-[#B7A0D1] bg-[#C9B7DD] hover:border-[#6336A5]/40'
                 }`}
               >
-                <div className="flex items-center gap-2 text-sm font-bold text-[#1F1635]">
-                  <Wallet className="h-4 w-4 text-[#6D28D9]" />
+                <div className="flex items-center gap-2 text-sm font-bold text-[#29183D]">
+                  <Wallet className="h-4 w-4 text-[#6336A5]" />
                   <span>Cash at Collection</span>
                 </div>
-                <p className="mt-1 text-xs text-[#5B4E73]">
+                <p className="mt-1 text-xs text-[#4C3766]">
                   Pay cash when picking up your food using your order token.
                 </p>
               </button>
@@ -392,12 +392,12 @@ export function CheckoutPage() {
 
         {/* Right: Order Summary */}
         <aside className="lg:col-span-5">
-          <div className="sticky top-20 rounded-2xl border border-[#E8E1F2] bg-white p-5 sm:p-6">
-            <h2 className="text-base font-bold text-[#1F1635]">Order Summary</h2>
+          <div className="sticky top-20 rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD] p-5 sm:p-6">
+            <h2 className="text-base font-bold text-[#29183D]">Order Summary</h2>
             <ul className="mt-4 divide-y divide-[#F0EAF7]">
               {items.map(({ item, quantity }) => (
                 <li key={item.id} className="flex items-center gap-3 py-3 first:pt-0">
-                  <div className="h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-[#E8E1F2]">
+                  <div className="h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-[#B7A0D1]">
                     <FoodImage
                       key={`${item.id}-${item.image_url ?? 'placeholder'}`}
                       src={item.image_url}
@@ -405,8 +405,8 @@ export function CheckoutPage() {
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold text-[#1F1635]">{item.name}</p>
-                    <p className="text-xs text-[#5B4E73] tabular-nums">
+                    <p className="truncate text-sm font-semibold text-[#29183D]">{item.name}</p>
+                    <p className="text-xs text-[#4C3766] tabular-nums">
                       {formatCurrency(item.price)} each
                     </p>
                   </div>
@@ -414,7 +414,7 @@ export function CheckoutPage() {
                     <button
                       type="button"
                       onClick={() => updateQuantity(item.id, quantity - 1)}
-                      className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#E8E1F2] text-[#4C1D95] hover:bg-[#F3E8FF]"
+                      className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#B7A0D1] text-[#43206F] hover:bg-[#C9B7DD]"
                       aria-label={`Decrease ${item.name}`}
                     >
                       <Minus className="h-3.5 w-3.5" />
@@ -431,7 +431,7 @@ export function CheckoutPage() {
                         }
                       }}
                       disabled={quantity >= item.stock_quantity}
-                      className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#E8E1F2] text-[#4C1D95] hover:bg-[#F3E8FF] disabled:opacity-40"
+                      className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#B7A0D1] text-[#43206F] hover:bg-[#C9B7DD] disabled:opacity-40"
                       aria-label={`Increase ${item.name}`}
                     >
                       <Plus className="h-3.5 w-3.5" />
@@ -449,31 +449,31 @@ export function CheckoutPage() {
               ))}
             </ul>
 
-            <div className="mt-4 space-y-2 border-t border-[#E8E1F2] pt-4 text-sm">
-              <div className="flex justify-between text-[#5B4E73]">
+            <div className="mt-4 space-y-2 border-t border-[#B7A0D1] pt-4 text-sm">
+              <div className="flex justify-between text-[#4C3766]">
                 <span>Order type</span>
-                <span className="font-medium text-[#1F1635]">
+                <span className="font-medium text-[#29183D]">
                   {orderType === 'preorder' ? 'Advance Pre-order' : 'Immediate Order'}
                 </span>
               </div>
               {orderType === 'preorder' && selectedSlot && (
-                <div className="flex justify-between text-[#5B4E73]">
+                <div className="flex justify-between text-[#4C3766]">
                   <span>Pickup window</span>
-                  <span className="text-right font-mono text-xs font-medium text-[#1F1635] tabular-nums">
+                  <span className="text-right font-mono text-xs font-medium text-[#29183D] tabular-nums">
                     {formatDate(selectedSlot.slot_date)}, {formatTime(selectedSlot.start_time)}–
                     {formatTime(selectedSlot.end_time)}
                   </span>
                 </div>
               )}
-              <div className="flex justify-between text-[#5B4E73]">
+              <div className="flex justify-between text-[#4C3766]">
                 <span>Payment</span>
-                <span className="font-medium text-[#1F1635]">
+                <span className="font-medium text-[#29183D]">
                   {paymentMethod === 'upi' ? 'UPI (Counter)' : 'Cash at Collection'}
                 </span>
               </div>
               <div className="flex items-baseline justify-between border-t border-[#F0EAF7] pt-3">
-                <span className="font-bold text-[#1F1635]">Estimated Total</span>
-                <span className="font-mono text-xl font-bold text-[#4C1D95] tabular-nums">
+                <span className="font-bold text-[#29183D]">Estimated Total</span>
+                <span className="font-mono text-xl font-bold text-[#43206F] tabular-nums">
                   {formatCurrency(subtotal)}
                 </span>
               </div>
@@ -487,7 +487,7 @@ export function CheckoutPage() {
               type="button"
               onClick={handlePlaceOrder}
               disabled={submitting || (orderType === 'preorder' && !selectedSlot)}
-              className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#6D28D9] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#4C1D95] disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#6336A5] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#43206F] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting ? (
                 <>

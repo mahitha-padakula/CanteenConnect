@@ -104,7 +104,7 @@ export function OrderTrackingPage() {
       <div className="space-y-4">
         <Link
           to="/student/orders"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6D28D9] hover:text-[#4C1D95]"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6336A5] hover:text-[#43206F]"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to My Orders</span>
@@ -124,12 +124,12 @@ export function OrderTrackingPage() {
         <div>
           <Link
             to="/student/orders"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6D28D9] hover:text-[#4C1D95]"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6336A5] hover:text-[#43206F]"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Back to My Orders</span>
           </Link>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight text-[#1F1635]">
+          <h1 className="mt-2 text-2xl font-bold tracking-tight text-[#29183D]">
             Order Tracking
           </h1>
         </div>
@@ -151,15 +151,15 @@ export function OrderTrackingPage() {
       )}
 
       {/* Token Header + Live Tracker */}
-      <section className="rounded-2xl border border-[#E8E1F2] bg-white p-6">
+      <section className="rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD] p-6">
         <div className="flex flex-col gap-4 border-b border-[#F0EAF7] pb-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-xs font-medium text-[#5B4E73]">Daily Order Token</p>
-            <p className="mt-0.5 font-mono text-4xl font-bold tracking-tight text-[#4C1D95] tabular-nums sm:text-5xl">
+            <p className="text-xs font-medium text-[#4C3766]">Daily Order Token</p>
+            <p className="mt-0.5 font-mono text-4xl font-bold tracking-tight text-[#43206F] tabular-nums sm:text-5xl">
               {formatToken(order.token_number)}
             </p>
           </div>
-          <div className="text-sm text-[#5B4E73] sm:text-right">
+          <div className="text-sm text-[#4C3766] sm:text-right">
             <p>
               Placed {formatDateTime(order.created_at)}
             </p>
@@ -177,44 +177,44 @@ export function OrderTrackingPage() {
 
       {/* Order Details + Receipt */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <section className="rounded-2xl border border-[#E8E1F2] bg-white p-6 lg:col-span-7">
-          <h2 className="text-base font-bold text-[#1F1635]">Items Ordered</h2>
+        <section className="rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD] p-6 lg:col-span-7">
+          <h2 className="text-base font-bold text-[#29183D]">Items Ordered</h2>
           <div className="mt-4 divide-y divide-[#F0EAF7]">
             {(order.order_items ?? []).map((line) => (
               <div key={line.id} className="flex items-center justify-between gap-4 py-3">
                 <div>
-                  <p className="text-sm font-semibold text-[#1F1635]">{line.item_name}</p>
-                  <p className="text-xs text-[#5B4E73] tabular-nums">
+                  <p className="text-sm font-semibold text-[#29183D]">{line.item_name}</p>
+                  <p className="text-xs text-[#4C3766] tabular-nums">
                     {line.quantity} × {formatCurrency(line.unit_price)}
                   </p>
                 </div>
-                <p className="font-mono text-sm font-bold text-[#1F1635] tabular-nums">
+                <p className="font-mono text-sm font-bold text-[#29183D] tabular-nums">
                   {formatCurrency(line.subtotal)}
                 </p>
               </div>
             ))}
           </div>
-          <div className="mt-3 flex items-baseline justify-between border-t border-[#E8E1F2] pt-4">
-            <span className="font-bold text-[#1F1635]">Total Amount</span>
-            <span className="font-mono text-xl font-bold text-[#4C1D95] tabular-nums">
+          <div className="mt-3 flex items-baseline justify-between border-t border-[#B7A0D1] pt-4">
+            <span className="font-bold text-[#29183D]">Total Amount</span>
+            <span className="font-mono text-xl font-bold text-[#43206F] tabular-nums">
               {formatCurrency(order.total_amount)}
             </span>
           </div>
         </section>
 
-        <section className="space-y-4 rounded-2xl border border-[#E8E1F2] bg-white p-6 lg:col-span-5">
-          <h2 className="text-base font-bold text-[#1F1635]">Pickup &amp; Payment</h2>
+        <section className="space-y-4 rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD] p-6 lg:col-span-5">
+          <h2 className="text-base font-bold text-[#29183D]">Pickup &amp; Payment</h2>
           <dl className="divide-y divide-[#F0EAF7] text-sm">
             <div className="flex justify-between gap-4 py-2.5">
-              <dt className="text-[#5B4E73]">Order Type</dt>
-              <dd className="font-semibold text-[#1F1635]">
+              <dt className="text-[#4C3766]">Order Type</dt>
+              <dd className="font-semibold text-[#29183D]">
                 {order.order_type === 'preorder' ? 'Advance Pre-order' : 'Immediate Order'}
               </dd>
             </div>
             {(order.pickup_slots || order.scheduled_pickup_at || order.pickup_time) && (
               <div className="flex justify-between gap-4 py-2.5">
-                <dt className="text-[#5B4E73]">Pickup Window</dt>
-                <dd className="text-right font-mono text-xs font-semibold text-[#1F1635] tabular-nums">
+                <dt className="text-[#4C3766]">Pickup Window</dt>
+                <dd className="text-right font-mono text-xs font-semibold text-[#29183D] tabular-nums">
                   {order.pickup_slots
                     ? `${formatDate(order.pickup_slots.slot_date)}, ${formatTime(order.pickup_slots.start_time)}–${formatTime(order.pickup_slots.end_time)}`
                     : order.scheduled_pickup_at
@@ -224,13 +224,13 @@ export function OrderTrackingPage() {
               </div>
             )}
             <div className="flex justify-between gap-4 py-2.5">
-              <dt className="text-[#5B4E73]">Payment Method</dt>
-              <dd className="text-right font-medium text-[#1F1635]">
+              <dt className="text-[#4C3766]">Payment Method</dt>
+              <dd className="text-right font-medium text-[#29183D]">
                 {PAYMENT_METHOD_LABELS[order.payment_method] ?? order.payment_method}
               </dd>
             </div>
             <div className="flex items-center justify-between gap-4 py-2.5">
-              <dt className="text-[#5B4E73]">Payment Status</dt>
+              <dt className="text-[#4C3766]">Payment Status</dt>
               <dd>
                 <PaymentStatusText status={order.payment_status} />
               </dd>
@@ -261,15 +261,15 @@ export function OrderTrackingPage() {
       {/* Cancel Reason Modal */}
       {showCancelModal && (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#1F1635]/40 p-4 backdrop-blur-[2px]"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#29183D]/40 p-4 backdrop-blur-[2px]"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-md rounded-2xl border border-[#E8E1F2] bg-white p-6 shadow-xl">
-            <h2 className="text-lg font-bold text-[#1F1635]">
+          <div className="w-full max-w-md rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD] p-6 shadow-xl">
+            <h2 className="text-lg font-bold text-[#29183D]">
               Cancel Token {formatToken(order.token_number)}?
             </h2>
-            <p className="mt-1.5 text-sm text-[#5B4E73]">
+            <p className="mt-1.5 text-sm text-[#4C3766]">
               This will submit a cancellation request through the canteen backend. You can add a
               brief reason below.
             </p>
@@ -278,7 +278,7 @@ export function OrderTrackingPage() {
               value={cancelReason}
               onChange={(e) => setCancelReason(e.target.value)}
               placeholder="Optional reason (e.g., class running late)"
-              className="mt-4 w-full rounded-xl border border-[#E8E1F2] p-3 text-sm text-[#1F1635] placeholder:text-[#9689AD] focus:border-[#6D28D9] focus:outline-none focus:ring-2 focus:ring-[#6D28D9]/15"
+              className="mt-4 w-full rounded-xl border border-[#B7A0D1] p-3 text-sm text-[#29183D] placeholder:text-[#9689AD] focus:border-[#6336A5] focus:outline-none focus:ring-2 focus:ring-[#6336A5]/15"
             />
             {cancelError && (
               <p className="mt-2.5 rounded-lg bg-[#FEF2F2] p-2.5 text-xs text-[#991B1B]">
@@ -290,7 +290,7 @@ export function OrderTrackingPage() {
                 type="button"
                 disabled={cancelling}
                 onClick={() => setShowCancelModal(false)}
-                className="rounded-xl border border-[#E8E1F2] bg-white px-4 py-2.5 text-sm font-semibold text-[#1F1635] hover:bg-[#FAF8FD]"
+                className="rounded-xl border border-[#B7A0D1] bg-[#C9B7DD] px-4 py-2.5 text-sm font-semibold text-[#29183D] hover:bg-[#E0D5EB]"
               >
                 Keep Order
               </button>

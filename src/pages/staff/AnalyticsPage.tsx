@@ -160,16 +160,16 @@ export function AnalyticsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#1F1635] sm:text-3xl">
+          <h1 className="text-2xl font-bold tracking-tight text-[#29183D] sm:text-3xl">
             Demand Analytics
           </h1>
-          <p className="mt-1 text-sm text-[#5B4E73]">
+          <p className="mt-1 text-sm text-[#4C3766]">
             Calculated directly from live Supabase order records to monitor demand and collection
             patterns.
           </p>
         </div>
 
-        <div className="inline-flex gap-1 rounded-xl bg-[#F3E8FF] p-1 self-start">
+        <div className="inline-flex gap-1 rounded-xl bg-[#C9B7DD] p-1 self-start">
           {([
             ['today', 'Today'],
             ['7d', '7 Days'],
@@ -181,7 +181,7 @@ export function AnalyticsPage() {
               type="button"
               onClick={() => setRange(key)}
               className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
-                range === key ? 'bg-white text-[#4C1D95] shadow-sm' : 'text-[#5B4E73] hover:text-[#4C1D95]'
+                range === key ? 'bg-[#C9B7DD] text-[#43206F] shadow-sm' : 'text-[#4C3766] hover:text-[#43206F]'
               }`}
             >
               {label}
@@ -201,8 +201,8 @@ export function AnalyticsPage() {
       )}
 
       {/* Disclaimer */}
-      <div className="flex items-start gap-2.5 rounded-xl border border-[#E8E1F2] bg-white px-4 py-3 text-xs leading-relaxed text-[#5B4E73]">
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#6D28D9]" />
+      <div className="flex items-start gap-2.5 rounded-xl border border-[#B7A0D1] bg-[#C9B7DD] px-4 py-3 text-xs leading-relaxed text-[#4C3766]">
+        <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#6336A5]" />
         <span>
           Uncollected orders are tracked to help staff review pickup patterns and potential food
           wastage risks. An uncollected order does not automatically mean food was wasted.
@@ -220,15 +220,15 @@ export function AnalyticsPage() {
           {/* Summary Stats */}
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-6">
             {[
-              { label: 'Total Orders', value: summary.total, tone: 'text-[#4C1D95]' },
+              { label: 'Total Orders', value: summary.total, tone: 'text-[#43206F]' },
               { label: 'Collected', value: summary.collected, tone: 'text-[#15803D]' },
               { label: 'Not Collected', value: summary.notCollected, tone: 'text-[#DC2626]' },
-              { label: 'Cancelled', value: summary.cancelled, tone: 'text-[#5B4E73]' },
-              { label: 'Units Ordered', value: summary.orderedQty, tone: 'text-[#1F1635]' },
+              { label: 'Cancelled', value: summary.cancelled, tone: 'text-[#4C3766]' },
+              { label: 'Units Ordered', value: summary.orderedQty, tone: 'text-[#29183D]' },
               { label: 'Units Collected', value: summary.collectedQty, tone: 'text-[#15803D]' },
             ].map((stat) => (
-              <div key={stat.label} className="rounded-2xl border border-[#E8E1F2] bg-white p-4">
-                <p className="text-xs font-medium text-[#5B4E73]">{stat.label}</p>
+              <div key={stat.label} className="rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD] p-4">
+                <p className="text-xs font-medium text-[#4C3766]">{stat.label}</p>
                 <p className={`mt-1.5 font-mono text-2xl font-bold tabular-nums ${stat.tone}`}>
                   {stat.value}
                 </p>
@@ -238,54 +238,58 @@ export function AnalyticsPage() {
 
           {/* Charts */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <section className="rounded-2xl border border-[#E8E1F2] bg-white p-5">
-              <h2 className="text-base font-bold text-[#1F1635]">Orders by Date</h2>
-              <p className="mt-0.5 text-xs text-[#5B4E73]">
+            <section className="rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD] p-5">
+              <h2 className="text-base font-bold text-[#29183D]">Orders by Date</h2>
+              <p className="mt-0.5 text-xs text-[#4C3766]">
                 Total orders vs collected and uncollected counts.
               </p>
               <div className="mt-4 h-72 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={ordersByDate} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#F0EAF7" />
-                    <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#5B4E73' }} />
-                    <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#5B4E73' }} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#B7A0D1" />
+                    <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#4C3766' }} />
+                    <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#4C3766' }} />
                     <Tooltip
                       contentStyle={{
+                        backgroundColor: '#C9B7DD',
                         borderRadius: '12px',
-                        border: '1px solid #E8E1F2',
+                        border: '1px solid #B7A0D1',
+                        color: '#29183D',
                         fontSize: '12px',
                       }}
                     />
                     <Legend wrapperStyle={{ fontSize: '12px' }} />
-                    <Bar dataKey="orders" name="Total" fill="#6D28D9" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="collected" name="Collected" fill="#15803D" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="uncollected" name="Not Collected" fill="#DC2626" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="orders" name="Total" fill="#6336A5" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="collected" name="Collected" fill="#43206F" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="uncollected" name="Not Collected" fill="#DDAA38" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
             </section>
 
-            <section className="rounded-2xl border border-[#E8E1F2] bg-white p-5">
-              <h2 className="text-base font-bold text-[#1F1635]">Quantities by Category</h2>
-              <p className="mt-0.5 text-xs text-[#5B4E73]">
+            <section className="rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD] p-5">
+              <h2 className="text-base font-bold text-[#29183D]">Quantities by Category</h2>
+              <p className="mt-0.5 text-xs text-[#4C3766]">
                 Ordered portions vs collected portions (excludes cancelled).
               </p>
               <div className="mt-4 h-72 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={ordersByCategory} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#F0EAF7" />
-                    <XAxis dataKey="category" tick={{ fontSize: 11, fill: '#5B4E73' }} />
-                    <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#5B4E73' }} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#B7A0D1" />
+                    <XAxis dataKey="category" tick={{ fontSize: 11, fill: '#4C3766' }} />
+                    <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#4C3766' }} />
                     <Tooltip
                       contentStyle={{
+                        backgroundColor: '#C9B7DD',
                         borderRadius: '12px',
-                        border: '1px solid #E8E1F2',
+                        border: '1px solid #B7A0D1',
+                        color: '#29183D',
                         fontSize: '12px',
                       }}
                     />
                     <Legend wrapperStyle={{ fontSize: '12px' }} />
-                    <Bar dataKey="ordered" name="Ordered" fill="#6D28D9" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="collected" name="Collected" fill="#15803D" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="ordered" name="Ordered" fill="#6336A5" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="collected" name="Collected" fill="#43206F" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -293,17 +297,17 @@ export function AnalyticsPage() {
           </div>
 
           {/* Popular Items Table */}
-          <section className="rounded-2xl border border-[#E8E1F2] bg-white p-5">
-            <h2 className="text-base font-bold text-[#1F1635]">
+          <section className="rounded-2xl border border-[#B7A0D1] bg-[#C9B7DD] p-5">
+            <h2 className="text-base font-bold text-[#29183D]">
               Popular Food Items (Ordered vs Collected)
             </h2>
             {popularItems.length === 0 ? (
-              <p className="mt-3 text-sm text-[#5B4E73]">No non-cancelled item records yet.</p>
+              <p className="mt-3 text-sm text-[#4C3766]">No non-cancelled item records yet.</p>
             ) : (
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full border-collapse text-left text-sm">
                   <thead>
-                    <tr className="border-b border-[#E8E1F2] text-xs font-semibold text-[#5B4E73]">
+                    <tr className="border-b border-[#B7A0D1] text-xs font-semibold text-[#4C3766]">
                       <th className="py-2.5 pr-4">Dish</th>
                       <th className="px-4 py-2.5 text-right">Ordered Qty</th>
                       <th className="px-4 py-2.5 text-right">Collected Qty</th>
@@ -316,14 +320,14 @@ export function AnalyticsPage() {
                         item.ordered > 0 ? Math.round((item.collected / item.ordered) * 100) : 0;
                       return (
                         <tr key={item.name}>
-                          <td className="py-3 pr-4 font-medium text-[#1F1635]">{item.name}</td>
-                          <td className="px-4 py-3 text-right font-mono text-[#1F1635] tabular-nums">
+                          <td className="py-3 pr-4 font-medium text-[#29183D]">{item.name}</td>
+                          <td className="px-4 py-3 text-right font-mono text-[#29183D] tabular-nums">
                             {item.ordered}
                           </td>
                           <td className="px-4 py-3 text-right font-mono text-[#15803D] tabular-nums">
                             {item.collected}
                           </td>
-                          <td className="py-3 pl-4 text-right font-mono text-[#5B4E73] tabular-nums">
+                          <td className="py-3 pl-4 text-right font-mono text-[#4C3766] tabular-nums">
                             {share}%
                           </td>
                         </tr>

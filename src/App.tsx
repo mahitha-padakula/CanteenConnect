@@ -33,7 +33,7 @@ function RootRedirect() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#FAF8FD]">
+      <div className="flex min-h-screen items-center justify-center bg-[#E0D5EB]">
         <PageLoader label="Starting Smart Campus Canteen..." />
       </div>
     );

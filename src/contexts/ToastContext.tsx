@@ -49,7 +49,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             <div
               key={toast.id}
               role="status"
-              className="flex items-start gap-3 rounded-xl border border-[#E8E1F2] bg-white p-3.5 shadow-lg shadow-[#4C1D95]/10 transition-all"
+              className="flex items-start gap-3 rounded-xl border border-[#B7A0D1] bg-[#C9B7DD] p-3.5 shadow-lg shadow-[#43206F]/10 transition-all"
             >
               <span className="mt-0.5 shrink-0">
                 {isSuccess ? (
@@ -57,19 +57,19 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 ) : isError ? (
                   <AlertCircle className="h-5 w-5 text-[#DC2626]" />
                 ) : (
-                  <Info className="h-5 w-5 text-[#6D28D9]" />
+                  <Info className="h-5 w-5 text-[#6336A5]" />
                 )}
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-[#1F1635]">{toast.title}</p>
+                <p className="text-sm font-semibold text-[#29183D]">{toast.title}</p>
                 {toast.message && (
-                  <p className="mt-0.5 text-xs leading-relaxed text-[#5B4E73]">{toast.message}</p>
+                  <p className="mt-0.5 text-xs leading-relaxed text-[#4C3766]">{toast.message}</p>
                 )}
               </div>
               <button
                 type="button"
                 onClick={() => dismissToast(toast.id)}
-                className="shrink-0 rounded-md p-1 text-[#5B4E73] transition-colors hover:bg-[#F3E8FF] hover:text-[#4C1D95]"
+                className="shrink-0 rounded-md p-1 text-[#4C3766] transition-colors hover:bg-[#C9B7DD] hover:text-[#43206F]"
                 aria-label="Dismiss notification"
               >
                 <X className="h-4 w-4" />
